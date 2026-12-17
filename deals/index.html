@@ -257,8 +257,7 @@
       short.rel = "noopener";
       actions.appendChild(short);
     } else {
-      actions.appendChild(el("a", "btn primary pending", "제휴 링크 준비 중"));
-      actions.lastChild.href = "../";
+      actions.appendChild(el("span", "btn primary pending", "제휴 링크 준비 중"));
     }
     var check = el("a", "btn ghost", "가격 판독");
     check.href = "../";
