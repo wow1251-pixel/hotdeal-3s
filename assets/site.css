@@ -1,0 +1,284 @@
+/* 오늘의체크템 3초 도구 — 공통 안내/FAQ/푸터 스타일
+   각 페이지의 CSS 변수(--ink, --muted, --line, --paper/--card, --accent)를 그대로 씁니다.
+   변수가 없는 페이지에서도 보이도록 기본값을 함께 지정했습니다. */
+
+.site-guide {
+  --sg-paper: var(--paper, var(--card, #ffffff));
+  --sg-ink: var(--ink, #111827);
+  --sg-muted: var(--muted, #6b7280);
+  --sg-line: var(--line, #e5e2d9);
+  --sg-accent: var(--accent, #e11d48);
+  background: var(--sg-paper);
+  color: var(--sg-ink);
+  border: 1px solid var(--sg-line);
+  border-radius: 14px;
+  padding: 18px 16px 20px;
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.site-guide * { box-sizing: border-box; }
+.site-guide > h2 {
+  font-size: 17px;
+  line-height: 1.4;
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+}
+.site-guide > .sg-lead {
+  margin: 0 0 14px;
+  color: var(--sg-muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.site-guide h3 {
+  font-size: 14.5px;
+  line-height: 1.45;
+  margin: 22px 0 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--sg-line);
+  letter-spacing: -0.01em;
+}
+.site-guide h3:first-of-type { border-top: 0; padding-top: 0; margin-top: 14px; }
+.site-guide h4 {
+  font-size: 13.5px;
+  margin: 14px 0 4px;
+  color: var(--sg-ink);
+}
+.site-guide p { margin: 0 0 10px; }
+.site-guide ul, .site-guide ol { margin: 0 0 12px; padding-left: 18px; }
+.site-guide li { margin: 0 0 5px; }
+.site-guide li > b, .site-guide p > b { font-weight: 800; }
+.site-guide .sg-muted { color: var(--sg-muted); }
+.site-guide .sg-note {
+  margin: 12px 0 0;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--sg-line);
+  background: var(--chip, #f7f5ef);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+.site-guide .sg-warn {
+  margin: 12px 0;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid #e7c07a;
+  background: #fdf6e3;
+  color: #7b4a06;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+@media (prefers-color-scheme: dark) {
+  .site-guide .sg-warn { border-color: #6b4a12; background: #3a2a09; color: #f6d79b; }
+}
+.site-guide table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0 14px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.site-guide th, .site-guide td {
+  border: 1px solid var(--sg-line);
+  padding: 7px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.site-guide th {
+  background: var(--chip, #efede6);
+  font-weight: 800;
+  white-space: nowrap;
+  width: 34%;
+}
+.site-guide .sg-steps {
+  list-style: none;
+  counter-reset: sg;
+  padding-left: 0;
+}
+.site-guide .sg-steps > li {
+  counter-increment: sg;
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 9px;
+}
+.site-guide .sg-steps > li::before {
+  content: counter(sg);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--sg-accent);
+}
+.site-guide details {
+  border: 1px solid var(--sg-line);
+  border-radius: 10px;
+  padding: 0 12px;
+  margin: 0 0 8px;
+  background: var(--sg-paper);
+}
+.site-guide details[open] { padding-bottom: 4px; }
+.site-guide summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 10px 0;
+  line-height: 1.5;
+  list-style: none;
+}
+.site-guide summary::-webkit-details-marker { display: none; }
+.site-guide summary::before {
+  content: "Q.";
+  color: var(--sg-accent);
+  font-weight: 900;
+  margin-right: 5px;
+}
+.site-guide details p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--sg-ink);
+  opacity: 0.92;
+}
+.site-guide a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ── 도구 허브 (루트 페이지에서 5개 하위 도구로 가는 링크) ── */
+.tool-hub {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 2px 0 0;
+}
+.tool-hub a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--line, #e5e2d9);
+  background: var(--paper, #fff);
+  color: var(--ink, #111827);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.tool-hub a span {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted, #6b7280);
+  line-height: 1.4;
+}
+.tool-hub a:hover { border-color: var(--accent, #e11d48); }
+@media (min-width: 520px) { .tool-hub { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ── 사이트 푸터 링크 (모든 페이지 공통) ── */
+.site-foot {
+  margin: 16px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line, #e5e2d9);
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted, #6b7280);
+  text-align: center;
+}
+.site-foot .sf-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 12px;
+  margin-bottom: 6px;
+}
+.site-foot a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+}
+.site-foot a:hover { border-bottom-color: currentColor; }
+.site-foot .sf-strong { font-weight: 800; color: var(--ink, #111827); }
+.site-foot .sf-copy { font-size: 11px; line-height: 1.7; opacity: 0.9; }
+
+/* ── about / privacy 같은 문서 페이지 ── */
+.doc-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 22px 16px calc(40px + env(safe-area-inset-bottom));
+  font-size: 14px;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  color: var(--ink, #111827);
+}
+.doc-page .doc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.doc-page .doc-brand {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--ink, #111827);
+  text-decoration: none;
+}
+.doc-page .doc-back {
+  font-size: 12px;
+  color: var(--muted, #6b7280);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line, #e5e2d9);
+  white-space: nowrap;
+}
+.doc-page h1 {
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  margin: 0 0 6px;
+}
+.doc-page .doc-sub {
+  margin: 0 0 18px;
+  font-size: 12.5px;
+  color: var(--muted, #6b7280);
+  line-height: 1.65;
+}
+.doc-page h2 {
+  font-size: 15.5px;
+  margin: 26px 0 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line, #e5e2d9);
+  letter-spacing: -0.02em;
+}
+.doc-page h2:first-of-type { border-top: 0; padding-top: 0; margin-top: 8px; }
+.doc-page h3 { font-size: 13.5px; margin: 16px 0 4px; }
+.doc-page p { margin: 0 0 10px; }
+.doc-page ul, .doc-page ol { margin: 0 0 12px; padding-left: 18px; }
+.doc-page li { margin: 0 0 5px; }
+.doc-page table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; font-size: 12.5px; line-height: 1.6; }
+.doc-page th, .doc-page td { border: 1px solid var(--line, #e5e2d9); padding: 8px; text-align: left; vertical-align: top; }
+.doc-page th { background: var(--chip, #efede6); font-weight: 800; }
+.doc-page a { color: inherit; text-underline-offset: 2px; }
+.doc-page .doc-card {
+  background: var(--paper, #ffffff);
+  border: 1px solid var(--line, #e5e2d9);
+  border-radius: 14px;
+  padding: 18px 16px;
+}
+.doc-page .doc-meta { font-size: 12px; color: var(--muted, #6b7280); }
+
+/* ── 도구 허브 라벨 ── */
+.hub-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted, #6b7280);
+  margin: 6px 2px 0;
+  letter-spacing: 0.01em;
+}

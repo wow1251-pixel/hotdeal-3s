@@ -15,5 +15,16 @@ https://wow1251-pixel.github.io/hotdeal-3s/
 | 💸 오늘의 핫딜 모아보기 | https://wow1251-pixel.github.io/hotdeal-3s/deals/ | 쇼츠에서 다룬 제품 카드 목록 (데이터: `deals/deals.json`) |
 | 🧾 2026 연말정산 3초 체크기 | https://wow1251-pixel.github.io/hotdeal-3s/tax/ | 카드·연금·월세·고향사랑 공제와 12월 31일 막차 체크 |
 | 🏗️ 평수·자재 물량 계산기 | https://wow1251-pixel.github.io/hotdeal-3s/calc/ | 평↔㎡, 도배·장판·타일·페인트, 레미콘 루베 |
+| 📄 PDF 3초 정리 | https://wow1251-pixel.github.io/hotdeal-3s/pdf/ | 합치기·나누기·용량 줄이기·이미지↔PDF (로컬 처리) |
+| 🖼️ 이미지 3초 정리 | https://wow1251-pixel.github.io/hotdeal-3s/img/ | 목표 용량 압축·모자이크·포맷 변환 (로컬 처리) |
+
+## 사이트 문서
+
+| 페이지 | 주소 | 내용 |
+| --- | --- | --- |
+| 사이트 소개 | https://wow1251-pixel.github.io/hotdeal-3s/about/ | 운영 목적, 콘텐츠 기준, 광고·제휴 고지, 면책 |
+| 개인정보처리방침 | https://wow1251-pixel.github.io/hotdeal-3s/privacy/ | 수집 항목, 쿠키·제3자 광고(AdSense·AdFit), 로컬 처리 원칙, 문의처 |
 
 모든 페이지는 정적 HTML/CSS/JS 단일 파일이며 외부 API나 결제를 쓰지 않습니다.
+공통 안내·푸터 스타일은 `assets/site.css` 하나를 각 페이지에서 불러옵니다.
+각 도구 페이지 하단에는 1,500자 이상의 사용 안내와 FAQ가 있습니다(광고 심사 대응).
