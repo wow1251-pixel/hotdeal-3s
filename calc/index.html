@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#f4f2ec" />
+<title>평수·자재 물량 3초 계산기 · 오늘의체크템</title>
+<meta name="description" content="평↔㎡ 변환, 도배·장판·타일·페인트 물량, 레미콘 루베까지 현장에서 바로 쓰는 모바일 계산기. 설치 없이 브라우저에서 계산합니다." />
+<meta property="og:title" content="건설·인테리어 평수/자재 물량 3초 계산기" />
+<meta property="og:description" content="평↔㎡, 도배 롤 수, 장판·타일·페인트, 레미콘 루베와 로스율까지 한 화면에서." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%97%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #f4f2ec; --paper: #ffffff; --ink: #111827; --muted: #6b7280;
+    --line: #e5e2d9; --accent: #e11d48; --accent-soft: #ffe4e6; --chip: #efede6;
+    --ok: #15803d; --ok-bg: #dcfce7;
+    --shadow: 0 1px 2px rgba(17,24,39,.05), 0 8px 24px rgba(17,24,39,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121316; --paper: #1c1e24; --ink: #f3f4f6; --muted: #9ca3af;
+      --line: #2d313b; --accent: #fb7185; --accent-soft: #3f1d24; --chip: #272a33;
+      --ok: #4ade80; --ok-bg: #052e16; --shadow: 0 1px 2px rgba(0,0,0,.4);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Malgun Gothic", "Noto Sans KR", sans-serif;
+    padding: 14px 14px calc(30px + env(safe-area-inset-bottom));
+    line-height: 1.5; word-break: keep-all;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  a { color: inherit; }
+  .home {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700; color: var(--muted); text-decoration: none;
+    background: var(--paper); border: 1px solid var(--line); padding: 7px 11px; border-radius: 999px;
+  }
+  h1 { margin: 8px 0 0; font-size: 24px; line-height: 1.28; letter-spacing: -.02em; }
+  .sub { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+
+  .tabs { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; padding: 8px 0; background: var(--bg); }
+  .tab {
+    flex: 1 1 0; font: inherit; font-size: 12.5px; font-weight: 800; color: var(--muted);
+    background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 4px; cursor: pointer; line-height: 1.25;
+  }
+  .tab[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); }
+  .card > h2 { margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+  .card > h2 em { font-style: normal; color: var(--accent); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .grid .full { grid-column: 1 / -1; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .field input, .field select {
+    width: 100%; font: inherit; font-size: 16px; font-weight: 700; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+    padding: 11px 11px; -webkit-appearance: none; appearance: none;
+  }
+  .field select { font-size: 14px; }
+  .field input:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .field .hint { font-size: 10.5px; color: var(--muted); }
+
+  .out { display: flex; flex-direction: column; gap: 8px; }
+  .stat {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    background: var(--bg); border-radius: 11px; padding: 11px 12px;
+  }
+  .stat .k { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+  .stat .k small { display: block; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  .stat .v { font-size: 19px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+  .stat .v small { font-size: 12px; font-weight: 700; margin-left: 1px; }
+  .stat.hl { background: var(--accent-soft); }
+  .stat.hl .k { color: var(--accent); }
+  .stat.hl .v { color: var(--accent); }
+
+  .items { display: flex; flex-direction: column; gap: 8px; }
+  .item { border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; }
+  .item .head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .item .head h3 { margin: 0; font-size: 13px; font-weight: 800; }
+  .item .head .big { font-size: 18px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+  .item .head .big small { font-size: 11.5px; font-weight: 700; margin-left: 1px; }
+  .item .sub { margin: 4px 0 0; font-size: 11px; color: var(--muted); line-height: 1.6; }
+
+  .quick { display: flex; flex-wrap: wrap; gap: 6px; }
+  .quick button, .quick a {
+    font: inherit; font-size: 11.5px; font-weight: 700; color: var(--muted);
+    background: var(--chip); border: 1px solid transparent; border-radius: 8px;
+    padding: 7px 9px; cursor: pointer; text-decoration: none;
+  }
+
+  .note { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; }
+  .note h3 { margin: 0 0 6px; font-size: 12px; font-weight: 800; }
+  .note p, .note li { font-size: 11.5px; color: var(--muted); line-height: 1.7; margin: 0; }
+  .note ul { margin: 0; padding-left: 16px; }
+  .note b { color: var(--ink); }
+
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .links a {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 10px; text-decoration: none; font-size: 12.5px; font-weight: 700;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .links a span { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+  .links a.wide { grid-column: 1 / -1; }
+  footer { text-align: center; font-size: 11px; color: var(--muted); line-height: 1.75; padding: 4px 0 0; }
+  .panel[hidden] { display: none; }
+  @media (min-width: 620px) { h1 { font-size: 29px; } .grid { grid-template-columns: 1fr 1fr 1fr; } .grid .full { grid-column: span 3; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="../">⚡ 핫딜 3초 판독기</a>
+  <header>
+    <h1>🏗️ 평수·자재 물량<br />3초 계산기</h1>
+    <p class="sub">평↔㎡, 도배 롤, 장판·타일·페인트, 레미콘 루베까지. 현장에서 발주 전에 바로 확인하는 용도입니다. 숫자는 브라우저 안에서만 계산됩니다.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="계산 종류">
+    <button class="tab" type="button" role="tab" id="tab-btn-area" aria-controls="panel-area" aria-selected="true">평 ↔ ㎡</button>
+    <button class="tab" type="button" role="tab" id="tab-btn-mat" aria-controls="panel-mat" aria-selected="false">자재 물량</button>
+    <button class="tab" type="button" role="tab" id="tab-btn-conc" aria-controls="panel-conc" aria-selected="false">레미콘 루베</button>
+  </nav>
+
+  <!-- 탭 1 -->
+  <section class="panel" id="panel-area" role="tabpanel" aria-labelledby="tab-btn-area">
+    <div class="card">
+      <h2><em>01</em> 평 ↔ ㎡ 변환</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="pyeong">평</label>
+          <input id="pyeong" type="text" inputmode="decimal" value="30" autocomplete="off" />
+          <span class="hint">1평 = 3.305785㎡</span>
+        </div>
+        <div class="field">
+          <label for="sqm">㎡ (제곱미터)</label>
+          <input id="sqm" type="text" inputmode="decimal" value="99.17" autocomplete="off" />
+          <span class="hint">㎡ ÷ 3.305785 = 평</span>
+        </div>
+        <div class="field">
+          <label for="pyeong-type">기준</label>
+          <select id="pyeong-type">
+            <option value="1.81818">1평 = 6자 × 6자 (1.818m × 1.818m)</option>
+            <option value="3.305785">정확값 3.305785㎡ (추천)</option>
+          </select>
+          <span class="hint">현장에서 쓰는 1.818m 기준과 정확값 차이</span>
+        </div>
+        <div class="field">
+          <label for="m2-per-pyeong-view">1평당 ㎡ (적용)</label>
+          <input id="m2-per-pyeong-view" type="text" value="3.305785" readonly />
+          <span class="hint">위 기준 선택에 따라 바뀜</span>
+        </div>
+      </div>
+      <div class="quick" style="margin-top:10px">
+        <button type="button" data-pyeong="10">10평</button>
+        <button type="button" data-pyeong="18">18평</button>
+        <button type="button" data-pyeong="24">24평</button>
+        <button type="button" data-pyeong="30">30평</button>
+        <button type="button" data-pyeong="34">34평</button>
+        <button type="button" data-pyeong="50">50평</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2><em>02</em> 전용면적 / 공급면적 참고</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="supply">공급면적 (㎡)</label>
+          <input id="supply" type="text" inputmode="decimal" value="84" autocomplete="off" />
+          <span class="hint">전용 + 주거공용</span>
+        </div>
+        <div class="field">
+          <label for="ratio">전용률 (%)</label>
+          <input id="ratio" type="text" inputmode="decimal" value="75" autocomplete="off" />
+          <span class="hint">아파트 70~80%, 오피스텔 50~60%</span>
+        </div>
+        <div class="field">
+          <label for="exclusive">전용면적 (㎡)</label>
+          <input id="exclusive" type="text" inputmode="decimal" value="63" autocomplete="off" />
+          <span class="hint">직접 넣으면 전용률을 역산</span>
+        </div>
+      </div>
+      <div class="out" style="margin-top:10px" id="area-out"></div>
+    </div>
+
+    <div class="note" style="margin-top:12px">
+      <h3>헷갈리기 쉬운 것</h3>
+      <ul>
+        <li><b>전용면적</b>은 현관 안쪽 우리 집 면적, <b>공급면적</b>은 전용 + 주거공용(복도·계단·엘리베이터), <b>계약면적</b>은 공급 + 기타공용(주차장·관리사무소)입니다.</li>
+        <li>흔히 말하는 <b>24평형</b>은 공급면적 약 79㎡, <b>34평형</b>은 약 112㎡입니다. ㎡로만 표기된 분양 광고는 전용면적일 때가 많습니다.</li>
+        <li>도배·장판 발주는 <b>전용면적(실사용 면적)</b> 기준으로 잡아야 합니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 탭 2 -->
+  <section class="panel" id="panel-mat" role="tabpanel" aria-labelledby="tab-btn-mat" hidden>
+    <div class="card">
+      <h2><em>01</em> 공간 치수</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="w">가로 (m)</label>
+          <input id="w" type="text" inputmode="decimal" value="5" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="d">세로 (m)</label>
+          <input id="d" type="text" inputmode="decimal" value="4" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="h">천장고 (m)</label>
+          <input id="h" type="text" inputmode="decimal" value="2.4" autocomplete="off" />
+          <span class="hint">아파트 2.3~2.4m</span>
+        </div>
+        <div class="field">
+          <label for="open">창·문 면적 (㎡)</label>
+          <input id="open" type="text" inputmode="decimal" value="6" autocomplete="off" />
+          <span class="hint">도배에서 빼는 면적</span>
+        </div>
+        <div class="field">
+          <label for="loss">여유율 (%)</label>
+          <input id="loss" type="text" inputmode="decimal" value="10" autocomplete="off" />
+          <span class="hint">로스·재단 손실</span>
+        </div>
+      </div>
+      <div class="out" style="margin-top:10px" id="space-out"></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2><em>02</em> 자재별 소요량</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="roll-silk">실크 1롤 시공면적 (㎡)</label>
+          <input id="roll-silk" type="text" inputmode="decimal" value="15" autocomplete="off" />
+          <span class="hint">1.06m × 15.6m 기준, 재단 손실 반영 전</span>
+        </div>
+        <div class="field">
+          <label for="roll-hapji">합지 1롤 시공면적 (㎡)</label>
+          <input id="roll-hapji" type="text" inputmode="decimal" value="16.5" autocomplete="off" />
+          <span class="hint">자재사·폭에 따라 다름</span>
+        </div>
+        <div class="field">
+          <label for="tile-size">타일 규격</label>
+          <select id="tile-size">
+            <option value="0.09">300 × 300 (0.09㎡)</option>
+            <option value="0.18">300 × 600 (0.18㎡)</option>
+            <option value="0.36" selected>600 × 600 (0.36㎡)</option>
+            <option value="0.09">기타 직접 입력은 아래 면적에</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tile-box">1박스 장수</label>
+          <input id="tile-box" type="text" inputmode="numeric" value="4" autocomplete="off" />
+          <span class="hint">600각 4장/박스가 일반적</span>
+        </div>
+        <div class="field">
+          <label for="paint-cover">페인트 1L 도포면적 (㎡)</label>
+          <input id="paint-cover" type="text" inputmode="decimal" value="8" autocomplete="off" />
+          <span class="hint">수성 1회 기준 7~10㎡</span>
+        </div>
+        <div class="field">
+          <label for="paint-coat">도포 횟수</label>
+          <input id="paint-coat" type="text" inputmode="numeric" value="2" autocomplete="off" />
+          <span class="hint">보통 2회</span>
+        </div>
+        <div class="field">
+          <label for="roll-width">장판 폭 (m)</label>
+          <input id="roll-width" type="text" inputmode="decimal" value="1.8" autocomplete="off" />
+          <span class="hint">장판 롤 폭 1.8m가 흔함</span>
+        </div>
+      </div>
+      <div class="items" style="margin-top:10px" id="mat-out"></div>
+    </div>
+
+    <div class="note" style="margin-top:12px">
+      <h3>계산 방식</h3>
+      <ul>
+        <li><b>벽면적</b> = (가로 + 세로) × 2 × 천장고 − 창·문 면적</li>
+        <li><b>도배 롤 수</b> = 벽면적 × (1 + 여유율) ÷ 롤당 시공면적, 올림. 실크·합지 각각 계산합니다.</li>
+        <li><b>장판</b> = 바닥면적 × (1 + 여유율) ÷ 롤 폭 → 필요한 길이(m)</li>
+        <li><b>타일</b> = 바닥면적 × (1 + 여유율) ÷ 1장 면적 → 장수, ÷ 박스당 장수 → 박스 수</li>
+        <li><b>페인트</b> = (벽면적 + 천장면적) × 도포 횟수 ÷ 1L 도포면적</li>
+        <li>롤당 시공면적·박스당 장수는 자재마다 다르니 <b>거래처 견적서 값으로 바꿔</b> 쓰세요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 탭 3 -->
+  <section class="panel" id="panel-conc" role="tabpanel" aria-labelledby="tab-btn-conc" hidden>
+    <div class="card">
+      <h2><em>01</em> 타설 치수</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="cw">가로 (m)</label>
+          <input id="cw" type="text" inputmode="decimal" value="6" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="cd">세로 (m)</label>
+          <input id="cd" type="text" inputmode="decimal" value="4" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="ct">두께 (cm)</label>
+          <input id="ct" type="text" inputmode="decimal" value="15" autocomplete="off" />
+          <span class="hint">바닥 10~15cm, 슬래브 15~20cm</span>
+        </div>
+        <div class="field">
+          <label for="closs">로스율 (%)</label>
+          <input id="closs" type="text" inputmode="decimal" value="5" autocomplete="off" />
+          <span class="hint">펌프·다짐 손실 3~7%</span>
+        </div>
+        <div class="field">
+          <label for="track">레미콘 1차 용량 (㎥)</label>
+          <input id="track" type="text" inputmode="decimal" value="6" autocomplete="off" />
+          <span class="hint">6㎥ 트럭이 일반적</span>
+        </div>
+        <div class="field">
+          <label for="unit-weight">1㎥ 중량 (톤)</label>
+          <input id="unit-weight" type="text" inputmode="decimal" value="2.3" autocomplete="off" />
+          <span class="hint">철근콘크리트 2.4, 보통 2.3</span>
+        </div>
+      </div>
+      <div class="out" style="margin-top:10px" id="conc-out"></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2><em>02</em> 면적으로 바로 계산</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="conc-area">면적 (㎡)</label>
+          <input id="conc-area" type="text" inputmode="decimal" value="100" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="conc-pyeong">면적 (평)</label>
+          <input id="conc-pyeong" type="text" inputmode="decimal" value="30.25" autocomplete="off" />
+          <span class="hint">㎡와 자동 연동</span>
+        </div>
+        <div class="field">
+          <label for="conc-t">두께 (cm)</label>
+          <input id="conc-t" type="text" inputmode="decimal" value="15" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="conc-loss">로스율 (%)</label>
+          <input id="conc-loss" type="text" inputmode="decimal" value="5" autocomplete="off" />
+        </div>
+      </div>
+      <div class="out" style="margin-top:10px" id="conc2-out"></div>
+    </div>
+
+    <div class="note" style="margin-top:12px">
+      <h3>레미콘 발주 메모</h3>
+      <ul>
+        <li><b>부피(㎥, 루베)</b> = 가로 × 세로 × (두께 ÷ 100) × (1 + 로스율)</li>
+        <li>1㎥ = 1루베 = 1,000리터. 1차(6㎥ 트럭) 기준으로 <b>차수</b>와 남는 양을 같이 봅니다.</li>
+        <li>발주는 <b>0.5㎥ 단위</b>로 끊는 경우가 많고, 소량은 할증(추가 요금)이 붙습니다. 남는 양이 0.5㎥ 이하면 올려 발주하는 편이 손실이 적습니다.</li>
+        <li>1:2:4 배합 기준 1㎥당 시멘트 약 300kg 수준으로 보지만, 강도·슬럼프·현장 배합 설계에 따라 달라지므로 <b>배합표 기준</b>으로 확인하세요.</li>
+        <li>두께는 마감 전 기준입니다. 바닥 마감(타일·몰탈) 두께를 빼고 구조 두께로 계산하세요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="links">
+    <a class="wide" href="../">⚡ 핫딜 3초 판독기<span>정가 할인율 말고 실거래가로 판독</span></a>
+    <a href="../deals/">💸 오늘의 핫딜<span>쇼츠에서 다룬 생활템</span></a>
+    <a href="../tax/">🧾 연말정산 3초 체크<span>2026 귀속 공제 계산</span></a>
+    <a href="https://japgisick.blogspot.com" target="_blank" rel="noopener">📮 잡학다식<span>생활·재테크 블로그</span></a>
+    <a href="https://www.youtube.com/channel/UCvm7KkL9jGvoKuOfgtlaIJg" target="_blank" rel="noopener">▶ 오늘의체크템<span>매일 19:00 쇼츠</span></a>
+  </nav>
+
+  <footer>
+    평수·자재 물량 3초 계산기<br />
+    <span>현장 참고용 계산기입니다. 실제 발주 수량은 자재 규격·시공 방식·업체 견적에 따라 달라질 수 있습니다. 입력값은 서버로 전송되지 않습니다.</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var PYEONG = 3.305785;
+
+  function n(id) {
+    var v = document.getElementById(id).value.replace(/,/g, "").replace(/[^0-9.]/g, "");
+    var f = parseFloat(v);
+    return isFinite(f) ? f : 0;
+  }
+  function fmt(x, digits) {
+    if (!isFinite(x)) return "0";
+    var d = digits == null ? 1 : digits;
+    return x.toLocaleString("ko-KR", { maximumFractionDigits: d, minimumFractionDigits: 0 });
+  }
+  function ceil(x) { return Math.ceil(x - 1e-9); }
+  function stat(k, sub, v, unit, hl) {
+    var d = document.createElement("div");
+    d.className = "stat" + (hl ? " hl" : "");
+    var left = document.createElement("div");
+    left.className = "k";
+    left.textContent = k;
+    if (sub) { var s = document.createElement("small"); s.textContent = sub; left.appendChild(s); }
+    var right = document.createElement("div");
+    right.className = "v";
+    right.textContent = v;
+    if (unit) { var u = document.createElement("small"); u.textContent = unit; right.appendChild(u); }
+    d.appendChild(left); d.appendChild(right);
+    return d;
+  }
+  function item(title, big, unit, sub) {
+    var d = document.createElement("div");
+    d.className = "item";
+    var head = document.createElement("div");
+    head.className = "head";
+    var h = document.createElement("h3"); h.textContent = title;
+    var b = document.createElement("div"); b.className = "big"; b.textContent = big;
+    if (unit) { var u = document.createElement("small"); u.textContent = unit; b.appendChild(u); }
+    head.appendChild(h); head.appendChild(b);
+    d.appendChild(head);
+    if (sub) { var s = document.createElement("p"); s.className = "sub"; s.textContent = sub; d.appendChild(s); }
+    return d;
+  }
+
+  /* ── 탭 전환 ───────────────────────────────────────────── */
+  var tabs = [
+    ["tab-btn-area", "panel-area"],
+    ["tab-btn-mat", "panel-mat"],
+    ["tab-btn-conc", "panel-conc"]
+  ];
+  function selectTab(key) {
+    tabs.forEach(function (t) {
+      var btn = document.getElementById(t[0]);
+      var panel = document.getElementById(t[1]);
+      var on = t[0] === key;
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      if (on) panel.removeAttribute("hidden"); else panel.setAttribute("hidden", "");
+    });
+  }
+  tabs.forEach(function (t) {
+    document.getElementById(t[0]).addEventListener("click", function () { selectTab(t[0]); });
+  });
+
+  /* ── 탭 1: 평 ↔ ㎡ ─────────────────────────────────────── */
+  var lastArea = "pyeong";
+  function calcArea(src) {
+    var per = parseFloat(document.getElementById("pyeong-type").value) || PYEONG;
+    document.getElementById("m2-per-pyeong-view").value = per;
+
+    if (src === "pyeong") {
+      var p = n("pyeong");
+      document.getElementById("sqm").value = p ? fmt(p * per, 2) : "";
+    } else if (src === "sqm") {
+      var s = n("sqm");
+      document.getElementById("pyeong").value = s ? fmt(s / per, 2) : "";
+    }
+
+    var out = document.getElementById("area-out");
+    out.innerHTML = "";
+    var p2 = n("pyeong");
+    var s2 = n("sqm");
+    out.appendChild(stat("면적", "선택한 기준 1평 = " + fmt(per, 4) + "㎡", fmt(s2, 1), "㎡", true));
+    out.appendChild(stat("평수", "㎡ ÷ " + fmt(per, 4), fmt(p2, 1), "평"));
+    out.appendChild(stat("바닥 자재 기준", "㎡ × 1.1 (여유율 10%)", fmt(s2 * 1.1, 1), "㎡"));
+    out.appendChild(stat("타일 600각", "0.36㎡/장", fmt(ceil(s2 * 1.1 / 0.36)), "장"));
+
+    // 전용/공급
+    var sup = n("supply"), ratio = n("ratio");
+    if (lastArea === "supply" && sup > 0 && ratio > 0) {
+      document.getElementById("exclusive").value = fmt(sup * ratio / 100, 1);
+    } else if (lastArea === "exclusive") {
+      var ex = n("exclusive");
+      if (sup > 0 && ex > 0) {
+        document.getElementById("ratio").value = fmt(ex / sup * 100, 1);
+      }
+    }
+    var exNow = n("exclusive");
+    var ratioNow = n("ratio");
+    var supNow = n("supply");
+    out.appendChild(stat("전용면적", "공급 " + fmt(supNow, 1) + "㎡ × 전용률 " + fmt(ratioNow, 1) + "%", fmt(exNow, 1), "㎡"));
+    out.appendChild(stat("공급면적", "전용 " + fmt(exNow, 1) + "㎡ ÷ " + fmt(ratioNow, 1) + "%", fmt(supNow, 1), "㎡"));
+    out.appendChild(stat("주거공용면적", "공급 − 전용", fmt(Math.max(0, supNow - exNow), 1), "㎡"));
+  }
+
+  document.getElementById("pyeong").addEventListener("input", function () { lastArea = "pyeong"; calcArea("pyeong"); });
+  document.getElementById("sqm").addEventListener("input", function () { lastArea = "sqm"; calcArea("sqm"); });
+  document.getElementById("pyeong-type").addEventListener("change", function () { calcArea(lastArea === "sqm" ? "sqm" : "pyeong"); });
+  document.getElementById("supply").addEventListener("input", function () { lastArea = "supply"; calcArea(); });
+  document.getElementById("ratio").addEventListener("input", function () { lastArea = "supply"; calcArea(); });
+  document.getElementById("exclusive").addEventListener("input", function () { lastArea = "exclusive"; calcArea(); });
+
+  document.querySelectorAll(".quick button[data-pyeong]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.getElementById("pyeong").value = b.getAttribute("data-pyeong");
+      lastArea = "pyeong";
+      calcArea("pyeong");
+    });
+  });
+
+  /* ── 탭 2: 자재 물량 ───────────────────────────────────── */
+  function calcMat() {
+    var w = n("w"), d = n("d"), h = n("h"), open = n("open"), loss = n("loss") / 100;
+    var floor = w * d;
+    var wall = Math.max(0, (w + d) * 2 * h - open);
+
+    var space = document.getElementById("space-out");
+    space.innerHTML = "";
+    space.appendChild(stat("바닥면적", fmt(w) + "m × " + fmt(d) + "m", fmt(floor, 1), "㎡", true));
+    space.appendChild(stat("벽면적", "(가로+세로)×2×높이 − 창·문", fmt(wall, 1), "㎡"));
+    space.appendChild(stat("천장면적", "바닥면적과 동일", fmt(floor, 1), "㎡"));
+    space.appendChild(stat("평수 환산", "바닥면적 기준", fmt(floor / PYEONG, 1), "평"));
+    space.appendChild(stat("여유 반영 벽면적", "+" + fmt(loss * 100) + "%", fmt(wall * (1 + loss), 1), "㎡"));
+
+    var silk = n("roll-silk"), hapji = n("roll-hapji");
+    var silkRoll = silk > 0 ? ceil(wall * (1 + loss) / silk) : 0;
+    var hapjiRoll = hapji > 0 ? ceil(wall * (1 + loss) / hapji) : 0;
+
+    var rw = n("roll-width");
+    var floorLen = rw > 0 ? Math.ceil(floor * (1 + loss) / rw * 10) / 10 : 0;
+
+    var tileSize = parseFloat(document.getElementById("tile-size").value) || 0.36;
+    var tileBox = Math.max(1, Math.round(n("tile-box")));
+    var tileSheets = tileSize > 0 ? ceil(floor * (1 + loss) / tileSize) : 0;
+    var tileBoxes = tileBox > 0 ? ceil(tileSheets / tileBox) : 0;
+
+    var cover = n("paint-cover"), coat = Math.max(1, Math.round(n("paint-coat")));
+    var paintArea = (wall + floor) * coat;
+    var paintL = cover > 0 ? Math.ceil(paintArea / cover) : 0;
+
+    var out = document.getElementById("mat-out");
+    out.innerHTML = "";
+    out.appendChild(item("🧻 도배 · 실크", fmt(silkRoll), "롤",
+      "벽 " + fmt(wall, 1) + "㎡ + 여유 " + fmt(loss * 100) + "% ÷ 롤당 " + fmt(silk, 1) + "㎡"));
+    out.appendChild(item("🧻 도배 · 합지", fmt(hapjiRoll), "롤",
+      "같은 벽면적 기준 ÷ 롤당 " + fmt(hapji, 1) + "㎡"));
+    out.appendChild(item("🟫 장판·바닥재", fmt(floorLen), "m",
+      "바닥 " + fmt(floor, 1) + "㎡ + 여유 " + fmt(loss * 100) + "% ÷ 폭 " + fmt(rw, 2) + "m (롤 " + fmt(floorLen / 30, 1) + "롤, 30m 기준)"));
+    out.appendChild(item("◻️ 타일", fmt(tileSheets) + "장 / " + fmt(tileBoxes) + "박스",
+      "",
+      "바닥 " + fmt(floor, 1) + "㎡ ÷ 1장 " + fmt(tileSize, 2) + "㎡ → 1박스 " + tileBox + "장"));
+    out.appendChild(item("🎨 페인트", fmt(paintL), "L",
+      "(벽 " + fmt(wall, 1) + " + 천장 " + fmt(floor, 1) + ") × " + coat + "회 ÷ 1L " + fmt(cover, 1) + "㎡ → " +
+      (paintL > 18 ? fmt(paintL / 18, 1) + "통(18L)" : fmt(paintL / 4, 1) + "통(4L)")));
+  }
+
+  ["w", "d", "h", "open", "loss", "roll-silk", "roll-hapji", "tile-box", "paint-cover", "paint-coat", "roll-width"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", calcMat);
+  });
+  document.getElementById("tile-size").addEventListener("change", calcMat);
+
+  /* ── 탭 3: 레미콘 ─────────────────────────────────────── */
+  function calcConc() {
+    var w = n("cw"), d = n("cd"), t = n("ct") / 100, loss = n("closs") / 100;
+    var area = w * d;
+    var vol = area * t;
+    var volLoss = vol * (1 + loss);
+    var track = n("track") || 6;
+    var trucks = volLoss > 0 ? ceil(volLoss / track) : 0;
+    var remainder = trucks * track - volLoss;
+    var weight = volLoss * (n("unit-weight") || 2.3);
+
+    var out = document.getElementById("conc-out");
+    out.innerHTML = "";
+    out.appendChild(stat("콘크리트 부피 (루베)", "가로×세로×두께, 로스 전", fmt(vol, 2), "㎥", true));
+    out.appendChild(stat("로스 반영 발주량", "+" + fmt(loss * 100) + "%", fmt(volLoss, 2), "㎥"));
+    out.appendChild(stat("레미콘 차수", "1차 " + fmt(track, 1) + "㎥ 기준", fmt(trucks), "대"));
+    out.appendChild(stat("남는 양", trucks + "대 × " + fmt(track, 1) + "㎥ − 발주량", fmt(Math.max(0, remainder), 2), "㎥"));
+    out.appendChild(stat("총중량", "1㎥ " + fmt(n("unit-weight"), 1) + "톤 기준", fmt(weight, 1), "톤"));
+    out.appendChild(stat("바닥 면적", fmt(w) + "m × " + fmt(d) + "m", fmt(area, 1), "㎡"));
+    out.appendChild(stat("평수 환산", "면적 ÷ 3.305785", fmt(area / PYEONG, 1), "평"));
+  }
+
+  function calcConc2() {
+    var area = n("conc-area");
+    var t = n("conc-t") / 100, loss = n("conc-loss") / 100;
+    var vol = area * t * (1 + loss);
+    var track = n("track") || 6;
+    var trucks = vol > 0 ? ceil(vol / track) : 0;
+
+    var out = document.getElementById("conc2-out");
+    out.innerHTML = "";
+    out.appendChild(stat("발주량", fmt(area, 1) + "㎡ × " + fmt(t / 0.01, 1) + "cm + 로스 " + fmt(loss * 100) + "%", fmt(vol, 2), "㎥", true));
+    out.appendChild(stat("레미콘 차수", "1차 " + fmt(track, 1) + "㎥ 기준", fmt(trucks), "대"));
+    out.appendChild(stat("시멘트 참고량", "1:2:4 · 1㎥당 약 300kg (참고)", fmt(vol * 300), "kg"));
+  }
+
+  ["cw", "cd", "ct", "closs", "track", "unit-weight"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", calcConc);
+  });
+  document.getElementById("conc-area").addEventListener("input", function () {
+    var a = n("conc-area");
+    document.getElementById("conc-pyeong").value = a ? fmt(a / PYEONG, 2) : "";
+    calcConc2();
+  });
+  document.getElementById("conc-pyeong").addEventListener("input", function () {
+    var p = n("conc-pyeong");
+    document.getElementById("conc-area").value = p ? fmt(p * PYEONG, 2) : "";
+    calcConc2();
+  });
+  ["conc-t", "conc-loss"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", calcConc2);
+  });
+
+  calcArea("pyeong");
+  calcMat();
+  calcConc();
+  calcConc2();
+})();
+</script>
+</body>
+</html>
