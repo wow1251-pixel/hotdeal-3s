@@ -119,6 +119,7 @@
   .row .rsize { margin-top: 2px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .row .rsize b { color: var(--ink); font-weight: 800; }
   .row .rsize .cut { color: var(--ok); font-weight: 800; }
+  .row .rsize .grow { color: var(--warn); font-weight: 800; }
   .row .rdl {
     flex: 0 0 auto; font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
     background: var(--ink); color: var(--paper); border: 0; border-radius: 9px; padding: 8px 10px;
@@ -269,7 +270,7 @@
       <div class="canvas-wrap" id="mosCanvasWrap">
         <canvas id="mosCanvas" tabindex="0" role="img" aria-label="모자이크 편집 화면 — 가릴 곳을 드래그해 영역을 지정합니다"></canvas>
       </div>
-      <p class="canvas-note">번호판·이름 위를 손가락(마우스)으로 문지르듯 드래그하면 그 영역이 가려집니다. 여러 곳을 이어서 지정할 수 있어요.</p>
+      <p class="canvas-note">번호판·이름 위를 손가락(마우스)으로 문지르듯 드래그하면 그 영역이 가려집니다. 글자보다 조금 넉넉하게 잡고, 여러 곳을 이어서 지정할 수 있어요.</p>
       <div class="grid" style="margin-top:10px">
         <div class="field">
           <label>처리 방식</label>
@@ -395,8 +396,12 @@
   function fmtCut(from, to) {
     if (!from || !to) return "";
     var r = Math.round((1 - to / from) * 100);
-    if (r <= 0) return "0%";
-    return r + "%↓";
+    if (r > 0) return r + "%↓";
+    if (r < 0) return "▲" + Math.abs(r) + "% 커짐";
+    return "그대로";
+  }
+  function cutClass(from, to) {
+    return to > from ? "grow" : "cut";
   }
   function extOf(mime) {
     return mime === "image/png" ? "png" : mime === "image/webp" ? "webp" : "jpg";
@@ -800,17 +805,19 @@
         chain = chain.then(function () {
           setProg($("compProg"), idx, files.length, "(" + (idx + 1) + "/" + files.length + ") " + file.name + " 압축 중…");
           return decodeFile(file).then(function (img) {
+            var release = function () { if (typeof img.close === "function") { try { img.close(); } catch (e) {} } };
             return compressOne(img, { targetBytes: target, mime: mime, maxLong: maxLong }).then(function (res) {
+              release();
               if (!res) throw new Error("이 사진은 목표 용량까지 줄이지 못했습니다. 목표를 늘리거나 최대 긴 변을 줄여 주세요.");
               var outName = baseName(file.name) + "_" + labelBytes(target) + "." + extOf(mime);
               var thumbUrl = URL.createObjectURL(res.blob);
-              var meta = fmtSize(file.size) + " → <b>" + fmtSize(res.blob.size) + "</b> · <span class=\"cut\">" +
-                fmtCut(file.size, res.blob.size) + "</span> · " + res.w + "×" + res.h +
-                (res.scaled ? " (축소)" : "");
+              var meta = fmtSize(file.size) + " → <b>" + fmtSize(res.blob.size) + "</b> · <span class=\"" +
+                cutClass(file.size, res.blob.size) + "\">" + fmtCut(file.size, res.blob.size) + "</span> · " +
+                res.w + "×" + res.h + (res.scaled ? " (축소)" : "");
               $("compRows").appendChild(rowEl(outName, meta, thumbUrl, function () { download(res.blob, outName); }));
               comp.results.push({ name: outName, blob: res.blob });
               totalIn += file.size; totalOut += res.blob.size; okCount++;
-            });
+            }).catch(function (e) { release(); throw e; });
           }).catch(function (err) {
             var row = document.createElement("div");
             row.className = "row err";
@@ -1141,6 +1148,16 @@
   $("convQuality").addEventListener("input", function () {
     $("convQVal").textContent = (this.value >= 90 ? "높음 " : this.value >= 75 ? "보통 " : "작게 ") + this.value + "%";
   });
+  function syncConvQuality() {
+    var isPng = $("convFormat").value === "image/png";
+    $("convQuality").disabled = isPng;
+    $("convQuality").style.opacity = isPng ? ".4" : "1";
+    $("convQVal").textContent = isPng
+      ? "PNG는 설정 없음(무손실)"
+      : ($("convQuality").value >= 90 ? "높음 " : $("convQuality").value >= 75 ? "보통 " : "작게 ") + $("convQuality").value + "%";
+  }
+  $("convFormat").addEventListener("change", syncConvQuality);
+  syncConvQuality();
   function convSummaryText() {
     var fmt = extOf($("convFormat").value).toUpperCase();
     var max = parseInt($("convMax").value, 10) || 0;
@@ -1199,12 +1216,13 @@
             return toBlob(c, mime, mime === "image/png" ? undefined : q).then(function (blob) {
               var outName = baseName(file.name) + "." + extOf(mime);
               $("convRows").appendChild(rowEl(outName,
-                fmtSize(file.size) + " → <b>" + fmtSize(blob.size) + "</b> · <span class=\"cut\">" +
-                fmtCut(file.size, blob.size) + "</span> · " + w + "×" + h,
+                fmtSize(file.size) + " → <b>" + fmtSize(blob.size) + "</b> · <span class=\"" +
+                cutClass(file.size, blob.size) + "\">" + fmtCut(file.size, blob.size) + "</span> · " + w + "×" + h,
                 URL.createObjectURL(blob),
                 (function (b, n) { return function () { download(b, n); }; })(blob, outName)));
               conv.results.push({ name: outName, blob: blob });
               totalIn += file.size; totalOut += blob.size; okCount++;
+              if (typeof img.close === "function") { try { img.close(); } catch (e) {} }
             });
           }).catch(function (err) {
             var row = document.createElement("div");
