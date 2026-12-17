@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wow1251-pixel.github.io/hotdeal-3s/sitemap.xml
