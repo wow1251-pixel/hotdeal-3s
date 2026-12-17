@@ -656,8 +656,10 @@
 
   var FRIENDLY_PDF_ERR = 'PDF를 열 수 없습니다. 암호가 걸려 있거나 파일이 손상되었을 수 있습니다.';
 
+  var LOCKED_MSG = '암호가 걸린 PDF입니다. PDF 뷰어에서 암호를 먼저 풀어 저장한 뒤 다시 시도해 주세요.';
+
   async function pdfInfo(bytes) {
-    // pdf.js 우선, 실패하면 pdf-lib로 쪽수만이라도 얻는다.
+    // pdf.js 우선(미리보기까지 가능), 실패하면 pdf-lib로 쪽수만이라도 얻는다.
     try {
       var doc = await openPdfJs(bytes);
       var n = doc.numPages;
@@ -665,12 +667,17 @@
       return { pages: n, via: 'pdfjs' };
     } catch (e) {
       var lib = await ensurePdfLib();
+      var d;
       try {
-        var d = await lib.PDFDocument.load(bytes.slice(0), { ignoreEncryption: true, updateMetadata: false });
-        return { pages: d.getPageCount(), via: 'pdflib' };
+        d = await lib.PDFDocument.load(bytes.slice(0), { ignoreEncryption: true, updateMetadata: false });
       } catch (e2) {
         throw new Error(FRIENDLY_PDF_ERR);
       }
+      // 열람 암호가 걸린 파일은 페이지 복사 결과가 깨지므로 미리 막는다.
+      var locked = false;
+      try { locked = !!d.isEncrypted; } catch (e3) { locked = false; }
+      if (locked) throw new Error(LOCKED_MSG);
+      return { pages: d.getPageCount(), via: 'pdflib' };
     }
   }
 
@@ -942,7 +949,7 @@
           try { it.thumb = await pdfThumb(bytes, 130); } catch (e) { /* 썸네일 생략 */ }
         }
       } catch (e) {
-        it.warn = ' · 읽기 실패';
+        it.warn = ' · ' + ((e && e.message) || '읽기 실패');
         it.broken = true;
       }
       merge.items.push(it);
@@ -993,6 +1000,9 @@
         } catch (e) {
           throw new Error('“' + items[i].name + '” 파일을 열 수 없습니다. 암호가 걸려 있거나 손상된 PDF입니다.');
         }
+        var srcLocked = false;
+        try { srcLocked = !!src.isEncrypted; } catch (e) { srcLocked = false; }
+        if (srcLocked) throw new Error('“' + items[i].name + '” 은(는) 암호가 걸린 PDF입니다. 암호를 먼저 푼 뒤 다시 시도해 주세요.');
         var pages = await out.copyPages(src, src.getPageIndices());
         pages.forEach(function (p) { out.addPage(p); });
         donePages += pages.length;
