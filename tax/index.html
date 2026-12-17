@@ -572,11 +572,13 @@
     rows.className = "rows";
 
     var cardOk = c.card.deduction > 0;
+    var cardDesc = cardOk
+      ? "사용 " + won(c.card.total) + " · 문턱 " + won(c.card.threshold) + " · 기본한도 " + man(c.card.baseLimit) +
+        (c.card.add > 0 ? " + 추가 " + man(c.card.add) : "")
+      : "사용 " + won(c.card.total) + " < 문턱 " + won(c.card.threshold) + " — 아직 공제 0원";
     rows.appendChild(row(
       "신용카드 등 소득공제",
-      cardOk
-        ? "사용 " + won(c.card.total) + " · 문턱 " + won(c.card.threshold) + " · 추가한도 " + man(c.card.add)
-        : "사용 " + won(c.card.total) + " < 문턱 " + won(c.card.threshold) + " — 아직 공제 0원",
+      cardDesc,
       cardOk ? won(c.card.deduction) : "0원",
       cardOk ? "세금 약 " + won(c.card.deduction * c.rate * 1.1) + " 감소" : "문턱까지 " + won(c.card.excess),
       !cardOk
@@ -639,7 +641,7 @@
     }
 
     if (c.pensionRoom > 0) {
-      pbox.appendChild(point("②", "연금계좌에 <b>" + won(c.pensionRoom) + "</b> 더 넣으면 세액공제 <b>" + won(c.pensionRoom * c.pensionRate) + "</b>가 늘어납니다. <b>12월 31일 입금분</b>까지 올해 것으로 인정됩니다."));
+      pbox.appendChild(point("②", "연금계좌에 <b>" + won(c.pensionRoom) + "</b> 더 넣으면 세액공제가 <b>" + won(c.pensionRoom * c.pensionRate) + "</b> 늘어납니다. <b>12월 31일 입금분</b>까지 올해 것으로 인정됩니다."));
     } else {
       pbox.appendChild(point("②", "연금계좌 900만원 한도를 모두 채웠습니다. 추가 납입은 세액공제가 없으니 ISA 만기 자금 전환(10%, 최대 300만원 추가)만 확인하세요."));
     }
