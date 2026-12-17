@@ -268,7 +268,7 @@
     <div class="card">
       <div class="step"><span class="n">1</span><h3>나눌 PDF 파일 선택</h3><span class="hint">1개</span></div>
       <label class="drop" id="splitDrop">
-        <input class="dz-input" type="file" id="splitInput" accept="application/pdf,.pdf" aria-label="PDF 파일 선택">
+        <input class="dz-input" type="file" id="splitInput" accept="application/pdf,.pdf" multiple aria-label="PDF 파일 선택">
         <div class="icon">✂️</div>
         <div class="big">PDF 파일을 끌어다 놓거나 눌러서 선택</div>
         <div class="sub">페이지를 골라 새 PDF로 뽑거나, 낱장으로 전부 분할합니다</div>
@@ -382,7 +382,7 @@
       <div class="card">
         <div class="step"><span class="n">1</span><h3>PDF 파일 선택</h3></div>
         <label class="drop" id="p2iDrop">
-        <input class="dz-input" type="file" id="p2iInput" accept="application/pdf,.pdf" aria-label="PDF 파일 선택">
+        <input class="dz-input" type="file" id="p2iInput" accept="application/pdf,.pdf" multiple aria-label="PDF 파일 선택">
           <div class="icon">🖼️</div>
           <div class="big">PDF를 끌어다 놓거나 눌러서 선택</div>
           <div class="sub">각 페이지를 이미지 파일로 바꿔 드립니다</div>
@@ -436,7 +436,7 @@
       <div class="card">
         <div class="step"><span class="n">1</span><h3>줄일 PDF 파일 선택</h3></div>
         <label class="drop" id="cmpDrop">
-        <input class="dz-input" type="file" id="cmpInput" accept="application/pdf,.pdf" aria-label="PDF 파일 선택">
+        <input class="dz-input" type="file" id="cmpInput" accept="application/pdf,.pdf" multiple aria-label="PDF 파일 선택">
           <div class="icon">🗜️</div>
           <div class="big">PDF를 끌어다 놓거나 눌러서 선택</div>
           <div class="sub">첨부·메일 용량 제한에 걸릴 때 유용합니다</div>
@@ -1453,6 +1453,7 @@
   bindDrop($('#p2iDrop'), p2iInput, async function (files) {
     var f = files[0];
     if (!f) return;
+    var many = files.length > 1;
     try {
       var bytes = await bytesOf(f);
       var info = await pdfInfo(bytes);
@@ -1464,7 +1465,7 @@
       $('#p2iGrid').innerHTML = '';
       $('#p2iZip').style.display = 'none';
       $('#p2iBtn').disabled = false;
-      setStatus($('#p2iStatus'), info.pages + '쪽 PDF를 불러왔습니다. 형식을 고르고 변환을 눌러 주세요.', 'info');
+      setStatus($('#p2iStatus'), (many ? 'PDF→이미지는 한 파일씩 처리합니다. 첫 번째 파일을 열었습니다. ' : '') + info.pages + '쪽 PDF를 불러왔습니다. 형식을 고르고 변환을 눌러 주세요.', 'info');
       try { var t = await pdfThumb(bytes, 120); $('#p2iThumb').innerHTML = '<img alt="" src="' + t + '">'; } catch (e) {}
     } catch (e) {
       setStatus($('#p2iStatus'), e.message, 'err');
@@ -1559,6 +1560,7 @@
   bindDrop($('#cmpDrop'), cmpInput, async function (files) {
     var f = files[0];
     if (!f) return;
+    var many = files.length > 1;
     try {
       var bytes = await bytesOf(f);
       var info = await pdfInfo(bytes);
@@ -1569,7 +1571,7 @@
       $('#cmpPages').textContent = info.pages + '쪽';
       $('#cmpBtn').disabled = false;
       hideResult($('#cmpResult'));
-      setStatus($('#cmpStatus'), info.pages + '쪽 · ' + fmtSize(bytes.length) + ' 파일을 불러왔습니다.', 'info');
+      setStatus($('#cmpStatus'), (many ? '압축은 한 파일씩 처리합니다. 첫 번째 파일을 열었습니다. ' : '') + info.pages + '쪽 · ' + fmtSize(bytes.length) + ' 파일을 불러왔습니다.', 'info');
       try { var t = await pdfThumb(bytes, 120); $('#cmpThumb').innerHTML = '<img alt="" src="' + t + '">'; } catch (e) {}
     } catch (e) {
       setStatus($('#cmpStatus'), e.message, 'err');
