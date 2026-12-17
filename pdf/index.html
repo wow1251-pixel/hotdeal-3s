@@ -437,7 +437,7 @@
         <div class="step"><span class="n">1</span><h3>줄일 PDF 파일 선택</h3></div>
         <label class="drop" id="cmpDrop">
         <input class="dz-input" type="file" id="cmpInput" accept="application/pdf,.pdf" multiple aria-label="PDF 파일 선택">
-          <div class="icon">🗜️</div>
+          <div class="icon">📉</div>
           <div class="big">PDF를 끌어다 놓거나 눌러서 선택</div>
           <div class="sub">첨부·메일 용량 제한에 걸릴 때 유용합니다</div>
         </label>
@@ -1094,6 +1094,12 @@
     $('#splitPages').textContent = info.pages + '쪽';
     $('#splitRange').value = '';
     $('#splitRange').placeholder = '예: 1-3, 5 (1~' + info.pages + '쪽)';
+    $('#splitThumb').innerHTML = '<span class="ph">PDF</span>';
+    if (info.via === 'pdfjs') {
+      pdfThumb(bytes, 130).then(function (t) {
+        if (split.file === file) $('#splitThumb').innerHTML = '<img alt="1쪽 미리보기" src="' + t + '">';
+      }).catch(function () {});
+    }
     $('#splitEachArea').querySelector('.note').innerHTML = '한 파일이 <b>1쪽짜리 PDF ' + info.pages + '개</b>로 나뉘어 <b>ZIP</b> 한 개로 저장됩니다.';
     if (split.mode === 'each') updateSplitSelInfo();
 
@@ -1620,13 +1626,18 @@
       var after = outBytes.length;
       var blobOut = new Blob([outBytes], { type: 'application/pdf' });
       var name = baseName(cmp.file.name) + '-압축-' + stamp() + '.pdf';
-      downloadBlob(blobOut, name);
       var ratio = Math.round((1 - after / before) * 100);
-      var msg = ratio > 0
-        ? '완료! ' + fmtSize(before) + ' → ' + fmtSize(after) + ' (' + ratio + '% 감소)'
-        : '완료했지만 원본보다 ' + fmtSize(after) + '로 커졌습니다. 원본이 이미 충분히 압축된 경우입니다.';
-      setStatus($('#cmpStatus'), msg, ratio > 0 ? 'ok' : 'info');
-      showResult($('#cmpResult'), '<div class="t">' + (ratio > 0 ? '✅ 압축 완료' : 'ℹ️ 결과') + '</div><div class="d">' + fmtSize(before) + ' → ' + fmtSize(after) + ' · ' + cmp.pages + '쪽 · ' + name + '</div>');
+      if (after < before) {
+        downloadBlob(blobOut, name);
+        setStatus($('#cmpStatus'), '완료! ' + fmtSize(before) + ' → ' + fmtSize(after) + ' (' + ratio + '% 감소)', 'ok');
+        showResult($('#cmpResult'), '<div class="t">✅ 압축 완료</div><div class="d">' + fmtSize(before) + ' → ' + fmtSize(after) + ' · ' + cmp.pages + '쪽 · ' + name + '</div>');
+      } else {
+        // 원본이 이미 충분히 압축된 경우: 더 큰 파일을 자동으로 저장하지 않는다.
+        setStatus($('#cmpStatus'), '이 PDF는 이미 충분히 압축되어 있어, 다시 그린 결과가 ' + fmtSize(before) + ' → ' + fmtSize(after) + '로 오히려 커집니다. 자동 저장하지 않았습니다.', 'info');
+        showResult($('#cmpResult'), '<div class="t">ℹ️ 원본보다 커져서 저장하지 않았습니다</div><div class="d">' + fmtSize(before) + ' → ' + fmtSize(after) + ' · ' + cmp.pages + '쪽<br>필요하면 아래 버튼으로 저장할 수 있습니다.</div><button class="btn ghost sm" id="cmpSaveAnyway" type="button" style="margin-top:10px">그래도 저장</button>');
+        var savBtn = document.getElementById('cmpSaveAnyway');
+        if (savBtn) savBtn.addEventListener('click', function () { downloadBlob(blobOut, name); setStatus($('#cmpStatus'), '저장했습니다 · ' + fmtSize(after), 'ok'); });
+      }
     } catch (e) {
       setStatus($('#cmpStatus'), (e && e.message) || '압축에 실패했습니다.', 'err');
     } finally {
