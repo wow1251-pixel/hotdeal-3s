@@ -62,46 +62,6 @@
       ],
       "shortsUrl": "https://www.youtube.com/shorts/9xstcy6w1Ok",
       "affiliateUrl": null
-    },
-    {
-      "id": "clear-shampoo-set",
-      "name": "클리어 샴푸 650ml 2개 + 샴푸브러시",
-      "brand": "클리어",
-      "category": "life",
-      "categoryLabel": "생활",
-      "price": 11460,
-      "refPrice": null,
-      "refPriceLabel": null,
-      "source": "핫딜 소싱 레이더(에펨코리아 핫딜) · 지마켓",
-      "checkedAt": "2026-12-16",
-      "badge": "소싱 후보",
-      "features": [
-        "650ml 두 병 + 브러시 구성",
-        "추천 29·댓글 30으로 반응 높았던 딜",
-        "쇼츠 소재 후보 (미검증)"
-      ],
-      "shortsUrl": null,
-      "affiliateUrl": null
-    },
-    {
-      "id": "vivid-kitchen-hot-sauce",
-      "name": "비비드키친 저칼로리 크레이지핫소스",
-      "brand": "비비드키친",
-      "category": "life",
-      "categoryLabel": "생활",
-      "price": 4340,
-      "refPrice": null,
-      "refPriceLabel": null,
-      "source": "핫딜 소싱 레이더(에펨코리아 핫딜) · 쿠팡",
-      "checkedAt": "2026-12-16",
-      "badge": "소싱 후보",
-      "features": [
-        "저칼로리 핫소스 단품",
-        "4,340원 소액 딜",
-        "쇼츠 소재 후보 (미검증)"
-      ],
-      "shortsUrl": null,
-      "affiliateUrl": null
     }
   ]
 }

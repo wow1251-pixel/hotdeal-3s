@@ -161,18 +161,65 @@
     <h1>💸 오늘의 핫딜 모아보기</h1>
     <p class="sub">오늘의체크템 쇼츠에서 직접 다룬 제품만 골라 담았습니다. 카테고리로 골라 보고, 가격이 진짜 최저가인지 판독기로 확인하세요.</p>
     <div class="meta">
-      <span id="updated">기준일 불러오는 중</span>
-      <span id="count">상품 집계 중</span>
+      <span id="updated">2026-12-18 기준</span>
+      <span id="count">3개 상품</span>
+      <span>쇼츠에서 다룬 제품만</span>
     </div>
   </header>
 
   <nav class="filters" id="filters" aria-label="카테고리 필터"></nav>
+  <!-- 목록은 JS 없이도 보이도록 정적 HTML로 미리 그려 둡니다. JS가 deals.json을 읽으면 같은 내용으로 다시 그립니다. -->
   <main class="list" id="list" aria-live="polite">
-    <div class="skeleton"></div>
-    <div class="skeleton"></div>
+    <article class="card" data-id="logitech-mx-master-4">
+      <div class="card-top"><span class="tag cat">데스크</span><span class="tag">쇼츠 1화</span></div>
+      <h2>로지텍 MX Master 4 무선 마우스</h2>
+      <div class="price-row"><strong>113,900<span>원</span></strong><span class="off">36.4% ↓</span><s>179,000원</s></div>
+      <p class="ref">할인율은 제조사 정가 179,000원 대비</p>
+      <ul class="feat">
+        <li>손목을 덜 꺾는 인체공학 그립</li>
+        <li>8버튼 + 다크필드 센서</li>
+        <li>로지텍 플로우로 기기 3대 전환</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.youtube.com/shorts/ROe4RGLFF3o" target="_blank" rel="noopener">쇼츠에서 보기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-16 · 오늘의체크템 1화 · 지마켓</p>
+    </article>
+    <article class="card" data-id="north-bayou-nb-a5">
+      <div class="card-top"><span class="tag cat">데스크</span><span class="tag">쇼츠 2화</span></div>
+      <h2>노스바유 NB A5 싱글 모니터암</h2>
+      <div class="price-row"><strong>19,900<span>원</span></strong></div>
+      <ul class="feat">
+        <li>모니터 스탠드 빼고 책상 아래 공간 확보</li>
+        <li>높이·각도 조절로 눈높이 맞춤</li>
+        <li>무료배송 기준 2만원 이하</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.youtube.com/shorts/4vEnlVCyeO4" target="_blank" rel="noopener">쇼츠에서 보기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-16 · 오늘의체크템 2화 · 쿠팡</p>
+    </article>
+    <article class="card" data-id="gompyo-hanil-washable-blanket">
+      <div class="card-top"><span class="tag cat">가전</span><span class="tag">쇼츠 3화</span></div>
+      <h2>곰표한일 워셔블 전기요 (중형 100×180cm)</h2>
+      <div class="price-row"><strong>24,900<span>원</span></strong><span class="off">37.3% ↓</span><s>39,729원</s></div>
+      <p class="ref">할인율은 온라인 최저가 참고 39,729원 대비</p>
+      <ul class="feat">
+        <li>드럼세탁 가능한 워셔블 원단</li>
+        <li>1인용 중형, 소비전력 120W</li>
+        <li>24,900원 무료배송</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.youtube.com/shorts/9xstcy6w1Ok" target="_blank" rel="noopener">쇼츠에서 보기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-17 · 오늘의체크템 3화 · 카카오쇼핑</p>
+    </article>
   </main>
 
-  <section class="note" id="price-note"></section>
+  <section class="note" id="price-note"><h3>가격 읽는 법</h3><p>가격은 표시된 확인일 기준이며, 재고·쿠폰·카드할인에 따라 달라질 수 있습니다. 결제 전 판매 페이지에서 최종 금액을 확인하세요.</p></section>
 
   <section class="note">
     <h3>공정위·쿠팡 파트너스 안내</h3>
@@ -236,7 +283,7 @@
     </details>
     <details>
       <summary>왜 어떤 상품은 링크가 없나요?</summary>
-      <p>제휴 링크가 없는 상품이거나, 그 시점에 판매 페이지 주소가 안정적으로 유지되지 않는 경우입니다. 없는 링크를 억지로 만들지 않고 이름만 남깁니다.</p>
+      <p>지금은 모든 상품이 쇼츠 링크로 연결됩니다. 제휴(구매) 링크는 확보된 상품에만 붙이고, 어떤 링크도 없는 상품은 목록에 올리지 않습니다. 그래서 눌렀는데 갈 곳 없는 항목은 이 페이지에 없습니다.</p>
     </details>
     <details>
       <summary>쿠팡 외 다른 판매처는 없나요?</summary>
@@ -271,7 +318,7 @@
   </nav>
   <footer>
     오늘의체크템 · 오늘의 핫딜 모아보기<br />
-    <span>이 페이지는 서버 없이 브라우저에서만 그려집니다. 입력·방문 기록을 따로 저장하지 않습니다.</span>
+    <span>목록은 정적 HTML로 미리 그려 두고, 상세 정보(가격·기준일)만 deals.json에서 갱신합니다. 방문 기록을 따로 저장하지 않습니다.</span>
   </footer>
 </div>
 
@@ -339,7 +386,9 @@
       short.rel = "noopener";
       actions.appendChild(short);
     } else {
-      actions.appendChild(el("span", "btn primary pending", "제휴 링크 준비 중"));
+      var direct = el("a", "btn primary", "판독기에서 확인");
+      direct.href = "../";
+      actions.appendChild(direct);
     }
     var check = el("a", "btn ghost", "가격 판독");
     check.href = "../";
@@ -395,16 +444,15 @@
       renderFilters();
       renderList();
     })
-    .catch(function (err) {
-      var list = document.getElementById("list");
-      list.innerHTML = "";
+    .catch(function () {
+      // 정적 HTML로 미리 그려 둔 카드를 그대로 두고, 안내만 덧붙입니다.
+      if (document.getElementById("static-note")) return;
       var box = el("section", "note");
-      box.appendChild(el("h3", null, "상품 목록을 불러오지 못했습니다"));
-      box.appendChild(el("p", null, "데이터 파일(deals.json)을 읽지 못했습니다 (" + err.message + "). 잠시 뒤 새로고침해 주세요."));
-      var a = el("a", "btn primary", "핫딜 3초 판독기로 가기");
-      a.href = "../";
-      box.appendChild(a);
-      list.appendChild(box);
+      box.id = "static-note";
+      box.appendChild(el("h3", null, "최신 정보를 불러오지 못했습니다"));
+      box.appendChild(el("p", null, "화면에 보이는 목록은 페이지에 저장된 마지막 내용입니다. 가격은 확인일 기준이므로 결제 전 판매 페이지에서 최종 금액을 확인해 주세요."));
+      var list = document.getElementById("list");
+      list.parentNode.insertBefore(box, list.nextSibling);
     });
 })();
 </script>

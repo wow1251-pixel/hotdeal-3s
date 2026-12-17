@@ -109,6 +109,41 @@
   }
   .links a span { font-size: 10.5px; font-weight: 600; color: var(--muted); }
   .links a.wide { grid-column: 1 / -1; }
+
+  .switch {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 11px;
+    padding: 11px 12px; cursor: pointer;
+  }
+  .switch input { width: 20px; height: 20px; flex: 0 0 auto; accent-color: var(--accent); margin: 0; }
+  .switch .txt { font-size: 12.5px; font-weight: 800; }
+  .switch .txt small { display: block; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+
+  .save-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .save-row .hint { font-size: 10.5px; color: var(--muted); }
+  .clear-btn {
+    font: inherit; font-size: 11.5px; font-weight: 700; color: var(--muted);
+    background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
+    padding: 7px 10px; cursor: pointer;
+  }
+  .clear-btn:active { transform: scale(.97); }
+
+  .cta { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); }
+  .cta > h2 { margin: 0; font-size: 13px; font-weight: 800; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+  .cta > h2 em { font-style: normal; color: var(--accent); }
+  .cta > p.lead { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; }
+  .cta-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .cta-slot { border: 1px dashed var(--line); border-radius: 12px; padding: 11px 12px; background: var(--bg); display: flex; flex-direction: column; gap: 4px; }
+  .cta-slot b { font-size: 12.5px; }
+  .cta-slot span { font-size: 10.5px; font-weight: 800; color: var(--muted); background: var(--chip); border-radius: 999px; padding: 2px 8px; align-self: flex-start; }
+  .cta-slot small { font-size: 10.5px; color: var(--muted); line-height: 1.55; }
+  .cta .note-line { margin: 10px 0 0; font-size: 11px; color: var(--muted); line-height: 1.7; }
+  .cta .note-line b { color: var(--ink); }
+  .cta ul { margin: 8px 0 0; padding-left: 16px; }
+  .cta li { font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+  .cta li b { color: var(--ink); }
+  .cost-note { margin: 9px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.65; }
+
   footer { text-align: center; font-size: 11px; color: var(--muted); line-height: 1.75; padding: 4px 0 0; }
   .panel[hidden] { display: none; }
   @media (min-width: 620px) { h1 { font-size: 29px; } .grid { grid-template-columns: 1fr 1fr 1fr; } .grid .full { grid-column: span 3; } }
@@ -121,6 +156,10 @@
   <header>
     <h1>🏗️ 평수·자재 물량<br />3초 계산기</h1>
     <p class="sub">평↔㎡, 도배 롤, 장판·타일·페인트, 레미콘 루베까지. 현장에서 발주 전에 바로 확인하는 용도입니다. 숫자는 브라우저 안에서만 계산됩니다.</p>
+    <div class="save-row">
+      <span class="hint">입력값은 이 기기 브라우저에만 저장됩니다 · 서버 전송 없음</span>
+      <button type="button" class="clear-btn" id="clear-inputs">입력값 지우기</button>
+    </div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="계산 종류">
@@ -228,6 +267,14 @@
           <input id="loss" type="text" inputmode="decimal" value="10" autocomplete="off" />
           <span class="hint">로스·재단 손실</span>
         </div>
+        <div class="field full">
+          <label class="switch" for="ceil-include">
+            <input id="ceil-include" type="checkbox" />
+            <span class="txt">천장 면적 포함 (천장까지 도배)
+              <small>켜면 바닥면적을 벽면적에 더해 벽지·초배지 롤 수를 계산합니다</small>
+            </span>
+          </label>
+        </div>
       </div>
       <div class="out" style="margin-top:10px" id="space-out"></div>
     </div>
@@ -274,15 +321,53 @@
           <input id="roll-width" type="text" inputmode="decimal" value="1.8" autocomplete="off" />
           <span class="hint">장판 롤 폭 1.8m가 흔함</span>
         </div>
+        <div class="field">
+          <label for="base-roll">초배지 1롤 시공면적 (㎡)</label>
+          <input id="base-roll" type="text" inputmode="decimal" value="53" autocomplete="off" />
+          <span class="hint">1.06m × 50m 롤이면 약 53㎡ (제품 라벨 확인)</span>
+        </div>
       </div>
       <div class="items" style="margin-top:10px" id="mat-out"></div>
     </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2><em>03</em> 부자재·참고 견적</h2>
+      <div class="items" id="aux-out"></div>
+      <p class="cost-note">참고 견적은 2026년 공개된 시세 자료(도배르만 2026 참고단가, 숨고·크몽 시공 시세, 조달청 자재단가 범위)를 <b>자재+인건비</b> 기준으로 묶은 대략 범위입니다. 부가세·철거·폐기물·가구 이동·바탕 보수는 별도이고, 지역과 자재 등급에 따라 크게 달라지므로 실제 계약 전 견적서로 확인하세요.</p>
+    </div>
+
+    <section class="cta" style="margin-top:12px" id="cta-quote" aria-label="견적 비교·자재 구매 안내">
+      <h2><em>04</em> 견적 비교 · 자재 구매</h2>
+      <p class="lead">위 수량을 들고 견적을 받으면 업체마다 금액이 왜 다른지 바로 보입니다. 아래 두 자리는 앞으로 견적 비교·자재 구매 제휴(CPA) 링크가 들어갈 자리입니다.</p>
+      <div class="cta-slots">
+        <div class="cta-slot">
+          <b>인테리어 견적 비교</b>
+          <span>제휴 링크 준비 중</span>
+          <small>같은 조건(롤 수·철거·초배 포함 여부)으로 2~3곳 견적을 받아 비교하는 용도로 연결할 예정입니다.</small>
+        </div>
+        <div class="cta-slot">
+          <b>자재 구매</b>
+          <span>제휴 링크 준비 중</span>
+          <small>벽지 롤·타일 박스·부자재를 계산된 수량으로 주문하는 링크가 들어갈 자리입니다.</small>
+        </div>
+      </div>
+      <p class="note-line"><b>솔직한 안내:</b> 지금 이 두 자리에는 링크가 없습니다. 없는 제휴 링크를 있는 것처럼 걸지 않았고, 광고비를 받고 특정 업체를 추천하지도 않습니다. 연결이 생기면 링크임을 명시하고 이 자리에 표시합니다. 그때까지는 아래 요령으로 직접 비교하세요.</p>
+      <ul>
+        <li><b>같은 조건으로 비교</b> — 벽지 제품명·롤 수, 천장 포함 여부, 기존 벽지 철거와 초배 범위를 맞춰야 총액 비교가 됩니다.</li>
+        <li><b>포함 항목 확인</b> — 부가세, 철거·폐기물, 가구 이동·보양, 바탕 보수(퍼티·곰팡이)가 견적서에 있는지 봅니다.</li>
+        <li><b>수량 대조</b> — 이 계산기의 롤·박스 수와 업체 견적 수량이 크게 다르면 여유율과 롤당 면적 기준을 물어보세요.</li>
+        <li><b>하자·A/S 조건</b> — 들뜸·이음새·줄눈 하자 보수 기간과 반품 기한을 계약 전에 적어 두세요.</li>
+      </ul>
+    </section>
 
     <div class="note" style="margin-top:12px">
       <h3>계산 방식</h3>
       <ul>
         <li><b>벽면적</b> = (가로 + 세로) × 2 × 천장고 − 창·문 면적</li>
-        <li><b>도배 롤 수</b> = 벽면적 × (1 + 여유율) ÷ 롤당 시공면적, 올림. 실크·합지 각각 계산합니다.</li>
+        <li><b>천장 포함</b>을 켜면 도배 시공면적 = 벽면적 + 바닥면적(천장)이 됩니다. 천장은 이음새·재단 손실이 벽보다 적어 같은 여유율을 적용합니다.</li>
+        <li><b>도배 롤 수</b> = 도배 시공면적 × (1 + 여유율) ÷ 롤당 시공면적, 올림. 실크·합지 각각 계산합니다.</li>
+        <li><b>초배지 롤 수</b> = 도배 시공면적 × (1 + 여유율) ÷ 초배지 롤당 면적(기본 53㎡), 올림.</li>
+        <li><b>타일 본드</b> = 타일 면적 × 3~4kg/㎡, <b>줄눈재</b> = 타일 면적 × 0.4~0.6kg/㎡. 타일 면적은 바닥면적 × (1 + 여유율)입니다.</li>
         <li><b>장판</b> = 바닥면적 × (1 + 여유율) ÷ 롤 폭 → 필요한 길이(m)</li>
         <li><b>타일</b> = 바닥면적 × (1 + 여유율) ÷ 1장 면적 → 장수, ÷ 박스당 장수 → 박스 수</li>
         <li><b>페인트</b> = (벽면적 + 천장면적) × 도포 횟수 ÷ 1L 도포면적</li>
@@ -384,14 +469,14 @@
     <p>도배 롤 수는 바닥면적이 아니라 <b>벽면적</b>에서 나옵니다. 벽면적은 (가로 + 세로) × 2 × 천장고에서 창·문 면적을 뺀 값입니다. 예를 들어 5m × 4m, 천장고 2.4m인 방이라면 둘레 18m × 2.4m = 43.2㎡에서 창호 3㎡를 빼 40.2㎡가 됩니다.</p>
     <p>여기에 <b>재단 손실과 여유율</b>을 더해야 합니다. 실크 1롤이 약 15㎡(1.06m × 15.6m), 합지 1롤이 16.5㎡ 안팎이지만, 실제로는 무늬 맞춤(합지)과 모서리 재단 때문에 롤당 시공면적이 줄어듭니다. 무늬가 큰 합지는 여유율을 10~15%까지 잡고, 단색 실크는 5~8%면 충분합니다. 롤당 시공면적은 거래처 견적서 값으로 바꿔 넣는 것이 가장 정확합니다.</p>
     <ul>
-      <li><b>천장 도배</b>를 할 때는 바닥면적을 별도로 더해야 합니다. 계산기의 벽면적에는 포함되지 않습니다.</li>
+      <li><b>천장 도배</b>를 할 때는 자재 물량 탭의 <b>천장 면적 포함</b>을 켜야 합니다. 켜면 바닥면적이 도배 시공면적에 더해져 벽지·초배지 롤 수가 같이 늘어납니다.</li>
       <li><b>몰딩·걸레받이</b>는 길이(m)로 따로 발주합니다. 둘레와 문틀 길이를 합산하세요.</li>
-      <li><b>철거 후 재시공</b>이면 벽지 잔여물로 접착이 약해지므로 초배지 수량이 추가됩니다.</li>
+      <li><b>철거 후 재시공</b>이면 벽지 잔여물로 접착이 약해지므로 초배지 수량이 추가됩니다. 계산기의 초배지 롤 수는 그 용도입니다.</li>
     </ul>
 
     <h3>3. 타일은 장수와 박스 수를 함께 봅니다</h3>
     <p>타일 소요량은 바닥면적 ÷ 1장 면적에 여유율을 곱해 장수를 구하고, 박스당 장수로 나눠 박스 수를 올림합니다. 600 × 600(0.36㎡)은 1박스 4장이 흔하고, 300 × 600(0.18㎡)은 1박스 8~10장, 300 × 300(0.09㎡)은 1박스 10~20장까지 제품마다 다릅니다. 박스당 장수는 반드시 자재 라벨이나 견적서로 확인하세요.</p>
-    <p>여유율은 시공 부위에 따라 다릅니다. 정사각형에 가까운 거실 바닥은 5~7%면 되지만, <b>대각 시공·모서리가 많은 욕실·계단</b>은 10~15%를 잡아야 합니다. 줄눈 나비(3~5mm)는 면적에 거의 영향을 주지 않지만, <b>타일 두께와 바탕 몰탈 두께</b>는 바닥 높이에 영향을 주므로 문턱 단차를 미리 확인해야 합니다. 접착제(본드)는 1㎡당 3~4kg, 줄눈재는 1㎡당 0.4~0.6kg 정도로 잡습니다.</p>
+    <p>여유율은 시공 부위에 따라 다릅니다. 정사각형에 가까운 거실 바닥은 5~7%면 되지만, <b>대각 시공·모서리가 많은 욕실·계단</b>은 10~15%를 잡아야 합니다. 줄눈 나비(3~5mm)는 면적에 거의 영향을 주지 않지만, <b>타일 두께와 바탕 몰탈 두께</b>는 바닥 높이에 영향을 주므로 문턱 단차를 미리 확인해야 합니다. 접착제(본드)는 1㎡당 3~4kg, 줄눈재는 1㎡당 0.4~0.6kg 정도로 잡으며, 계산기 <b>부자재·참고 견적</b> 카드에서 타일 면적에 맞춰 kg과 포 수를 자동으로 뽑아 줍니다.</p>
 
     <h3>4. 레미콘은 부피·차수·할증을 같이 봅니다</h3>
     <p>레미콘 물량은 가로 × 세로 × (두께 ÷ 100)로 ㎥(루베)를 구하고, 여기에 로스율을 더합니다. 1㎥는 1루베, 1,000리터입니다. 예를 들어 5m × 4m 바닥에 두께 10cm로 타설하면 2.0㎥이고, 로스 5%를 더해 2.1㎥가 됩니다.</p>
@@ -405,6 +490,7 @@
 
     <h3>5. 계산값과 견적이 벌어지는 이유</h3>
     <p>계산기는 도면상 수량을 뽑는 도구이고, 견적은 여기에 <b>손실·운반·폐기물·장비·인건비</b>가 붙은 값입니다. 계산값보다 10% 낮게 나온 견적은 대개 자재 등급이나 여유율을 낮춰 잡은 것일 수 있으므로, 수량과 규격을 함께 비교해야 합니다. 특히 <b>폐기물 처리비</b>는 철거 물량에 비례해 크게 붙으므로, 도배·타일 견적을 볼 때 철거·반출 항목이 따로 있는지 확인하세요.</p>
+    <p>계산기의 <b>부자재·참고 견적</b> 카드는 공개된 2026년 시세 자료를 범위로 묶은 값입니다. 도배는 시공면적(벽+천장) ㎡당, 타일은 바닥 평당으로 계산하고, 모두 <b>자재+인건비</b> 기준이라 부가세·철거·폐기물·가구 이동은 빠져 있습니다. 실제 견적서와 비교할 때는 이 항목들이 포함됐는지부터 확인하시길 권합니다.</p>
     <p class="sg-note">이 계산기는 현장 참고용입니다. 실제 발주 수량은 자재 규격, 시공 방식, 업체 견적과 손실률에 따라 달라질 수 있으므로, 최종 수량은 담당자와 한 번 더 확인해 주세요. 입력값은 서버로 전송되지 않습니다.</p>
 
     <h3>자주 묻는 질문</h3>
@@ -414,7 +500,7 @@
     </details>
     <details>
       <summary>도배 롤 수가 실제보다 적게 나옵니다.</summary>
-      <p>천장 도배와 창호·문 면적, 무늬 맞춤 손실이 빠졌을 가능성이 큽니다. 합지에 무늬가 크면 여유율을 10~15%로 올리고, 롤당 시공면적을 거래처 값으로 바꿔 다시 계산해 보세요.</p>
+      <p>천장 도배 여부, 창호·문 면적, 무늬 맞춤 손실이 빠졌을 가능성이 큽니다. <b>천장 면적 포함</b>을 켜고, 합지에 무늬가 크면 여유율을 10~15%로 올리고, 롤당 시공면적을 거래처 값으로 바꿔 다시 계산해 보세요.</p>
     </details>
     <details>
       <summary>타일 박스 수는 올림하면 되나요?</summary>
@@ -434,7 +520,7 @@
     </details>
     <details>
       <summary>입력한 치수가 저장되나요?</summary>
-      <p>아니요. 계산은 브라우저 안에서만 이뤄지고 어디에도 저장·전송되지 않습니다. 새로고침하면 입력값은 사라집니다.</p>
+      <p>이 기기의 브라우저 저장소(localStorage)에만 저장됩니다. 서버로 전송되지 않고, 다른 사람이 볼 수 없습니다. 모바일에서 새로고침하거나 창을 닫아도 마지막 입력값이 남아 다시 계산할 수 있고, 위쪽 <b>입력값 지우기</b> 버튼이나 브라우저 데이터 삭제로 바로 지울 수 있습니다.</p>
     </details>
   </section>
 
@@ -462,6 +548,56 @@
   "use strict";
 
   var PYEONG = 3.305785;
+
+  /* ── 입력값 저장 (이 브라우저에만) ────────────────── */
+  var STORE_KEY = "checktem_calc_v1";
+  var SAVE_IDS = [
+    "pyeong", "sqm", "pyeong-type", "supply", "ratio", "exclusive",
+    "w", "d", "h", "open", "loss", "ceil-include",
+    "roll-silk", "roll-hapji", "tile-size", "tile-box", "paint-cover", "paint-coat", "roll-width", "base-roll",
+    "cw", "cd", "ct", "closs", "track", "unit-weight",
+    "conc-area", "conc-pyeong", "conc-t", "conc-loss"
+  ];
+  function storeGet() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function storeSet(obj) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+  function saveInputs() {
+    var data = storeGet();
+    SAVE_IDS.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      data[id] = el.type === "checkbox" ? (el.checked ? "1" : "0") : el.value;
+    });
+    storeSet(data);
+  }
+  function restoreInputs() {
+    var data = storeGet();
+    SAVE_IDS.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || !(id in data)) return;
+      if (el.type === "checkbox") el.checked = data[id] === "1";
+      else if (typeof data[id] === "string") el.value = data[id];
+    });
+    if ("tab" in data && ["tab-btn-area", "tab-btn-mat", "tab-btn-conc"].indexOf(data.tab) >= 0) return data.tab;
+    return null;
+  }
+  function saveTab(key) {
+    var data = storeGet();
+    data.tab = key;
+    storeSet(data);
+  }
+  function manWon(x) {
+    if (!isFinite(x) || x <= 0) return "0원";
+    var m = x / 10000;
+    if (m >= 10000) return fmt(m / 10000, 2) + "억원";
+    return fmt(Math.round(m), 0) + "만원";
+  }
+  function rangeText(low, high) {
+    return manWon(low) + " ~ " + manWon(high);
+  }
 
   function n(id) {
     var v = document.getElementById(id).value.replace(/,/g, "").replace(/[^0-9.]/g, "");
@@ -516,6 +652,7 @@
       btn.setAttribute("aria-selected", on ? "true" : "false");
       if (on) panel.removeAttribute("hidden"); else panel.setAttribute("hidden", "");
     });
+    saveTab(key);
   }
   tabs.forEach(function (t) {
     document.getElementById(t[0]).addEventListener("click", function () { selectTab(t[0]); });
@@ -582,18 +719,24 @@
     var w = n("w"), d = n("d"), h = n("h"), open = n("open"), loss = n("loss") / 100;
     var floor = w * d;
     var wall = Math.max(0, (w + d) * 2 * h - open);
+    var ceilOn = document.getElementById("ceil-include").checked;
+    var paperBase = Math.max(0, wall + (ceilOn ? floor : 0));
+    var papered = paperBase * (1 + loss);
 
     var space = document.getElementById("space-out");
     space.innerHTML = "";
     space.appendChild(stat("바닥면적", fmt(w) + "m × " + fmt(d) + "m", fmt(floor, 1), "㎡", true));
     space.appendChild(stat("벽면적", "(가로+세로)×2×높이 − 창·문", fmt(wall, 1), "㎡"));
-    space.appendChild(stat("천장면적", "바닥면적과 동일", fmt(floor, 1), "㎡"));
+    space.appendChild(stat("도배 시공면적", ceilOn ? "벽 + 천장 포함" : "벽만 (천장 미포함)", fmt(paperBase, 1), "㎡"));
+    space.appendChild(stat("천장면적", ceilOn ? "도배에 포함됨" : "바닥면적 (미포함)", fmt(floor, 1), "㎡"));
     space.appendChild(stat("평수 환산", "바닥면적 기준", fmt(floor / PYEONG, 1), "평"));
-    space.appendChild(stat("여유 반영 벽면적", "+" + fmt(loss * 100) + "%", fmt(wall * (1 + loss), 1), "㎡"));
+    space.appendChild(stat("여유 반영 도배면적", "+" + fmt(loss * 100) + "%", fmt(papered, 1), "㎡"));
 
     var silk = n("roll-silk"), hapji = n("roll-hapji");
-    var silkRoll = silk > 0 ? ceil(wall * (1 + loss) / silk) : 0;
-    var hapjiRoll = hapji > 0 ? ceil(wall * (1 + loss) / hapji) : 0;
+    var silkRoll = silk > 0 ? ceil(papered / silk) : 0;
+    var hapjiRoll = hapji > 0 ? ceil(papered / hapji) : 0;
+    var baseRollArea = n("base-roll");
+    var baseRolls = baseRollArea > 0 ? ceil(papered / baseRollArea) : 0;
 
     var rw = n("roll-width");
     var floorLen = rw > 0 ? Math.ceil(floor * (1 + loss) / rw * 10) / 10 : 0;
@@ -610,9 +753,11 @@
     var out = document.getElementById("mat-out");
     out.innerHTML = "";
     out.appendChild(item("🧻 도배 · 실크", fmt(silkRoll), "롤",
-      "벽 " + fmt(wall, 1) + "㎡ + 여유 " + fmt(loss * 100) + "% ÷ 롤당 " + fmt(silk, 1) + "㎡"));
+      (ceilOn ? "벽+천장 " : "벽 ") + fmt(paperBase, 1) + "㎡ + 여유 " + fmt(loss * 100) + "% ÷ 롤당 " + fmt(silk, 1) + "㎡"));
     out.appendChild(item("🧻 도배 · 합지", fmt(hapjiRoll), "롤",
-      "같은 벽면적 기준 ÷ 롤당 " + fmt(hapji, 1) + "㎡"));
+      "같은 시공면적 기준 ÷ 롤당 " + fmt(hapji, 1) + "㎡"));
+    out.appendChild(item("📄 초배지", fmt(baseRolls), "롤",
+      "도배와 같은 면적 ÷ 초배지 1롤 " + fmt(baseRollArea, 1) + "㎡ · 철거 후 재시공·바탕 보수 시 필요"));
     out.appendChild(item("🟫 장판·바닥재", fmt(floorLen), "m",
       "바닥 " + fmt(floor, 1) + "㎡ + 여유 " + fmt(loss * 100) + "% ÷ 폭 " + fmt(rw, 2) + "m (롤 " + fmt(floorLen / 30, 1) + "롤, 30m 기준)"));
     out.appendChild(item("◻️ 타일", fmt(tileSheets) + "장 / " + fmt(tileBoxes) + "박스",
@@ -621,11 +766,38 @@
     out.appendChild(item("🎨 페인트", fmt(paintL), "L",
       "(벽 " + fmt(wall, 1) + " + 천장 " + fmt(floor, 1) + ") × " + coat + "회 ÷ 1L " + fmt(cover, 1) + "㎡ → " +
       (paintL > 18 ? fmt(paintL / 18, 1) + "통(18L)" : fmt(paintL / 4, 1) + "통(4L)")));
+
+    /* ── 부자재·참고 견적 ──────────────────────────────── */
+    var tileArea = floor * (1 + loss);
+    var bondLow = tileArea * 3, bondHigh = tileArea * 4;
+    var bondBagLow = ceil(bondLow / 20), bondBagHigh = ceil(bondHigh / 20);
+    var groutLow = tileArea * 0.4, groutHigh = tileArea * 0.6;
+    var groutBagLow = ceil(groutLow / 2), groutBagHigh = ceil(groutHigh / 2);
+    var pyeongFloor = floor / PYEONG;
+
+    var aux = document.getElementById("aux-out");
+    aux.innerHTML = "";
+    aux.appendChild(item("🧱 타일 본드·접착제", fmt(bondLow, 1) + "~" + fmt(bondHigh, 1) + "kg",
+      "",
+      "타일 " + fmt(tileArea, 1) + "㎡ × 3~4kg/㎡ → 20kg 포 " + bondBagLow + "~" + bondBagHigh + "포 · 600각 이상은 전용 본드(드라이픽스·에폭시) 확인"));
+    aux.appendChild(item("▫️ 줄눈재", fmt(groutLow, 2) + "~" + fmt(groutHigh, 2) + "kg",
+      "",
+      "타일 " + fmt(tileArea, 1) + "㎡ × 0.4~0.6kg/㎡ → 2kg 포 " + groutBagLow + "~" + groutBagHigh + "포 · 줄눈 나비 3~5mm 기준, 에폭시 줄눈은 별도"));
+    aux.appendChild(item("💸 도배(실크·초배 포함) 참고 견적", rangeText(papered * 10000, papered * 14000),
+      "",
+      "도배 시공면적 " + fmt(papered, 1) + "㎡ × 1.0만~1.4만원/㎡ (자재+인건비, 부가세·철거 별도)"));
+    aux.appendChild(item("💸 도배(합지·초배 포함) 참고 견적", rangeText(papered * 6000, papered * 9000),
+      "",
+      "같은 면적 × 0.6만~0.9만원/㎡ · 거주 중 시공은 가구 이동·보양이 더 붙습니다"));
+    aux.appendChild(item("💸 바닥 타일 참고 견적", rangeText(pyeongFloor * 80000, pyeongFloor * 200000),
+      "",
+      "바닥 " + fmt(pyeongFloor, 1) + "평 × 8만~20만원/평 (자재+인건비, 철거·폐기물 별도) · 저가 세라믹~고급 포세린"));
   }
 
-  ["w", "d", "h", "open", "loss", "roll-silk", "roll-hapji", "tile-box", "paint-cover", "paint-coat", "roll-width"].forEach(function (id) {
+  ["w", "d", "h", "open", "loss", "roll-silk", "roll-hapji", "tile-box", "paint-cover", "paint-coat", "roll-width", "base-roll"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", calcMat);
   });
+  document.getElementById("ceil-include").addEventListener("change", calcMat);
   document.getElementById("tile-size").addEventListener("change", calcMat);
 
   /* ── 탭 3: 레미콘 ─────────────────────────────────────── */
@@ -685,6 +857,24 @@
   calcMat();
   calcConc();
   calcConc2();
+
+  /* ── 저장값 복원·저장 연결 ──────────────────────────── */
+  var restoredTab = restoreInputs();
+  if (restoredTab) selectTab(restoredTab);
+  calcArea(lastArea === "sqm" ? "sqm" : "pyeong");
+  calcMat();
+  calcConc();
+  calcConc2();
+
+  document.querySelectorAll("input, select").forEach(function (el) {
+    if (!el.id) return;
+    el.addEventListener("input", saveInputs);
+    el.addEventListener("change", saveInputs);
+  });
+  document.getElementById("clear-inputs").addEventListener("click", function () {
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    location.reload();
+  });
 })();
 </script>
 </body>
