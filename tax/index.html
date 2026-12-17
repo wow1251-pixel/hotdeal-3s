@@ -532,8 +532,8 @@
 
   function render() {
     var v = collect();
-    document.getElementById("card-total").value =
-      (v.credit + v.debit + v.trad + v.transit + v.culture).toLocaleString("ko-KR");
+    var totalShown = v.credit + v.debit + v.trad + v.transit + (v.gross > 70000000 ? 0 : v.culture);
+    document.getElementById("card-total").value = totalShown.toLocaleString("ko-KR");
     document.getElementById("card-total-head").value = v.gross ? (v.gross * 0.25).toLocaleString("ko-KR") : "—";
 
     var resultBox = document.getElementById("result");
