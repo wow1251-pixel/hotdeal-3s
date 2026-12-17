@@ -1002,7 +1002,7 @@
         }
         var srcLocked = false;
         try { srcLocked = !!src.isEncrypted; } catch (e) { srcLocked = false; }
-        if (srcLocked) throw new Error('“' + items[i].name + '” 은(는) 암호가 걸린 PDF입니다. 암호를 먼저 푼 뒤 다시 시도해 주세요.');
+        if (srcLocked) throw new Error('“' + items[i].name + '” 파일은 암호나 권한 제한이 걸려 있어 합칠 수 없습니다. 암호를 푼 뒤 다시 시도해 주세요.');
         var pages = await out.copyPages(src, src.getPageIndices());
         pages.forEach(function (p) { out.addPage(p); });
         donePages += pages.length;
@@ -1040,7 +1040,7 @@
     var out = [];
     var seen = {};
     function push(n) {
-      if (!(n >= 1) || n > max) throw new Error('페이지 번호 ' + n + '은(는) 이 PDF에 없습니다. (1~' + max + '쪽)');
+      if (!(n >= 1) || n > max) throw new Error('이 PDF에 ' + n + '쪽은 없습니다. 1~' + max + '쪽 안에서 골라 주세요.');
       if (!seen[n]) { seen[n] = 1; out.push(n); }
     }
     for (var i = 0; i < parts.length; i++) {
@@ -1234,6 +1234,9 @@
       var lib = await ensurePdfLib();
       var base = baseName(split.file.name);
       var src = await lib.PDFDocument.load(split.bytes.slice(0), { ignoreEncryption: true, updateMetadata: false });
+      var splitLocked = false;
+      try { splitLocked = !!src.isEncrypted; } catch (e) { splitLocked = false; }
+      if (splitLocked) throw new Error('이 파일은 암호나 권한 제한이 걸려 있어 나눌 수 없습니다. 암호를 푼 뒤 다시 시도해 주세요.');
       var total = src.getPageCount();
 
       if (mode === 'range') {
