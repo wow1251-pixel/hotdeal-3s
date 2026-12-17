@@ -76,7 +76,7 @@
   .step h3{margin:0; font-size:15.5px; letter-spacing:-.2px}
   .step .hint{font-size:12.5px; color:var(--muted); font-weight:500}
   .drop{
-    display:block; border:2px dashed #c7d4ee; border-radius:14px; background:#fbfcff;
+    position:relative; display:block; border:2px dashed #c7d4ee; border-radius:14px; background:#fbfcff;
     padding:26px 18px; text-align:center; cursor:pointer; transition:.15s;
   }
   .drop:hover{border-color:#9db8ea; background:#f5f8ff}
@@ -84,7 +84,8 @@
   .drop .big{font-size:15px; font-weight:700; color:var(--ink)}
   .drop .sub{font-size:12.5px; color:var(--muted); margin-top:4px}
   .drop .icon{font-size:26px; line-height:1; margin-bottom:8px}
-  input[type="file"]{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+  .dz-input{position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:0; z-index:2; border:0; padding:0; margin:0}
+  .drop .icon,.drop .big,.drop .sub{position:relative; z-index:1}
   .btn{
     appearance:none; border:0; cursor:pointer; font:inherit; font-weight:700; font-size:14.5px;
     padding:12px 20px; border-radius:12px; background:var(--brand); color:#fff;
@@ -243,12 +244,12 @@
   <section class="panel active" id="panel-merge" role="tabpanel" aria-labelledby="tab-merge">
     <div class="card">
       <div class="step"><span class="n">1</span><h3>합칠 PDF 파일 선택</h3><span class="hint">여러 개 한 번에</span></div>
-      <label class="drop" id="mergeDrop" for="mergeInput">
+      <label class="drop" id="mergeDrop">
+        <input class="dz-input" type="file" id="mergeInput" accept="application/pdf,.pdf" multiple aria-label="PDF 파일 선택">
         <div class="icon">📄＋</div>
         <div class="big">PDF 파일을 끌어다 놓거나 눌러서 선택</div>
         <div class="sub">2개 이상 선택하면 바로 합칠 수 있습니다 · 파일은 서버로 전송되지 않습니다</div>
       </label>
-      <input type="file" id="mergeInput" accept="application/pdf,.pdf" multiple>
       <div class="empty" id="mergeEmpty">아직 선택한 파일이 없습니다.</div>
       <div class="grid-list" id="mergeList"></div>
       <div class="btn-row">
@@ -266,12 +267,12 @@
   <section class="panel" id="panel-split" role="tabpanel" aria-labelledby="tab-split" hidden>
     <div class="card">
       <div class="step"><span class="n">1</span><h3>나눌 PDF 파일 선택</h3><span class="hint">1개</span></div>
-      <label class="drop" id="splitDrop" for="splitInput">
+      <label class="drop" id="splitDrop">
+        <input class="dz-input" type="file" id="splitInput" accept="application/pdf,.pdf" aria-label="PDF 파일 선택">
         <div class="icon">✂️</div>
         <div class="big">PDF 파일을 끌어다 놓거나 눌러서 선택</div>
         <div class="sub">페이지를 골라 새 PDF로 뽑거나, 낱장으로 전부 분할합니다</div>
       </label>
-      <input type="file" id="splitInput" accept="application/pdf,.pdf">
       <div class="fileline" id="splitInfo" style="display:none">
         <span class="thumb" id="splitThumb"><span class="ph">PDF</span></span>
         <span style="min-width:0;flex:1">
@@ -327,12 +328,12 @@
     <div class="subpane active" id="pane-img2pdf">
       <div class="card">
         <div class="step"><span class="n">1</span><h3>사진·이미지 선택</h3><span class="hint">JPG · PNG · WebP 등</span></div>
-        <label class="drop" id="imgDrop" for="imgInput">
+        <label class="drop" id="imgDrop">
+        <input class="dz-input" type="file" id="imgInput" accept="image/*" multiple aria-label="이미지 파일 선택">
           <div class="icon">🖼️</div>
           <div class="big">이미지를 끌어다 놓거나 눌러서 선택</div>
           <div class="sub">여러 장을 고르면 A4 PDF 한 파일로 묶어 드립니다</div>
         </label>
-        <input type="file" id="imgInput" accept="image/*" multiple>
         <div class="empty" id="imgEmpty">아직 선택한 이미지가 없습니다.</div>
         <div class="grid-list" id="imgList"></div>
         <div class="btn-row">
@@ -380,12 +381,12 @@
     <div class="subpane" id="pane-pdf2img">
       <div class="card">
         <div class="step"><span class="n">1</span><h3>PDF 파일 선택</h3></div>
-        <label class="drop" id="p2iDrop" for="p2iInput">
+        <label class="drop" id="p2iDrop">
+        <input class="dz-input" type="file" id="p2iInput" accept="application/pdf,.pdf" aria-label="PDF 파일 선택">
           <div class="icon">🖼️</div>
           <div class="big">PDF를 끌어다 놓거나 눌러서 선택</div>
           <div class="sub">각 페이지를 이미지 파일로 바꿔 드립니다</div>
         </label>
-        <input type="file" id="p2iInput" accept="application/pdf,.pdf">
         <div class="fileline" id="p2iInfo" style="display:none">
           <span class="thumb" id="p2iThumb"><span class="ph">PDF</span></span>
           <span style="min-width:0;flex:1">
@@ -434,12 +435,12 @@
     <div class="subpane" id="pane-compress">
       <div class="card">
         <div class="step"><span class="n">1</span><h3>줄일 PDF 파일 선택</h3></div>
-        <label class="drop" id="cmpDrop" for="cmpInput">
+        <label class="drop" id="cmpDrop">
+        <input class="dz-input" type="file" id="cmpInput" accept="application/pdf,.pdf" aria-label="PDF 파일 선택">
           <div class="icon">🗜️</div>
           <div class="big">PDF를 끌어다 놓거나 눌러서 선택</div>
           <div class="sub">첨부·메일 용량 제한에 걸릴 때 유용합니다</div>
         </label>
-        <input type="file" id="cmpInput" accept="application/pdf,.pdf">
         <div class="fileline" id="cmpInfo" style="display:none">
           <span class="thumb" id="cmpThumb"><span class="ph">PDF</span></span>
           <span style="min-width:0;flex:1">
