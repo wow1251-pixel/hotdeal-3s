@@ -742,11 +742,13 @@
     var iw = img.width, ih = img.height;
     var longSide = Math.max(iw, ih);
     var scale = opts.maxLong > 0 ? Math.min(1, opts.maxLong / longSide) : 1;
+    /* 같은 형식이고 이미 목표 이하인 사진은 결과가 원본보다 커지지 않도록 상한을 둡니다. */
+    var target = Math.min(opts.targetBytes, opts.capBytes || opts.targetBytes);
     var attempt = function (pass) {
       var w = Math.max(24, Math.round(iw * scale));
       var h = Math.max(24, Math.round(ih * scale));
       var canvas = drawImageFit(img, w, h, opts.mime === "image/jpeg");
-      return qualityUnder(canvas, opts.mime, opts.targetBytes).then(function (best) {
+      return qualityUnder(canvas, opts.mime, target).then(function (best) {
         if (best) {
           return { blob: best.blob, q: best.q, w: canvas.width, h: canvas.height, scaled: scale < 0.999 };
         }
@@ -806,7 +808,9 @@
           setProg($("compProg"), idx, files.length, "(" + (idx + 1) + "/" + files.length + ") " + file.name + " 압축 중…");
           return decodeFile(file).then(function (img) {
             var release = function () { if (typeof img.close === "function") { try { img.close(); } catch (e) {} } };
-            return compressOne(img, { targetBytes: target, mime: mime, maxLong: maxLong }).then(function (res) {
+            var sameJpeg = mime === "image/jpeg" && /^image\/jpe?g$/i.test(file.type || "");
+            var capBytes = sameJpeg && file.size <= target ? Math.round(file.size * 0.96) : 0;
+            return compressOne(img, { targetBytes: target, mime: mime, maxLong: maxLong, capBytes: capBytes }).then(function (res) {
               release();
               if (!res) throw new Error("이 사진은 목표 용량까지 줄이지 못했습니다. 목표를 늘리거나 최대 긴 변을 줄여 주세요.");
               var outName = baseName(file.name) + "_" + labelBytes(target) + "." + extOf(mime);
@@ -835,7 +839,7 @@
         sum += '<div class="box"><span>원본 합계</span><b>' + fmtSize(totalIn) + "</b></div>";
         sum += '<div class="box hl"><span>결과 합계</span><b>' + fmtSize(totalOut) + "</b></div>";
         if (totalIn && totalOut) {
-          sum += '<div class="box hl"><span>줄어든 용량</span><b>' + Math.round((1 - totalOut / totalIn) * 100) + "%↓</b></div>";
+          sum += '<div class="box hl"><span>용량 변화</span><b>' + fmtCut(totalIn, totalOut) + "</b></div>";
         }
         $("compSum").innerHTML = sum;
         $("compZip").hidden = comp.results.length < 2;
