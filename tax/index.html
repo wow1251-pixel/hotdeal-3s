@@ -574,7 +574,8 @@
     var cardOk = c.card.deduction > 0;
     var cardDesc = cardOk
       ? "사용 " + won(c.card.total) + " · 문턱 " + won(c.card.threshold) + " · 기본한도 " + man(c.card.baseLimit) +
-        (c.card.add > 0 ? " + 추가 " + man(c.card.add) : "")
+        (c.card.add > 0 ? " + 추가 " + man(c.card.add) : "") +
+        (v.culture > 0 && v.gross > 7000 * MAN ? " (문화체육 " + won(v.culture) + "은 7천만원 초과로 제외)" : "")
       : "사용 " + won(c.card.total) + " < 문턱 " + won(c.card.threshold) + " — 아직 공제 0원";
     rows.appendChild(row(
       "신용카드 등 소득공제",

@@ -537,7 +537,7 @@
       "바닥 " + fmt(floor, 1) + "㎡ + 여유 " + fmt(loss * 100) + "% ÷ 폭 " + fmt(rw, 2) + "m (롤 " + fmt(floorLen / 30, 1) + "롤, 30m 기준)"));
     out.appendChild(item("◻️ 타일", fmt(tileSheets) + "장 / " + fmt(tileBoxes) + "박스",
       "",
-      "바닥 " + fmt(floor, 1) + "㎡ ÷ 1장 " + fmt(tileSize, 2) + "㎡ → 1박스 " + tileBox + "장"));
+      "바닥 " + fmt(floor, 1) + "㎡ + 여유 " + fmt(loss * 100) + "% ÷ 1장 " + fmt(tileSize, 2) + "㎡ → 1박스 " + tileBox + "장"));
     out.appendChild(item("🎨 페인트", fmt(paintL), "L",
       "(벽 " + fmt(wall, 1) + " + 천장 " + fmt(floor, 1) + ") × " + coat + "회 ÷ 1L " + fmt(cover, 1) + "㎡ → " +
       (paintL > 18 ? fmt(paintL / 18, 1) + "통(18L)" : fmt(paintL / 4, 1) + "통(4L)")));
