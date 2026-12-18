@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#f4f2ec" />
 <title>오늘의 핫딜 모아보기 · 오늘의체크템</title>
-<meta name="description" content="오늘의체크템 쇼츠에서 다룬 생활템·가전 핫딜을 한 페이지에 모았습니다. 카테고리로 골라 보고, 3초 판독기로 가격 거품까지 확인하세요." />
+<meta name="description" content="오늘의체크템 쇼츠에서 다룬 생활템·가전 핫딜과 시즌 인기 품목을 확인 가격으로 모았습니다. 품목명으로 검색하고, 3초 판독기로 가격 거품까지 확인하세요." />
 <meta property="og:title" content="오늘의 핫딜 모아보기 · 오늘의체크템" />
 <meta property="og:description" content="쇼츠에서 다룬 핫딜만 골라 담았습니다. 가격·재고는 확인 시점 기준." />
 <meta property="og:type" content="website" />
@@ -70,6 +70,33 @@
     font-size: 11.5px; font-weight: 600; color: var(--muted);
     background: var(--chip); padding: 4px 9px; border-radius: 999px;
   }
+
+  .search-box {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+    padding: 12px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
+  }
+  .search-field { position: relative; }
+  .search-field label { position: absolute; left: 12px; top: 5px; font-size: 10px; font-weight: 800; color: var(--muted); pointer-events: none; }
+  .search-field input {
+    width: 100%; padding: 19px 42px 7px 12px; border-radius: 11px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600;
+  }
+  .search-field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  #deal-q-clear {
+    position: absolute; right: 8px; bottom: 7px; border: none; background: var(--chip); color: var(--muted);
+    width: 26px; height: 26px; border-radius: 50%; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+    display: none;
+  }
+  #deal-q-clear.show { display: inline-flex; align-items: center; justify-content: center; }
+  .quick-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .quick-row::-webkit-scrollbar { display: none; }
+  .qchip {
+    flex: 0 0 auto; border: 1px solid var(--line); background: var(--chip); color: var(--ink);
+    font: inherit; font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; cursor: pointer;
+  }
+  .qchip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .result-line { margin: 0 2px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .result-line b { color: var(--ink); }
 
   .filters { display: flex; gap: 7px; overflow-x: auto; padding: 2px 0 4px; scrollbar-width: none; }
   .filters::-webkit-scrollbar { display: none; }
@@ -159,15 +186,33 @@
   <header class="hero">
     <a class="home" href="../">⚡ 핫딜 3초 판독기</a>
     <h1>💸 오늘의 핫딜 모아보기</h1>
-    <p class="sub">오늘의체크템 쇼츠에서 직접 다룬 제품만 골라 담았습니다. 카테고리로 골라 보고, 가격이 진짜 최저가인지 판독기로 확인하세요.</p>
+    <p class="sub">오늘의체크템 쇼츠에서 다룬 제품과 계절·생활 인기 품목을 실제 확인 가격으로 정리했습니다. 품목명으로 검색하고, 가격이 진짜 최저가인지 판독기로 확인하세요.</p>
     <div class="meta">
       <span id="updated">2026-12-18 기준</span>
-      <span id="count">3개 상품</span>
-      <span>쇼츠에서 다룬 제품만</span>
+      <span id="count">50개 상품</span>
+      <span>확인일·출처 표시</span>
     </div>
   </header>
 
+  <div class="search-box">
+    <div class="search-field">
+      <label for="deal-q">품목으로 찾기</label>
+      <input id="deal-q" type="search" autocomplete="off" placeholder="예: 열풍기, 가습기, 전기요, 보조배터리" />
+      <button id="deal-q-clear" type="button" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="quick-row" id="deal-quick" aria-label="인기 품목">
+      <button class="qchip" type="button" data-kw="열풍기">열풍기</button>
+      <button class="qchip" type="button" data-kw="전기요">전기요</button>
+      <button class="qchip" type="button" data-kw="가습기">가습기</button>
+      <button class="qchip" type="button" data-kw="보조배터리">보조배터리</button>
+      <button class="qchip" type="button" data-kw="마우스">마우스</button>
+      <button class="qchip" type="button" data-kw="무선청소기">무선청소기</button>
+      <button class="qchip" type="button" data-kw="공기청정기">공기청정기</button>
+    </div>
+  </div>
+
   <nav class="filters" id="filters" aria-label="카테고리 필터"></nav>
+  <p class="result-line" id="result-line" hidden></p>
   <!-- 목록은 JS 없이도 보이도록 정적 HTML로 미리 그려 둡니다. JS가 deals.json을 읽으면 같은 내용으로 다시 그립니다. -->
   <main class="list" id="list" aria-live="polite">
     <article class="card" data-id="logitech-mx-master-4">
@@ -202,7 +247,7 @@
       <p class="checked">확인 2026-12-16 · 오늘의체크템 2화 · 쿠팡</p>
     </article>
     <article class="card" data-id="gompyo-hanil-washable-blanket">
-      <div class="card-top"><span class="tag cat">가전</span><span class="tag">쇼츠 3화</span></div>
+      <div class="card-top"><span class="tag cat">전기요·매트</span><span class="tag">쇼츠 3화</span></div>
       <h2>곰표한일 워셔블 전기요 (중형 100×180cm)</h2>
       <div class="price-row"><strong>24,900<span>원</span></strong><span class="off">37.3% ↓</span><s>39,729원</s></div>
       <p class="ref">할인율은 온라인 최저가 참고 39,729원 대비</p>
@@ -216,6 +261,719 @@
         <a class="btn ghost" href="../">가격 판독</a>
       </div>
       <p class="checked">확인 2026-12-17 · 오늘의체크템 3화 · 카카오쇼핑</p>
+    </article>
+    <article class="card" data-id="homeplanet-dq2133r">
+      <div class="card-top"><span class="tag cat">열풍기·난방</span><span class="tag">쿠팡 판매량 상위</span></div>
+      <h2>홈플래닛 PTC 타워 리모컨 온풍기 (DQ2133R, 화이트)</h2>
+      <div class="price-row"><strong>39,990<span>원</span></strong></div>
+      <ul class="feat">
+        <li>PTC 세라믹 히터 2000W, 켜자마자 온풍</li>
+        <li>좌우 회전·최대 7시간 타이머·리모컨</li>
+        <li>리뷰 7,200개 이상 · 로켓배송</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%ED%99%88%ED%94%8C%EB%9E%98%EB%8B%9B%20PTC%20%ED%83%80%EC%9B%8C%20%EB%A6%AC%EB%AA%A8%EC%BB%A8%20%EC%98%A8%ED%92%8D%EA%B8%B0" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 쿠팡 판매량 베스트 · RocketLens 12/17 확인</p>
+    </article>
+    <article class="card" data-id="homeplanet-ndq1302b">
+      <div class="card-top"><span class="tag cat">열풍기·난방</span><span class="tag">다나와 최저가</span></div>
+      <h2>홈플래닛 PTC 서큘레이터형 온풍기 (NDQ1302B)</h2>
+      <div class="price-row"><strong>24,990<span>원</span></strong></div>
+      <ul class="feat">
+        <li>PTC 히터 1500W · 선풍기형 서큘레이터</li>
+        <li>2단 풍량·상하 각도 조절·안전망</li>
+        <li>다나와 최저 24,990원(9개 판매처)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%ED%99%88%ED%94%8C%EB%9E%98%EB%8B%9B%20PTC%20%EC%84%9C%ED%81%98%EB%A0%88%EC%9D%B4%ED%84%B0%ED%98%95%20%EC%98%A8%ED%92%8D%EA%B8%B0" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(9개 판매처)</p>
+    </article>
+    <article class="card" data-id="homeplanet-ndq1360">
+      <div class="card-top"><span class="tag cat">열풍기·난방</span><span class="tag">리뷰 630+</span></div>
+      <h2>홈플래닛 2단 PTC 서큘레이터형 온풍기 (NDQ1360)</h2>
+      <div class="price-row"><strong>26,990<span>원</span></strong><span class="off">24.8% ↓</span><s>35,900원</s></div>
+      <p class="ref">할인율은 쿠팡 표시 정가 35,900원 대비</p>
+      <ul class="feat">
+        <li>2단 PTC 서큘레이터형 온풍기</li>
+        <li>쿠팡 24% 할인 표기(35,900→26,990원)</li>
+        <li>리뷰 630개 이상 · 내일 도착</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%ED%99%88%ED%94%8C%EB%9E%98%EB%8B%9B%202%EB%8B%A8%20PTC%20%EC%84%9C%ED%81%98%EB%A0%88%EC%9D%B4%ED%84%B0%ED%98%95%20%EC%98%A8%ED%92%8D%EA%B8%B0" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 쿠팡 판매량 베스트</p>
+    </article>
+    <article class="card" data-id="hanil-hef101mini">
+      <div class="card-top"><span class="tag cat">열풍기·난방</span><span class="tag">리뷰 1,600+</span></div>
+      <h2>한일전기 PTC 미니 온풍기 (HEF-101MINI, 화이트)</h2>
+      <div class="price-row"><strong>54,900<span>원</span></strong><span class="off">31.3% ↓</span><s>79,900원</s></div>
+      <p class="ref">할인율은 쿠팡 표시 정가 79,900원 대비</p>
+      <ul class="feat">
+        <li>PTC 히터 1000W · 스탠드형 미니</li>
+        <li>좌우 회전·자동 온도조절·타이머</li>
+        <li>쿠팡 31% 할인 표기(79,900→54,900원)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%ED%95%9C%EC%9D%BC%EC%A0%84%EA%B8%B0%20PTC%20%EB%AF%B8%EB%8B%88%20%EC%98%A8%ED%92%8D%EA%B8%B0" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 쿠팡 판매량 베스트</p>
+    </article>
+    <article class="card" data-id="hanil-hef-bl15">
+      <div class="card-top"><span class="tag cat">열풍기·난방</span><span class="tag">다나와 최저가</span></div>
+      <h2>한일전기 미니 PTC 히터 HEF-BL15 (아이보리)</h2>
+      <div class="price-row"><strong>39,900<span>원</span></strong></div>
+      <ul class="feat">
+        <li>PTC 히터 1500W·불꽃 조명</li>
+        <li>2단 풍량·다이얼 조작·이동손잡이</li>
+        <li>다나와 최저 39,900원(12/13 갱신)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%ED%95%9C%EC%9D%BC%EC%A0%84%EA%B8%B0%20%EB%AF%B8%EB%8B%88%20PTC%20%ED%9E%88%ED%84%B0%20HEF-BL15" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-13 · 다나와 최저가(쿠팡)</p>
+    </article>
+    <article class="card" data-id="hanil-hef2280r">
+      <div class="card-top"><span class="tag cat">열풍기·난방</span><span class="tag">다나와 최저가</span></div>
+      <h2>한일전기 타워형 리모컨 온풍기 HEF-2280R</h2>
+      <div class="price-row"><strong>111,970<span>원</span></strong></div>
+      <ul class="feat">
+        <li>PTC 2100W·타워형 13~20㎡</li>
+        <li>리모컨·타이머·좌우회전·먼지필터</li>
+        <li>다나와 최저 111,970원(옥션)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%ED%95%9C%EC%9D%BC%EC%A0%84%EA%B8%B0%20%ED%83%80%EC%9B%8C%ED%98%95%20%EB%A6%AC%EB%AA%A8%EC%BB%A8%20%EC%98%A8%ED%92%8D%EA%B8%B0%20HEF-2280R" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-16 · 다나와 최저가(옥션)</p>
+    </article>
+    <article class="card" data-id="shinil-seht41kp">
+      <div class="card-top"><span class="tag cat">열풍기·난방</span><span class="tag">다나와 최저가</span></div>
+      <h2>신일전자 PTC 스탠드 온풍기 SEH-T41KP</h2>
+      <div class="price-row"><strong>113,610<span>원</span></strong></div>
+      <ul class="feat">
+        <li>PTC 2000W 스탠드형</li>
+        <li>17~37℃ 미세 온도조절·좌우회전</li>
+        <li>리모컨·타이머·전도 안전장치</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EC%8B%A0%EC%9D%BC%EC%A0%84%EC%9E%90%20PTC%20%EC%8A%A4%ED%83%A0%EB%93%9C%20%EC%98%A8%ED%92%8D%EA%B8%B0%20SEH-T41KP" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(쿠팡)</p>
+    </article>
+    <article class="card" data-id="shinil-sehip2sj">
+      <div class="card-top"><span class="tag cat">열풍기·난방</span><span class="tag">다나와 최저가</span></div>
+      <h2>신일전자 벽걸이 PTC 온풍기 SEH-IP2SJ (로즈골드)</h2>
+      <div class="price-row"><strong>64,800<span>원</span></strong></div>
+      <ul class="feat">
+        <li>PTC 2000W 벽걸이형</li>
+        <li>3단 풍량·3단 온도·타이머</li>
+        <li>수건걸이·먼지필터·생활방수</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EC%8B%A0%EC%9D%BC%EC%A0%84%EC%9E%90%20%EB%B2%BD%EA%B1%B8%EC%9D%B4%20PTC%20%EC%98%A8%ED%92%8D%EA%B8%B0%20SEH-IP2SJ" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(GS SHOP)</p>
+    </article>
+    <article class="card" data-id="shinil-sehp1600ws">
+      <div class="card-top"><span class="tag cat">열풍기·난방</span><span class="tag">리뷰 1,290+</span></div>
+      <h2>신일 PTC 온풍 팬히터 SEH-P1600WS</h2>
+      <div class="price-row"><strong>58,800<span>원</span></strong><span class="off">40% ↓</span><s>98,000원</s></div>
+      <p class="ref">할인율은 쿠팡 표시 정가 98,000원 대비</p>
+      <ul class="feat">
+        <li>PTC 온풍 팬히터</li>
+        <li>쿠팡 40% 할인 표기(98,000→58,800원)</li>
+        <li>리뷰 1,290개 이상 · 내일 도착</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EC%8B%A0%EC%9D%BC%20PTC%20%EC%98%A8%ED%92%8D%20%ED%8C%AC%ED%9E%88%ED%84%B0%20SEH-P1600WS" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 쿠팡 판매량 베스트</p>
+    </article>
+    <article class="card" data-id="hankyunghee-haan-p5000">
+      <div class="card-top"><span class="tag cat">열풍기·난방</span><span class="tag">리뷰 2,100+</span></div>
+      <h2>한경희생활과학 PTC 타워형 리모컨 온풍기 HAAN-P5000</h2>
+      <div class="price-row"><strong>59,900<span>원</span></strong><span class="off">50% ↓</span><s>119,800원</s></div>
+      <p class="ref">할인율은 쿠팡 표시 정가 119,800원 대비</p>
+      <ul class="feat">
+        <li>PTC 타워형 온풍기·사무실·가정용</li>
+        <li>리모컨 조작</li>
+        <li>리뷰 2,100개 이상 · 쿠팡 50% 할인 표기(119,800→59,900원)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%ED%95%9C%EA%B2%BD%ED%9D%AC%EC%83%9D%ED%99%9C%EA%B3%BC%ED%95%99%20PTC%20%ED%83%80%EC%9B%8C%ED%98%95%20%EB%A6%AC%EB%AA%A8%EC%BB%A8%20%EC%98%A8%ED%92%8D%EA%B8%B0%20HAAN-P5000" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 쿠팡 판매량 베스트</p>
+    </article>
+    <article class="card" data-id="lumena-warmerpot-pro">
+      <div class="card-top"><span class="tag cat">열풍기·난방</span><span class="tag">다나와 최저가</span></div>
+      <h2>루메나 WARMER POT PRO 미니 온풍기 (어반그레이)</h2>
+      <div class="price-row"><strong>66,000<span>원</span></strong></div>
+      <ul class="feat">
+        <li>미니 온풍기 1500W·2단 풍량</li>
+        <li>타이머·자동온도조절·43dB 저소음</li>
+        <li>다나와 최저 66,000원(116개 판매처)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EB%A3%A8%EB%A9%94%EB%82%98%20WARMER%20POT%20PRO%20%EB%AF%B8%EB%8B%88%20%EC%98%A8%ED%92%8D%EA%B8%B0" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(116개 판매처)</p>
+    </article>
+    <article class="card" data-id="deluce-inh1000">
+      <div class="card-top"><span class="tag cat">열풍기·난방</span><span class="tag">리뷰 3,100+</span></div>
+      <h2>델루체 PTC 써큘레이터형 헤드 온풍기 IN-H1000</h2>
+      <div class="price-row"><strong>39,400<span>원</span></strong><span class="off">50.1% ↓</span><s>79,000원</s></div>
+      <p class="ref">할인율은 쿠팡 표시 정가 79,000원 대비</p>
+      <ul class="feat">
+        <li>PTC 써큘레이터형 헤드 온풍기·팬히터</li>
+        <li>쿠팡 50% 할인 표기(79,000→39,400원)</li>
+        <li>리뷰 3,100개 이상 · 내일 도착</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EB%8D%B8%EB%A3%A8%EC%B2%B4%20PTC%20%EC%8D%A8%ED%81%98%EB%A0%88%EC%9D%B4%ED%84%B0%ED%98%95%20%ED%97%A4%EB%93%9C%20%EC%98%A8%ED%92%8D%EA%B8%B0%20IN-H1000" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 쿠팡 판매량 베스트</p>
+    </article>
+    <article class="card" data-id="homeplanet-pld2180a">
+      <div class="card-top"><span class="tag cat">열풍기·난방</span><span class="tag">최저가 갱신 12/18</span></div>
+      <h2>홈플래닛 1800W 열풍기 히팅건 PLD2180A</h2>
+      <div class="price-row"><strong>27,310<span>원</span></strong></div>
+      <ul class="feat">
+        <li>1800W 히팅건·450~600℃ 2단 온도조절</li>
+        <li>풍량 300~500L/min·무게 650g</li>
+        <li>최저 27,310원(무료배송, 12/18 갱신)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%ED%99%88%ED%94%8C%EB%9E%98%EB%8B%9B%201800W%20%EC%97%B4%ED%92%8D%EA%B8%B0%20%ED%9E%88%ED%8C%85%EA%B1%B4%20PLD2180A" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 에누리·다나와 최저가(11번가)</p>
+    </article>
+    <article class="card" data-id="blackdecker-kx1800">
+      <div class="card-top"><span class="tag cat">열풍기·난방</span><span class="tag">3주 평균 대비 5%↓</span></div>
+      <h2>블랙앤데커 열풍기 히팅건 KX1800</h2>
+      <div class="price-row"><strong>21,720<span>원</span></strong><span class="off">5.2% ↓</span><s>22,909원</s></div>
+      <p class="ref">할인율은 최근 3주 평균가 22,909원 대비</p>
+      <ul class="feat">
+        <li>로켓배송 · 최근 3주 평균 22,909원</li>
+        <li>역대 최저 21,580원까지 140원</li>
+        <li>12월 17일 1,930원 하락</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EB%B8%94%EB%9E%99%EC%95%A4%EB%8D%B0%EC%BB%A4%20%EC%97%B4%ED%92%8D%EA%B8%B0%20%ED%9E%88%ED%8C%85%EA%B1%B4%20KX1800" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-17 · 쿠팡 가격 추적(로우차트)</p>
+    </article>
+    <article class="card" data-id="worx-we042">
+      <div class="card-top"><span class="tag cat">열풍기·난방</span><span class="tag">3주 평균 대비 6%↓</span></div>
+      <h2>WORX 열풍기 히팅건 WE042</h2>
+      <div class="price-row"><strong>30,100<span>원</span></strong><span class="off">6.4% ↓</span><s>32,142원</s></div>
+      <p class="ref">할인율은 최근 3주 평균가 32,142원 대비</p>
+      <ul class="feat">
+        <li>최근 3주 평균 32,142원·역대 최저 28,200원</li>
+        <li>12월 17일 2,900원 하락</li>
+        <li>리뷰 70개 이상 · 로켓배송</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=WORX%20%EC%97%B4%ED%92%8D%EA%B8%B0%20%ED%9E%88%ED%8C%85%EA%B1%B4%20WE042" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-17 · 쿠팡 가격 추적(로우차트)</p>
+    </article>
+    <article class="card" data-id="kyeyang-khg600ne">
+      <div class="card-top"><span class="tag cat">열풍기·난방</span><span class="tag">산업용 2000W</span></div>
+      <h2>계양 열풍기 히팅건 KHG-600NE (2000W)</h2>
+      <div class="price-row"><strong>39,000<span>원</span></strong></div>
+      <ul class="feat">
+        <li>계양 히팅건 2000W 온도조절·속도제어</li>
+        <li>최근 3주 평균 39,000원과 같은 수준(최저 36,900원)</li>
+        <li>리뷰 330개 이상 · 로켓배송</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EA%B3%84%EC%96%91%20%EC%97%B4%ED%92%8D%EA%B8%B0%20%ED%9E%88%ED%8C%85%EA%B1%B4%20KHG-600NE" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-16 · 쿠팡 가격 추적(로우차트)</p>
+    </article>
+    <article class="card" data-id="hanilmed-ansim-mid">
+      <div class="card-top"><span class="tag cat">전기요·매트</span><span class="tag">다나와 최저가</span></div>
+      <h2>한일의료기 무자계 안심 전기요 (중형 100×180cm)</h2>
+      <div class="price-row"><strong>33,680<span>원</span></strong></div>
+      <ul class="feat">
+        <li>무자계 열선·전자파차단·과열방지</li>
+        <li>9단 온도조절·15시간 자동 꺼짐</li>
+        <li>다나와 최저 33,680원(536개 판매처)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%ED%95%9C%EC%9D%BC%EC%9D%98%EB%A3%8C%EA%B8%B0%20%EB%AC%B4%EC%9E%90%EA%B3%84%20%EC%95%88%EC%8B%AC%20%EC%A0%84%EA%B8%B0%EC%9A%94" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(536개 판매처)</p>
+    </article>
+    <article class="card" data-id="bugang-bk40-large">
+      <div class="card-top"><span class="tag cat">전기요·매트</span><span class="tag">다나와 최저가</span></div>
+      <h2>부강의료기 안심 전기요 BK-40 (대형 135×180cm)</h2>
+      <div class="price-row"><strong>28,710<span>원</span></strong></div>
+      <ul class="feat">
+        <li>무자계 열선·전자파차단·원적외선</li>
+        <li>8단 온도조절·15시간 자동 꺼짐</li>
+        <li>쿠팡 최저 28,710원 (2인용 대형)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EB%B6%80%EA%B0%95%EC%9D%98%EB%A3%8C%EA%B8%B0%20%EC%95%88%EC%8B%AC%20%EC%A0%84%EA%B8%B0%EC%9A%94%20BK-40" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(쿠팡)</p>
+    </article>
+    <article class="card" data-id="hanilmed-forestblue-mid">
+      <div class="card-top"><span class="tag cat">전기요·매트</span><span class="tag">다나와 최저가</span></div>
+      <h2>한일의료기 포레스트 블루 전기요 (중형 100×180cm)</h2>
+      <div class="price-row"><strong>23,380<span>원</span></strong></div>
+      <ul class="feat">
+        <li>무자계 열선·전자파차단(EMF)·160W</li>
+        <li>9단 온도조절·조절기 분리</li>
+        <li>다나와 최저 23,380원(38개 판매처)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%ED%95%9C%EC%9D%BC%EC%9D%98%EB%A3%8C%EA%B8%B0%20%ED%8F%AC%EB%A0%88%EC%8A%A4%ED%8A%B8%20%EB%B8%94%EB%A3%A8%20%EC%A0%84%EA%B8%B0%EC%9A%94" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(38개 판매처)</p>
+    </article>
+    <article class="card" data-id="hanilmed-blossom-single">
+      <div class="card-top"><span class="tag cat">전기요·매트</span><span class="tag">다나와 최저가</span></div>
+      <h2>한일의료기 블라썸 무자계 전기요 (싱글 100×180cm)</h2>
+      <div class="price-row"><strong>29,980<span>원</span></strong></div>
+      <ul class="feat">
+        <li>무자계 열선·9단 온도조절·피치스킨 원단</li>
+        <li>미끄럼방지·조절기 분리</li>
+        <li>다나와 최저 29,980원(266개 판매처)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%ED%95%9C%EC%9D%BC%EC%9D%98%EB%A3%8C%EA%B8%B0%20%EB%B8%94%EB%9D%BC%EC%8D%B8%20%EB%AC%B4%EC%9E%90%EA%B3%84%20%EC%A0%84%EA%B8%B0%EC%9A%94" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(266개 판매처)</p>
+    </article>
+    <article class="card" data-id="shinil-seb-single">
+      <div class="card-top"><span class="tag cat">전기요·매트</span><span class="tag">다나와 최저가</span></div>
+      <h2>신일전자 TP 전기요 SEB (싱글 100×180cm)</h2>
+      <div class="price-row"><strong>35,900<span>원</span></strong></div>
+      <ul class="feat">
+        <li>무자계 열선·EMF 전자파차단·101W</li>
+        <li>9단 온도조절·타이머·미끄럼방지</li>
+        <li>다나와 최저 35,900원(26개 판매처)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EC%8B%A0%EC%9D%BC%EC%A0%84%EC%9E%90%20TP%20%EC%A0%84%EA%B8%B0%EC%9A%94%20SEB" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(26개 판매처)</p>
+    </article>
+    <article class="card" data-id="haniltech-firewood-small">
+      <div class="card-top"><span class="tag cat">전기요·매트</span><span class="tag">다나와 최저가</span></div>
+      <h2>한일테크 장작불 전기장판 (소형 70×180cm)</h2>
+      <div class="price-row"><strong>32,030<span>원</span></strong></div>
+      <ul class="feat">
+        <li>전기장판·생활방수·미끄럼방지</li>
+        <li>전자파차단(EMF)·과열방지</li>
+        <li>다나와 최저 32,030원(590개 판매처)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%ED%95%9C%EC%9D%BC%ED%85%8C%ED%81%AC%20%EC%9E%A5%EC%9E%91%EB%B6%88%20%EC%A0%84%EA%B8%B0%EC%9E%A5%ED%8C%90" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(590개 판매처)</p>
+    </article>
+    <article class="card" data-id="ilwol-modern-washable-single">
+      <div class="card-top"><span class="tag cat">전기요·매트</span><span class="tag">다나와 최저가</span></div>
+      <h2>일월 모던 스타일 워셔블 온열매트 (싱글 90×180cm)</h2>
+      <div class="price-row"><strong>25,900<span>원</span></strong></div>
+      <ul class="feat">
+        <li>드럼세탁 가능한 워셔블 매트</li>
+        <li>무자계 열선·15시간 자동 꺼짐</li>
+        <li>다나와 최저 25,900원(61개 판매처)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EC%9D%BC%EC%9B%94%20%EB%AA%A8%EB%8D%98%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%EC%9B%8C%EC%85%94%EB%B8%94%20%EC%98%A8%EC%97%B4%EB%A7%A4%ED%8A%B8" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(61개 판매처)</p>
+    </article>
+    <article class="card" data-id="ildan-gluvine-gk82-double">
+      <div class="card-top"><span class="tag cat">전기요·매트</span><span class="tag">다나와 최저가</span></div>
+      <h2>이던 글루바인 전자파안심 타이머 전기요 GK-82 (더블 135×180cm)</h2>
+      <div class="price-row"><strong>60,830<span>원</span></strong></div>
+      <ul class="feat">
+        <li>EMF 전자파차단 인증·140W</li>
+        <li>9단 온도조절·타이머·물세탁</li>
+        <li>다나와 최저 60,830원(65개 판매처)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EC%9D%B4%EB%8D%98%20%EA%B8%80%EB%A3%A8%EB%B0%94%EC%9D%B8%20%EC%A0%84%EC%9E%90%ED%8C%8C%EC%95%88%EC%8B%AC%20%ED%83%80%EC%9D%B4%EB%A8%B8%20%EC%A0%84%EA%B8%B0%EC%9A%94%20GK-82" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-17 · 다나와 최저가(65개 판매처)</p>
+    </article>
+    <article class="card" data-id="boguk-bkb3602-double">
+      <div class="card-top"><span class="tag cat">전기요·매트</span><span class="tag">다나와 최저가</span></div>
+      <h2>보국전자 에어셀 베이직 전기요 BKB-3602 (더블 135×180cm)</h2>
+      <div class="price-row"><strong>69,000<span>원</span></strong></div>
+      <ul class="feat">
+        <li>에어셀 구조·EMF 전자파차단</li>
+        <li>9단 온도조절·15시간 자동 꺼짐</li>
+        <li>드럼세탁 가능·더블 135×180cm</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EB%B3%B4%EA%B5%AD%EC%A0%84%EC%9E%90%20%EC%97%90%EC%96%B4%EC%85%80%20%EB%B2%A0%EC%9D%B4%EC%A7%81%20%EC%A0%84%EA%B8%B0%EC%9A%94%20BKB-3602" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가</p>
+    </article>
+    <article class="card" data-id="homeplanet-h1003b4">
+      <div class="card-top"><span class="tag cat">가습기</span><span class="tag">다나와 최저가</span></div>
+      <h2>홈플래닛 초음파 가습기 4L H1003B4</h2>
+      <div class="price-row"><strong>31,800<span>원</span></strong></div>
+      <ul class="feat">
+        <li>4L 수조·최대 80시간 연속 사용</li>
+        <li>상부급수·간편세척·무드등·타이머</li>
+        <li>본체 28,800원 + 배송비 3,000원 = 31,800원</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%ED%99%88%ED%94%8C%EB%9E%98%EB%8B%9B%20%EC%B4%88%EC%9D%8C%ED%8C%8C%20%EA%B0%80%EC%8A%B5%EA%B8%B0%204L%20H1003B4" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(배송비 포함)</p>
+    </article>
+    <article class="card" data-id="homeplanet-h1008a1">
+      <div class="card-top"><span class="tag cat">가습기</span><span class="tag">다나와 최저가</span></div>
+      <h2>홈플래닛 초음파 가습기 2L H1008A1</h2>
+      <div class="price-row"><strong>24,990<span>원</span></strong></div>
+      <ul class="feat">
+        <li>2L 수조·최대 16시간 사용</li>
+        <li>상부급수·간편세척·무드등</li>
+        <li>쿠팡 무료배송 24,990원</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%ED%99%88%ED%94%8C%EB%9E%98%EB%8B%9B%20%EC%B4%88%EC%9D%8C%ED%8C%8C%20%EA%B0%80%EC%8A%B5%EA%B8%B0%202L%20H1008A1" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(쿠팡)</p>
+    </article>
+    <article class="card" data-id="homeplanet-h1001c5">
+      <div class="card-top"><span class="tag cat">가습기</span><span class="tag">다나와 최저가</span></div>
+      <h2>홈플래닛 베이직 대용량 초음파 가습기 5L H1001C5</h2>
+      <div class="price-row"><strong>26,880<span>원</span></strong></div>
+      <ul class="feat">
+        <li>5L 대용량·최대 100시간 사용</li>
+        <li>상부급수·자동전원차단·수위표시</li>
+        <li>쿠팡 무료배송 26,880원</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%ED%99%88%ED%94%8C%EB%9E%98%EB%8B%9B%20%EB%B2%A0%EC%9D%B4%EC%A7%81%20%EB%8C%80%EC%9A%A9%EB%9F%89%20%EC%B4%88%EC%9D%8C%ED%8C%8C%20%EA%B0%80%EC%8A%B5%EA%B8%B0%205L%20H1001C5" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(쿠팡)</p>
+    </article>
+    <article class="card" data-id="shinil-suh-r60hp">
+      <div class="card-top"><span class="tag cat">가습기</span><span class="tag">다나와 최저가</span></div>
+      <h2>신일전자 초음파 가습기 3L SUH-R60HP</h2>
+      <div class="price-row"><strong>40,840<span>원</span></strong></div>
+      <ul class="feat">
+        <li>3L 수조·최대 14시간 사용</li>
+        <li>상부급수·분무량조절·물부족 알림</li>
+        <li>다나와 최저 40,840원(옥션)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EC%8B%A0%EC%9D%BC%EC%A0%84%EC%9E%90%20%EC%B4%88%EC%9D%8C%ED%8C%8C%20%EA%B0%80%EC%8A%B5%EA%B8%B0%203L%20SUH-R60HP" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(옥션)</p>
+    </article>
+    <article class="card" data-id="shinil-suh-p400zc">
+      <div class="card-top"><span class="tag cat">가습기</span><span class="tag">다나와 최저가</span></div>
+      <h2>신일전자 초음파 가습기 3L SUH-P400ZC</h2>
+      <div class="price-row"><strong>56,720<span>원</span></strong></div>
+      <ul class="feat">
+        <li>3L 수조·최대 35시간 사용</li>
+        <li>상부급수·분무구 회전·무드등</li>
+        <li>다나와 최저 56,720원(G마켓)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EC%8B%A0%EC%9D%BC%EC%A0%84%EC%9E%90%20%EC%B4%88%EC%9D%8C%ED%8C%8C%20%EA%B0%80%EC%8A%B5%EA%B8%B0%203L%20SUH-P400ZC" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(G마켓)</p>
+    </article>
+    <article class="card" data-id="shinil-suh-25lsk">
+      <div class="card-top"><span class="tag cat">가습기</span><span class="tag">30평형 대용량</span></div>
+      <h2>신일전자 대용량 가습기 25L SUH-25LSK</h2>
+      <div class="price-row"><strong>221,340<span>원</span></strong></div>
+      <ul class="feat">
+        <li>25L 대용량·최대 1300cc 분무</li>
+        <li>UV살균·습도조절·리모컨·타이머</li>
+        <li>다나와 최저 221,340원(쿠팡)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EC%8B%A0%EC%9D%BC%EC%A0%84%EC%9E%90%20%EB%8C%80%EC%9A%A9%EB%9F%89%20%EA%B0%80%EC%8A%B5%EA%B8%B0%2025L%20SUH-25LSK" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(쿠팡)</p>
+    </article>
+    <article class="card" data-id="xiaomi-p16zm">
+      <div class="card-top"><span class="tag cat">보조배터리</span><span class="tag">다나와 최저가</span></div>
+      <h2>샤오미 PD 22.5W 8세대 보조배터리 P16ZM 10000mAh</h2>
+      <div class="price-row"><strong>20,680<span>원</span></strong></div>
+      <ul class="feat">
+        <li>10,000mAh·PD 22.5W 고속충전·3포트</li>
+        <li>정격 37Wh·기내 반입 가능·배터리 잔량 표시</li>
+        <li>17,680원 + 배송비 3,000원 = 20,680원(12/1 갱신)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EC%83%A4%EC%98%A4%EB%AF%B8%20PD%2022.5W%208%EC%84%B8%EB%8C%80%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC%20P16ZM%2010000mAh" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-01 · 다나와 최저가(11번가, 배송비 포함)</p>
+    </article>
+    <article class="card" data-id="valum-vm-pa10mncp">
+      <div class="card-top"><span class="tag cat">보조배터리</span><span class="tag">다나와 최저가</span></div>
+      <h2>밸류엠 PD 22.5W 케이블 일체형 미니 보조배터리 10000mAh (VM-PA10MNCP)</h2>
+      <div class="price-row"><strong>15,990<span>원</span></strong></div>
+      <ul class="feat">
+        <li>C타입 케이블 일체형·22.5W PD</li>
+        <li>10,000mAh·190g·배터리 잔량 표시</li>
+        <li>쿠팡 무료배송 15,990원(12/10 갱신)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EB%B0%B8%EB%A5%98%EC%97%A0%20PD%2022.5W%20%EC%BC%80%EC%9D%B4%EB%B8%94%20%EC%9D%BC%EC%B2%B4%ED%98%95%20%EB%AF%B8%EB%8B%88%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC%2010000mAh" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-10 · 다나와 최저가(쿠팡, 무료배송)</p>
+    </article>
+    <article class="card" data-id="pleomax-pmpb-mini10000">
+      <div class="card-top"><span class="tag cat">보조배터리</span><span class="tag">다나와 최저가</span></div>
+      <h2>플레오맥스 PD 22.5W 미니 보조배터리 PMPB-MINI10000</h2>
+      <div class="price-row"><strong>18,800<span>원</span></strong></div>
+      <ul class="feat">
+        <li>22.5W PD·일체형 USB-C 단자</li>
+        <li>10,000mAh·165g·거치 기능</li>
+        <li>쿠팡 무료배송 18,800원</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%ED%94%8C%EB%A0%88%EC%98%A4%EB%A7%A5%EC%8A%A4%20PD%2022.5W%20%EB%AF%B8%EB%8B%88%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC%20PMPB-MINI10000" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-17 · 다나와 최저가(쿠팡, 무료배송)</p>
+    </article>
+    <article class="card" data-id="activmon-m-mag-10000">
+      <div class="card-top"><span class="tag cat">보조배터리</span><span class="tag">맥세이프</span></div>
+      <h2>액티몬 맥세이프 보조배터리 M-MAG-10000 10000mAh</h2>
+      <div class="price-row"><strong>15,280<span>원</span></strong></div>
+      <ul class="feat">
+        <li>무선 5W 맥세이프·USB-C 10.5W</li>
+        <li>10,000mAh·181g·배터리 잔량 표시</li>
+        <li>12,780원 + 배송비 2,500원 = 15,280원</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EC%95%A1%ED%8B%B0%EB%AA%AC%20%EB%A7%A5%EC%84%B8%EC%9D%B4%ED%94%84%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC%20M-MAG-10000%2010000mAh" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(옥션, 배송비 포함)</p>
+    </article>
+    <article class="card" data-id="aloco-cobalt-1000mw">
+      <div class="card-top"><span class="tag cat">보조배터리</span><span class="tag">다나와 최저가</span></div>
+      <h2>알로코리아 맥세이프 코발트 보조배터리 10000mAh</h2>
+      <div class="price-row"><strong>34,900<span>원</span></strong></div>
+      <ul class="feat">
+        <li>맥세이프 무선 15W·PD 20W</li>
+        <li>10,000mAh·두께 15mm·195g</li>
+        <li>쿠팡 무료배송 34,900원</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EC%95%8C%EB%A1%9C%EC%BD%94%EB%A6%AC%EC%95%84%20%EB%A7%A5%EC%84%B8%EC%9D%B4%ED%94%84%20%EC%BD%94%EB%B0%9C%ED%8A%B8%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC%2010000mAh" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-15 · 다나와 최저가(쿠팡)</p>
+    </article>
+    <article class="card" data-id="ainobia-gf10pb">
+      <div class="card-top"><span class="tag cat">보조배터리</span><span class="tag">다나와 최저가</span></div>
+      <h2>아이노비아 PD 22.5W 미니 보조배터리 GF10PB 10000mAh</h2>
+      <div class="price-row"><strong>13,900<span>원</span></strong></div>
+      <ul class="feat">
+        <li>22.5W PD·10,000mAh·175g</li>
+        <li>USB-C + USB-A 2포트·배터리 잔량 표시</li>
+        <li>쿠팡 13,900원(11/18 갱신)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EC%95%84%EC%9D%B4%EB%85%B8%EB%B9%84%EC%95%84%20PD%2022.5W%20%EB%AF%B8%EB%8B%88%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC%20GF10PB%2010000mAh" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-11-18 · 다나와 최저가(쿠팡)</p>
+    </article>
+    <article class="card" data-id="logitech-g304">
+      <div class="card-top"><span class="tag cat">데스크</span><span class="tag">60일 최저가 수준</span></div>
+      <h2>로지텍 G304 LIGHTSPEED 무선 게이밍 마우스 (블랙)</h2>
+      <div class="price-row"><strong>28,070<span>원</span></strong><span class="off">1.5% ↓</span><s>28,498원</s></div>
+      <p class="ref">할인율은 최근 60일 평균가 28,498원 대비</p>
+      <ul class="feat">
+        <li>최근 60일 최저 27,500원~현재 28,070원</li>
+        <li>LIGHTSPEED 무선·HERO 12K 센서</li>
+        <li>건전지 1개 사용·최대 250시간(제조사 표기)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EB%A1%9C%EC%A7%80%ED%85%8D%20G304%20LIGHTSPEED%20%EB%AC%B4%EC%84%A0%20%EA%B2%8C%EC%9D%B4%EB%B0%8D%20%EB%A7%88%EC%9A%B0%EC%8A%A4" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 쿠팡 가격 추적(또비·살때 12/18 확인)</p>
+    </article>
+    <article class="card" data-id="xiaomi-mihole-m22">
+      <div class="card-top"><span class="tag cat">무선청소기</span><span class="tag">다나와 최저가</span></div>
+      <h2>샤오미 미홀 M22 무선청소기</h2>
+      <div class="price-row"><strong>134,100<span>원</span></strong></div>
+      <ul class="feat">
+        <li>22,000Pa 흡입력·BLDC 모터</li>
+        <li>무게 1.5kg·워셔블 HEPA 필터</li>
+        <li>다나와 최저 134,100원(24개 판매처)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EC%83%A4%EC%98%A4%EB%AF%B8%20%EB%AF%B8%ED%99%80%20M22%20%EB%AC%B4%EC%84%A0%EC%B2%AD%EC%86%8C%EA%B8%B0" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(24개 판매처)</p>
+    </article>
+    <article class="card" data-id="catchwell-vc234">
+      <div class="card-top"><span class="tag cat">무선청소기</span><span class="tag">다나와 최저가</span></div>
+      <h2>캐치웰 에이센스 VC234 무선청소기</h2>
+      <div class="price-row"><strong>114,000<span>원</span></strong></div>
+      <ul class="feat">
+        <li>350W 흡입력·1.25kg 경량</li>
+        <li>먼지감지 센서·LED 라이트</li>
+        <li>다나와 최저 114,000원(15개 판매처)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EC%BA%90%EC%B9%98%EC%9B%B0%20%EC%97%90%EC%9D%B4%EC%84%BC%EC%8A%A4%20VC234%20%EB%AC%B4%EC%84%A0%EC%B2%AD%EC%86%8C%EA%B8%B0" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(15개 판매처)</p>
+    </article>
+    <article class="card" data-id="catchwell-cxpro-magictower">
+      <div class="card-top"><span class="tag cat">무선청소기</span><span class="tag">자동 먼지비움</span></div>
+      <h2>캐치웰 CX PRO 매직타워 N 무선청소기</h2>
+      <div class="price-row"><strong>285,850<span>원</span></strong></div>
+      <ul class="feat">
+        <li>자동 먼지비움 스테이션</li>
+        <li>초강력 흡입력·가성비 라인</li>
+        <li>다나와 최저 285,850원</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EC%BA%90%EC%B9%98%EC%9B%B0%20CX%20PRO%20%EB%A7%A4%EC%A7%81%ED%83%80%EC%9B%8C%20N%20%EB%AC%B4%EC%84%A0%EC%B2%AD%EC%86%8C%EA%B8%B0" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가</p>
+    </article>
+    <article class="card" data-id="lge-codezero-a5-as520ha">
+      <div class="card-top"><span class="tag cat">무선청소기</span><span class="tag">다나와 최저가</span></div>
+      <h2>LG전자 코드제로 A5 AS520HA 무선청소기</h2>
+      <div class="price-row"><strong>359,710<span>원</span></strong></div>
+      <ul class="feat">
+        <li>가벼운 무게의 코드제로 A5</li>
+        <li>일반구매 최저 359,710원(439개 판매처)</li>
+        <li>공식인증 최저 372,400원</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=LG%EC%A0%84%EC%9E%90%20%EC%BD%94%EB%93%9C%EC%A0%9C%EB%A1%9C%20A5%20AS520HA%20%EB%AC%B4%EC%84%A0%EC%B2%AD%EC%86%8C%EA%B8%B0" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(일반구매, 439개 판매처)</p>
+    </article>
+    <article class="card" data-id="dyson-v8-cyclone">
+      <div class="card-top"><span class="tag cat">무선청소기</span><span class="tag">다나와 최저가</span></div>
+      <h2>다이슨 V8 싸이클론 무선청소기</h2>
+      <div class="price-row"><strong>340,970<span>원</span></strong></div>
+      <ul class="feat">
+        <li>흡입력 150W·싸이클론 방식</li>
+        <li>무게 2.5kg·벽걸이 거치</li>
+        <li>다나와 최저 340,970원(77개 판매처)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EB%8B%A4%EC%9D%B4%EC%8A%A8%20V8%20%EC%8B%B8%EC%9D%B4%ED%81%B4%EB%A1%A0%20%EB%AC%B4%EC%84%A0%EC%B2%AD%EC%86%8C%EA%B8%B0" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(77개 판매처)</p>
+    </article>
+    <article class="card" data-id="lg-puricare-as186hwwa">
+      <div class="card-top"><span class="tag cat">공기청정기</span><span class="tag">다나와 최저가</span></div>
+      <h2>LG전자 퓨리케어360˚ Hit AS186HWWA (19평)</h2>
+      <div class="price-row"><strong>329,500<span>원</span></strong></div>
+      <ul class="feat">
+        <li>19평(62㎡)·360도 필터</li>
+        <li>에너지효율 2등급·LG ThinQ</li>
+        <li>일반구매 최저 329,500원(428개 판매처)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=LG%EC%A0%84%EC%9E%90%20%ED%93%A8%EB%A6%AC%EC%BC%80%EC%96%B4360%CB%9A%20Hit%20AS186HWWA" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(일반구매, 428개 판매처)</p>
+    </article>
+    <article class="card" data-id="dyson-hushjet-compact">
+      <div class="card-top"><span class="tag cat">공기청정기</span><span class="tag">다나와 최저가</span></div>
+      <h2>다이슨 허쉬젯 컴팩트 공기청정기 (블랙/틸)</h2>
+      <div class="price-row"><strong>379,000<span>원</span></strong></div>
+      <ul class="feat">
+        <li>360도 필터·2등급·최저소음 19dB</li>
+        <li>PM2.5/PM10·온습도 센서</li>
+        <li>일반 최저 379,000원·쿠팡 와우회원 369,000원</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EB%8B%A4%EC%9D%B4%EC%8A%A8%20%ED%97%88%EC%89%AC%EC%A0%AF%20%EC%BB%B4%ED%8C%A9%ED%8A%B8%20%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-17 · 다나와 최저가(쿠팡)</p>
+    </article>
+    <article class="card" data-id="samsung-bluesky3100-ap70f03102">
+      <div class="card-top"><span class="tag cat">공기청정기</span><span class="tag">다나와 최저가</span></div>
+      <h2>삼성전자 블루스카이 3100 AP70F03102RTD (10평)</h2>
+      <div class="price-row"><strong>176,010<span>원</span></strong></div>
+      <ul class="feat">
+        <li>10평(33.1㎡)·에너지효율 3등급</li>
+        <li>SmartThings·필터 교체 알림</li>
+        <li>일반구매 최저 176,010원(362개 판매처)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90%20%EB%B8%94%EB%A3%A8%EC%8A%A4%EC%B9%B4%EC%9D%B4%203100%20AP70F03102RTD" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-18 · 다나와 최저가(일반구매, 362개 판매처)</p>
+    </article>
+    <article class="card" data-id="coway-flow360-ap1924a">
+      <div class="card-top"><span class="tag cat">공기청정기</span><span class="tag">다나와 최저가</span></div>
+      <h2>코웨이 플로우360 AP-1924A (19평)</h2>
+      <div class="price-row"><strong>349,000<span>원</span></strong></div>
+      <ul class="feat">
+        <li>19평(63㎡)·360도 필터</li>
+        <li>에너지효율 2등급·BAF 인증</li>
+        <li>다나와 최저 349,000원</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://www.coupang.com/np/search?q=%EC%BD%94%EC%9B%A8%EC%9D%B4%20%ED%94%8C%EB%A1%9C%EC%9A%B0360%20AP-1924A" target="_blank" rel="noopener">쿠팡에서 찾기</a>
+        <a class="btn ghost" href="../">가격 판독</a>
+      </div>
+      <p class="checked">확인 2026-12-16 · 다나와 최저가</p>
     </article>
   </main>
 
@@ -237,14 +995,14 @@
 
   <section class="site-guide" id="guide">
     <h2>오늘의 핫딜 모아보기 활용 안내</h2>
-    <p class="sg-lead">이 목록은 인터넷에 돌아다니는 딜을 기계적으로 긁어 모은 것이 아니라, 오늘의체크템 쇼츠에서 직접 다룬 제품만 골라 담은 것입니다. 어떤 기준으로 모았고 어떻게 확인하면 좋은지 정리했습니다.</p>
+    <p class="sg-lead">이 목록은 인터넷에 돌아다니는 딜을 기계적으로 긁어 모은 것이 아니라, 오늘의체크템 쇼츠에서 직접 다룬 제품과 계절·생활 인기 품목의 확인 가격을 정리한 것입니다. 어떤 기준으로 모았고 어떻게 확인하면 좋은지 정리했습니다.</p>
 
     <h3>1. 목록이 만들어지는 방식</h3>
-    <p>매일 19시에 올라가는 쇼츠의 소재를 기준으로, 실제로 다룬 제품의 이름·카테고리·기준 가격대를 정리해 목록에 올립니다. 목록에 있는 모든 상품은 쇼츠에서 한 번 이상 소개한 것이며, 소개하지 않은 상품을 광고비를 받고 끼워 넣는 일은 하지 않습니다.</p>
+    <p>매일 19시에 올라가는 쇼츠의 소재를 기준으로, 실제로 다룬 제품과 시즌 인기 품목의 이름·카테고리·확인 가격을 정리해 목록에 올립니다. 모든 항목에는 가격 확인일과 출처를 함께 표시하며, 확인하지 않은 가격이나 할인율을 지어내지 않습니다. 소개하지 않은 상품을 광고비를 받고 끼워 넣는 일도 하지 않습니다.</p>
     <p>가격은 목록을 만든 시점의 판매 페이지 기준입니다. 쿠폰이 붙는 시간대, 카드 할인, 재고 상황에 따라 몇 시간 만에 달라지므로 <b>목록의 숫자는 “그때 이 정도였다”는 기록</b>으로 봐 주세요. 결제 화면의 최종 금액이 언제나 우선합니다.</p>
 
     <h3>2. 카테고리를 나눈 이유</h3>
-    <p>핫딜은 카테고리마다 판단 기준이 다릅니다. 데스크·가전은 모델명과 A/S 기간이 중요하고, 생활용품은 소모품 단가와 묶음 수량이 중요합니다. 그래서 목록을 <b>데스크, 가전, 생활</b> 세 갈래로 나눠 두었습니다. 상단 필터에서 원하는 갈래만 눌러 보면 오늘 다룬 것 중 내 관심사만 빠르게 훑을 수 있습니다.</p>
+    <p>핫딜은 카테고리마다 판단 기준이 다릅니다. 계절가전은 모델명·소비전력·안전 인증이 중요하고, 생활용품은 소모품 단가와 묶음 수량이 중요합니다. 그래서 목록을 <b>열풍기·난방, 전기요·매트, 가습기, 보조배터리, 데스크, 무선청소기, 공기청정기</b>로 나눠 두었습니다. 상단 검색창에 <b>열풍기</b>처럼 품목 이름만 넣어도 관련 상품만 골라 볼 수 있고, 필터에서 원하는 갈래만 눌러 볼 수도 있습니다.</p>
     <p>같은 제품이라도 옵션에 따라 가격이 크게 갈리는 경우가 있습니다. 목록의 가격은 기본 옵션 또는 쇼츠에서 소개한 옵션 기준이므로, 다른 옵션을 고르면 금액이 달라집니다.</p>
 
     <h3>3. 목록에서 판독기로 이어 쓰는 순서</h3>
@@ -283,11 +1041,11 @@
     </details>
     <details>
       <summary>왜 어떤 상품은 링크가 없나요?</summary>
-      <p>지금은 모든 상품이 쇼츠 링크로 연결됩니다. 제휴(구매) 링크는 확보된 상품에만 붙이고, 어떤 링크도 없는 상품은 목록에 올리지 않습니다. 그래서 눌렀는데 갈 곳 없는 항목은 이 페이지에 없습니다.</p>
+      <p>쇼츠에서 다룬 상품은 쇼츠 링크로, 그 밖의 인기 품목은 쿠팡 검색 링크와 판독기로 연결됩니다. 제휴(구매) 링크는 확보된 상품에만 붙이고, 어떤 링크도 없는 상품은 목록에 올리지 않습니다. 그래서 눌렀는데 갈 곳 없는 항목은 이 페이지에 없습니다.</p>
     </details>
     <details>
       <summary>쿠팡 외 다른 판매처는 없나요?</summary>
-      <p>현재 목록은 쿠팡 기준으로 정리하고 있습니다. 다른 판매처 가격이 더 낮은 경우도 많으니, 같은 모델명으로 비교 사이트를 한 번 확인하시는 편이 좋습니다.</p>
+      <p>가격은 다나와·쿠팡·에누리 등 여러 판매처의 확인 시점 최저가를 기준으로 정리합니다. 판매처마다 가격이 다를 수 있으니, 같은 모델명으로 비교 사이트를 한 번 더 확인하시는 편이 좋습니다.</p>
     </details>
     <details>
       <summary>품절된 상품은 언제 사라지나요?</summary>
@@ -326,8 +1084,49 @@
 (function () {
   "use strict";
 
-  var CAT_LABEL = { all: "전체", desk: "데스크", appliance: "가전", life: "생활" };
-  var state = { cat: "all", items: [] };
+  var CAT_LABEL = {
+    all: "전체",
+    heater: "열풍기·난방",
+    blanket: "전기요·매트",
+    humidifier: "가습기",
+    powerbank: "보조배터리",
+    desk: "데스크",
+    cleaner: "무선청소기",
+    airpurifier: "공기청정기",
+    appliance: "가전",
+    life: "생활"
+  };
+  var state = { cat: "all", items: [], q: "" };
+
+  /* 품목 키워드 검색 */
+  function norm(s) {
+    return String(s == null ? "" : s).toLowerCase()
+      .replace(/(무료배송|핫딜|최저가|특가|추천|가격|시세|제일|가성비)/g, " ")
+      .replace(/[\s\-_·.,\/()\[\]{}'"~!?:;+]+/g, "");
+  }
+  function cleanToken(t) {
+    return String(t || "").replace(/(으로|로|을|를|이|가|은|는|의|에|에서|도|만|와|과|하고|이랑|랑|좀)$/, "");
+  }
+  function matchesQuery(item, q) {
+    var raw = String(q || "").trim();
+    if (!raw) return true;
+    var text = norm([item.name, item.brand, item.categoryLabel, item.subcategory, (item.keywords || []).join(" "), item.badge].join(" "));
+    var full = norm(raw);
+    if (full && text.indexOf(full) >= 0) return true;
+    var tokens = raw.split(/\s+/).map(function (t) { return norm(cleanToken(t)); }).filter(function (t) { return t.length >= 1; });
+    var hit = 0;
+    tokens.forEach(function (t) { if (text.indexOf(t) >= 0) hit++; });
+    return tokens.length > 0 && hit === tokens.length;
+  }
+  function liveLinks(q) {
+    var k = encodeURIComponent(q);
+    return [
+      ["쿠팡 최저가 ↗", "https://www.coupang.com/np/search?q=" + k],
+      ["다나와 ↗", "https://search.danawa.com/dsearch.php?query=" + k],
+      ["네이버쇼핑 ↗", "https://search.shopping.naver.com/search/all?query=" + k],
+      ["뽐뿌 핫딜 ↗", "https://www.ppomppu.co.kr/search.php?search_type=sub_memo&keyword=" + k]
+    ];
+  }
 
   function won(n) { return Math.round(n).toLocaleString("ko-KR"); }
 
@@ -343,8 +1142,13 @@
     return Math.round((1 - item.price / item.refPrice) * 1000) / 10;
   }
 
+  function searchKeyword(name) {
+    return String(name || "").replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim() || String(name || "");
+  }
+
   function card(item) {
     var art = el("article", "card");
+    if (item.id) art.setAttribute("data-id", item.id);
 
     var top = el("div", "card-top");
     top.appendChild(el("span", "tag cat", item.categoryLabel || CAT_LABEL[item.category] || "기타"));
@@ -386,8 +1190,10 @@
       short.rel = "noopener";
       actions.appendChild(short);
     } else {
-      var direct = el("a", "btn primary", "판독기에서 확인");
-      direct.href = "../";
+      var direct = el("a", "btn primary", "쿠팡에서 찾기");
+      direct.href = "https://www.coupang.com/np/search?q=" + encodeURIComponent(searchKeyword(item.name));
+      direct.target = "_blank";
+      direct.rel = "noopener";
       actions.appendChild(direct);
     }
     var check = el("a", "btn ghost", "가격 판독");
@@ -402,10 +1208,14 @@
   function renderFilters() {
     var box = document.getElementById("filters");
     box.innerHTML = "";
-    ["all", "desk", "appliance", "life"].forEach(function (key) {
+    var cats = ["all"];
+    state.items.forEach(function (i) {
+      if (i.category && cats.indexOf(i.category) < 0) cats.push(i.category);
+    });
+    cats.forEach(function (key) {
       var n = key === "all" ? state.items.length : state.items.filter(function (i) { return i.category === key; }).length;
       if (key !== "all" && n === 0) return;
-      var b = el("button", "chip", CAT_LABEL[key]);
+      var b = el("button", "chip", CAT_LABEL[key] || key);
       b.type = "button";
       b.appendChild(el("b", null, String(n)));
       b.setAttribute("aria-selected", state.cat === key ? "true" : "false");
@@ -420,14 +1230,73 @@
 
   function renderList() {
     var list = document.getElementById("list");
+    var line = document.getElementById("result-line");
     list.innerHTML = "";
-    var items = state.cat === "all" ? state.items : state.items.filter(function (i) { return i.category === state.cat; });
+    var q = state.q.trim();
+    var items = state.items.filter(function (i) {
+      if (state.cat !== "all" && i.category !== state.cat) return false;
+      return matchesQuery(i, q);
+    });
+    if (q) {
+      line.hidden = false;
+      line.innerHTML = "<b>‘" + q.replace(/[<>&]/g, "") + "’</b> 검색 결과 " + items.length + "개";
+    } else {
+      line.hidden = true;
+      line.textContent = "";
+    }
     if (!items.length) {
-      list.appendChild(el("p", "note", "해당 카테고리에 담긴 딜이 아직 없습니다. 쇼츠에서 다룬 제품부터 차례로 올립니다."));
+      var box = el("div", "note");
+      if (q) {
+        box.appendChild(el("h3", null, "‘" + q + "’에 해당하는 상품이 아직 목록에 없습니다"));
+        box.appendChild(el("p", null, "아래 실시간 검색에서 지금 가격과 진행 중인 핫딜을 바로 확인해 보세요."));
+        var links = el("div", "actions");
+        liveLinks(q).forEach(function (pair) {
+          var a = el("a", "btn ghost", pair[0]);
+          a.href = pair[1]; a.target = "_blank"; a.rel = "noopener";
+          a.style.flex = "1 1 40%";
+          links.appendChild(a);
+        });
+        box.appendChild(links);
+      } else {
+        box.appendChild(el("h3", null, "해당 카테고리에 담긴 딜이 아직 없습니다"));
+        box.appendChild(el("p", null, "쇼츠에서 다룬 제품부터 차례로 올립니다."));
+      }
+      list.appendChild(box);
       return;
     }
     items.forEach(function (i) { list.appendChild(card(i)); });
   }
+
+  function setupSearch() {
+    var input = document.getElementById("deal-q");
+    var clear = document.getElementById("deal-q-clear");
+    if (!input) return;
+    input.addEventListener("input", function () {
+      state.q = input.value;
+      if (state.q.trim()) { state.cat = "all"; renderFilters(); }
+      clear.classList.toggle("show", !!state.q);
+      document.querySelectorAll("#deal-quick .qchip").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-kw") === state.q.trim());
+      });
+      renderList();
+    });
+    clear.addEventListener("click", function () {
+      input.value = ""; state.q = ""; clear.classList.remove("show");
+      document.querySelectorAll("#deal-quick .qchip").forEach(function (b) { b.classList.remove("active"); });
+      renderList(); input.focus();
+    });
+    document.querySelectorAll("#deal-quick .qchip").forEach(function (b) {
+      b.addEventListener("click", function () {
+        input.value = b.getAttribute("data-kw");
+        input.dispatchEvent(new Event("input"));
+        document.getElementById("result-line").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+  }
+
+  setupSearch();
+  renderFilters();
+  renderList();
 
   fetch("./deals.json", { cache: "no-store" })
     .then(function (r) {
