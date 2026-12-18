@@ -100,9 +100,15 @@
     width: 100%; padding: 20px 40px 8px 12px; border-radius: 11px; border: 1px solid var(--line);
     background: var(--bg); color: var(--ink); font-size: 15px; font-family: inherit; font-weight: 600;
   }
-  .field input::placeholder { color: var(--muted); font-weight: 500; font-size: 13px; }
+  .field input::placeholder { color: var(--muted); opacity: 0.55; font-weight: 400; font-size: 13px; }
+  .field input:focus::placeholder { opacity: 0.35; }
   .field .unit { position: absolute; right: 12px; bottom: 9px; font-size: 12px; color: var(--muted); font-weight: 700; }
   .field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  @keyframes fieldFlash {
+    0% { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.28); }
+    100% { border-color: var(--line); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+  }
+  .field input.just-filled { animation: fieldFlash 1.1s ease-out; }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 
   .btn-primary {
@@ -346,12 +352,12 @@
       <div class="row-2">
         <div class="field">
           <label for="hot-input">본 핫딜가</label>
-          <input id="hot-input" type="text" inputmode="numeric" autocomplete="off" placeholder="34,900" />
+          <input id="hot-input" type="text" inputmode="numeric" autocomplete="off" placeholder="결제 금액 입력" />
           <span class="unit">원</span>
         </div>
         <div class="field">
           <label for="listed-input">표기 정가</label>
-          <input id="listed-input" type="text" inputmode="numeric" autocomplete="off" placeholder="49,900" />
+          <input id="listed-input" type="text" inputmode="numeric" autocomplete="off" placeholder="없으면 비워 두세요" />
           <span class="unit">원</span>
         </div>
       </div>
@@ -1021,13 +1027,52 @@
         if (state.mode === "keyword" && state.searchQuery === query) renderDealSearch(query);
       });
   }
+  function plainPriceNumber(text) {
+    var s = String(text == null ? "" : text).replace(/\s+/g, "");
+    if (!/^(?:₩|￦)?(?:\d{1,3}(?:,\d{3})+|\d{3,})$/.test(s)) return null;
+    var n = parseInt(s.replace(/[^\d]/g, ""), 10);
+    return isFinite(n) && n > 0 ? n : null;
+  }
+  function parsePriceText(text) {
+    var s = String(text == null ? "" : text).trim();
+    if (!s) return null;
+    var m = s.match(/(\d+(?:\.\d+)?)\s*만\s*(?:(\d{1,4}(?:,\d{3})*)\s*)?원?/);
+    if (m) {
+      var man = Math.round(parseFloat(m[1]) * 10000 + (m[2] ? parseFloat(m[2].replace(/,/g, "")) : 0));
+      if (isFinite(man) && man > 0) return man;
+    }
+    var re = /(?:₩|￦)?\s*(\d{1,3}(?:,\d{3})+|\d{3,})\s*원/g, last = null;
+    while ((m = re.exec(s))) {
+      var n = parseInt(m[1].replace(/,/g, ""), 10);
+      if (isFinite(n) && n > 0) last = n;
+    }
+    return last;
+  }
   function livePrice(it) {
     if (!it) return null;
     var p = positiveNum(it.price);
     if (p != null) return p;
     var low = positiveNum(it.lowPrice);
     if (low != null) return low;
+    /* 가격이 숫자가 아닌 문자열로만 온 경우 보완 (priceText → price_label 등) */
+    var pt = it.priceText != null ? it.priceText : (it.price_text != null ? it.price_text : it.priceLabel);
+    var fromText = plainPriceNumber(pt);
+    if (fromText == null) fromText = parsePriceText(pt);
+    if (fromText != null) return fromText;
+    /* 가격 칸이 비어 있는 딜: 제목에 '원'으로 적힌 금액이 있을 때만 보완 (용량·모델명 숫자 오인 방지) */
+    var title = String(it.title || it.name || "");
+    if (/원|₩|￦/.test(title)) {
+      var fromTitle = parsePriceText(title);
+      if (fromTitle != null) return fromTitle;
+    }
     return null;
+  }
+  function flashField(el) {
+    if (!el) return;
+    el.classList.remove("just-filled");
+    void el.offsetWidth;
+    el.classList.add("just-filled");
+    setTimeout(function () { el.classList.remove("just-filled"); }, 1200);
   }
 
   /* ── 평균 실거래가 자동 산출 (실시간 시세 기반) ─────────────── */
@@ -1359,6 +1404,7 @@
     $("hot-input").value = price != null ? String(price) : "";
     $("listed-input").value = "";
     $("avg-input").value = "";
+    if (price != null) flashField($("hot-input"));
     state.activePreset = null;
     state.mode = "analyze";
     state.searchQuery = "";
