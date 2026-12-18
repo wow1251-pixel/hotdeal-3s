@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#f4f2ec" />
 <title>핫딜 3초 판독기 · 오늘의체크템</title>
-<meta name="description" content="핫딜 가격이 진짜 최저가인지 3초 만에 판독합니다. 품목 키워드(열풍기·가습기 등)만 넣으면 저장된 핫딜 후보와 실시간 최저가 검색을 함께 보여 드립니다." />
+<meta name="description" content="핫딜 가격이 진짜 최저가인지 3초 만에 판독합니다. 품목 키워드(열풍기·양파 등)만 넣으면 에누리 가격비교 최저가와 커뮤니티 통합 핫딜을 실시간으로 찾아 보여 드립니다." />
 <meta property="og:title" content="핫딜 3초 판독기 · 오늘의체크템" />
 <meta property="og:description" content="정가 할인율 말고, 실거래가 기준으로 판독하세요. 3초면 끝." />
 <meta property="og:type" content="website" />
@@ -64,6 +64,15 @@
   .brand-tag { font-size: 20px; font-weight: 900; letter-spacing: -0.03em; white-space: nowrap; }
   .badge { font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 999px; background: var(--accent); color: #fff; letter-spacing: 0.02em; }
   .top-link { font-size: 12px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .top-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: 0 0 auto; }
+  .usage-badge {
+    display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;
+    font-size: 10.5px; font-weight: 700; color: var(--muted);
+    background: var(--paper); border: 1px solid var(--line); border-radius: 999px;
+    padding: 4px 8px; line-height: 1.15; font-variant-numeric: tabular-nums;
+  }
+  .usage-badge b { color: var(--ink); font-weight: 900; }
+  .usage-badge.warn { border-color: var(--hold); color: var(--hold); }
 
   .receipt, .verdict-card, .panel {
     background: var(--paper);
@@ -232,6 +241,53 @@
   .sr-empty { font-size: 13px; line-height: 1.6; color: var(--muted); padding: 4px 0 2px; }
   .sr-empty b { color: var(--ink); }
 
+  /* 실시간 검색 결과 (Cloudflare Worker) */
+  .live-loading {
+    display: flex; align-items: center; gap: 9px; margin: 10px 0 4px; padding: 12px;
+    border: 1px dashed var(--line); border-radius: 12px; background: var(--bg);
+    font-size: 12.5px; font-weight: 700; color: var(--ink);
+  }
+  .live-spin {
+    width: 16px; height: 16px; border-radius: 50%; flex: 0 0 auto;
+    border: 2px solid var(--line); border-top-color: var(--accent);
+    animation: liveSpin .8s linear infinite;
+  }
+  @keyframes liveSpin { to { transform: rotate(360deg); } }
+  .live-err {
+    margin: 10px 0 2px; padding: 11px 12px; border-radius: 12px;
+    border: 1px dashed var(--line); background: var(--bg); font-size: 12.5px; color: var(--muted); line-height: 1.6;
+  }
+  .live-err b { color: var(--ink); }
+  .live-retry {
+    margin-left: 4px; border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+    border-radius: 8px; padding: 4px 9px; font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+  }
+  .stats-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 10px 0 2px; }
+  .stat-box { border: 1px solid var(--line); border-radius: 11px; padding: 8px 9px; background: var(--bg); min-width: 0; }
+  .stat-box span { display: block; font-size: 10.5px; font-weight: 800; color: var(--muted); margin-bottom: 1px; }
+  .stat-box b { font-size: 14.5px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .stat-box.min b { color: var(--buy); }
+  .stats-note { font-size: 10.5px; color: var(--muted); margin: 5px 2px 0; }
+  .lc-item {
+    border: 1px solid var(--line); border-radius: 13px; padding: 11px; margin-top: 8px;
+    background: var(--bg); display: flex; flex-direction: column; gap: 8px;
+  }
+  .lc-top { display: flex; gap: 10px; align-items: flex-start; }
+  .lc-thumb {
+    flex: 0 0 auto; width: 72px; height: 72px; border-radius: 10px; overflow: hidden;
+    background: var(--paper); border: 1px solid var(--line); display: grid; place-items: center;
+  }
+  .lc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lc-body { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px; }
+  .lc-body .sr-name { font-size: 14px; }
+  .lc-body .sr-price strong { font-size: 19px; }
+  .lc-body .sr-meta { line-height: 1.45; }
+  .sr-subtitle {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 10px 2px 0;
+  }
+  .sr-subtitle span { font-weight: 700; }
+
   footer { text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.7; padding: 8px 0 4px; }
   footer a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
 
@@ -252,7 +308,10 @@
       <span class="brand-tag">⚡ 핫딜 3초 판독기</span>
       <span class="badge">무료</span>
     </div>
-    <a class="top-link" href="https://www.youtube.com/channel/UCvm7KkL9jGvoKuOfgtlaIJg" target="_blank" rel="noopener">오늘의체크템 ↗</a>
+    <div class="top-side">
+      <span class="usage-badge" id="usage-badge" title="오늘 실시간 검색 사용량 · 하루 한도 100,000회 (한국시간 기준, 매일 0시 초기화)">오늘 <b id="usage-used">–</b> / <span id="usage-limit">100,000</span>회</span>
+      <a class="top-link" href="https://www.youtube.com/channel/UCvm7KkL9jGvoKuOfgtlaIJg" target="_blank" rel="noopener">오늘의체크템 ↗</a>
+    </div>
   </div>
 
   <div class="receipt">
@@ -316,7 +375,7 @@
       <li><b>평균가 대비 실할인율</b>이 12% 이상이면 <b style="color:var(--buy)">찐최저가</b>, 0~12%는 애매, 0% 아래면 비쌈.</li>
       <li><b>표기 정가 할인율</b>과 <b>실할인율</b>의 차이(거품 격차)가 25%p를 넘으면 <b style="color:var(--pass)">상시 할인 거품</b>으로 봅니다.</li>
       <li>평균 실거래가를 비우면 표기 정가만으로 판정하고, 신뢰도를 낮춰 표시합니다.</li>
-      <li>이 페이지는 서버 없이 브라우저에서만 계산합니다. 입력한 숫자는 어디로도 전송되지 않습니다.</li>
+      <li>3초 판독 계산은 브라우저에서만 합니다. 품목 키워드 실시간 검색 때는 검색어만 실시간 검색 서버로 보내며, 입력한 가격 숫자는 전송하지 않습니다.</li>
     </ul>
   </details>
 
@@ -337,7 +396,7 @@
     <h3>1. 이 도구가 하는 일</h3>
     <p>핫딜 게시글에는 보통 <b>“정가 49,900원 → 핫딜가 34,900원, 30% 할인”</b>처럼 표기 정가와 할인율이 큼직하게 붙어 있습니다. 그런데 그 정가는 몇 달 전에 한 번 찍고 내려간 희망 소비자가격인 경우가 많습니다. 정작 내가 사는 날의 시장가가 33,000원이라면 30% 할인은 존재하지 않는 숫자이고, 나는 오히려 2,000원을 더 내는 셈입니다.</p>
     <p>그래서 이 판독기는 할인율을 보지 않고 <b>평균 실거래가 대비 얼마나 싼지</b>를 먼저 계산합니다. 여기에 표기 정가 할인율과 실할인율의 차이를 함께 놓고, 그 간격이 지나치게 벌어졌는지(상시 할인 거품)를 확인합니다. 마지막으로 사용자가 고른 관심사(찐최저가·리뷰 거품·배송·반품)에 맞춰 확인해야 할 체크포인트를 덧붙입니다.</p>
-    <p>계산은 전부 이 브라우저 안에서 끝납니다. 상품명과 가격은 서버로 보내지 않고, 어디에도 저장하지 않습니다. 새로고침하면 입력값은 그대로 사라집니다.</p>
+    <p>가격 계산은 전부 이 브라우저 안에서 끝납니다. 입력한 가격 숫자는 서버로 보내지 않고 어디에도 저장하지 않습니다. 다만 품목 키워드만 넣어 실시간 검색을 할 때는 검색어를 실시간 검색 서버(에누리 가격비교·핫딜 두더지 조회)로 보내 결과를 받아옵니다. 새로고침하면 입력값은 그대로 사라집니다.</p>
 
     <h3>2. 세 칸, 이렇게 넣으면 됩니다</h3>
     <ol class="sg-steps">
@@ -346,7 +405,7 @@
       <li><b>평균 실거래가</b> — 최근 몇 달 동안 이 물건이 실제로 팔린 체감 가격입니다. 이 칸이 판정의 중심이고, 모르면 비워 둘 수 있지만 비울수록 판정은 약해집니다.</li>
     </ol>
     <p>상품명 칸에는 링크를 그대로 붙여 넣어도 됩니다. 이름은 판정에 쓰이지 않고, 결과 카드에 어떤 상품을 봤는지 남겨 두는 용도입니다.</p>
-    <p><b>품목 이름만 알고 정확한 모델·가격을 모를 때</b>는 가격 칸을 비우고 <b>열풍기·전기요·가습기·보조배터리·마우스</b> 같은 품목 키워드만 넣어 보세요. 저장된 핫딜 후보(제품명·확인 가격·기준가·할인율·확인일)를 바로 보여 주고, 쿠팡·다나와·네이버쇼핑·뽐뿌 실시간 검색 링크도 함께 엽니다.</p>
+    <p><b>품목 이름만 알고 정확한 모델·가격을 모를 때</b>는 가격 칸을 비우고 <b>열풍기·전기요·가습기·양파·타이어</b> 같은 품목 키워드만 넣어 보세요. 에누리 가격비교 최저가와 핫딜 두더지 커뮤니티 통합 핫딜을 실시간으로 불러와 카드로 보여 주고, 최저·중앙·최고 가격 요약과 저장된 핫딜 후보(제품명·확인 가격·기준가·할인율·확인일), 쿠팡·다나와·네이버쇼핑·뽐뿌 검색 링크도 함께 보여 줍니다. 실시간 검색 사용 횟수는 화면 오른쪽 위 배지(오늘 사용 횟수 / 하루 한도 100,000회)에 표시됩니다.</p>
 
     <h3>3. 결과 카드 읽는 법</h3>
     <table>
@@ -374,7 +433,7 @@
 
     <h3>6. 이 도구가 하지 않는 일</h3>
     <ul>
-      <li>가격을 자동으로 가져오지 않습니다. 입력은 직접 하셔야 하고, 그래서 어떤 사이트의 가격도 왜곡되지 않습니다.</li>
+      <li>입력한 가격으로 3초 판독을 계산하고, 품목 키워드 검색 때만 에누리 가격비교·핫딜 두더지의 공개 검색 결과를 실시간으로 가져와 보여 줍니다. 실시간 결과는 참고용이며 최종 결제 금액은 판매 페이지에서 확인해야 합니다.</li>
       <li>구매를 대신하거나 결제를 유도하지 않습니다. 결과는 판단을 돕는 참고치입니다.</li>
       <li>리뷰·배송 품질을 평가하지 않습니다. 해당 항목은 눈으로 확인할 체크포인트만 알려 드립니다.</li>
     </ul>
@@ -395,11 +454,11 @@
     </details>
     <details>
       <summary>품목 이름만 넣으면 어떻게 되나요?</summary>
-      <p>가격 칸을 비우고 열풍기, 가습기처럼 품목 키워드만 넣으면 “품목별 핫딜 찾기” 모드로 동작합니다. 사이트에 정리된 핫딜 후보를 확인일·출처와 함께 보여 주고, 후보가 없거나 더 많은 상품을 보고 싶으면 쿠팡·다나와·네이버쇼핑·뽐뿌 검색 링크로 바로 이어집니다. 가격을 하나라도 넣으면 기존 3초 판독이 그대로 실행됩니다.</p>
+      <p>가격 칸을 비우고 열풍기, 양파처럼 품목 키워드만 넣으면 “품목별 핫딜 찾기” 모드로 동작합니다. 에누리 가격비교 최저가와 핫딜 두더지 커뮤니티 통합 핫딜을 실시간으로 불러와 카드로 보여 주고, 최저·중앙·최고 가격 요약, 저장된 핫딜 후보, 쿠팡·다나와·네이버쇼핑·뽐뿌 검색 링크를 함께 보여 줍니다. 실시간 검색이 잠시 안 될 때도 저장된 핫딜과 검색 링크는 그대로 쓸 수 있습니다. 가격을 하나라도 넣으면 기존 3초 판독이 그대로 실행됩니다.</p>
     </details>
     <details>
       <summary>입력한 가격이 저장되거나 전송되나요?</summary>
-      <p>아니요. 이 페이지는 서버가 없고 모든 계산이 브라우저 안에서만 실행됩니다. 입력값은 어디에도 저장되지 않으며, 새로고침하거나 창을 닫으면 사라집니다.</p>
+      <p>입력한 가격 숫자는 전송되지 않고, 3초 판독 계산도 브라우저 안에서만 실행됩니다. 품목 키워드로 실시간 검색을 할 때만 검색어가 실시간 검색 서버로 전송되어 에누리 가격비교와 핫딜 두더지의 공개 검색 결과를 받아옵니다. 입력값은 어디에도 저장되지 않으며, 새로고침하거나 창을 닫으면 사라집니다. 오늘 실시간 검색 사용 횟수와 하루 한도(100,000회)는 화면 오른쪽 위 배지에서 볼 수 있습니다.</p>
     </details>
     <details>
       <summary>해외 직구나 중고 거래에도 쓸 수 있나요?</summary>
@@ -430,7 +489,7 @@
       <a href="about/">사이트 소개</a>
       <a href="privacy/">개인정보처리방침</a>
     </div>
-    <div class="sf-copy">© 2026 오늘의체크템 3초 도구 · 모든 도구는 서버 없이 브라우저에서 동작합니다.</div>
+    <div class="sf-copy">© 2026 오늘의체크템 3초 도구 · 가격 판독 계산은 서버 없이 브라우저에서 동작합니다.</div>
   </nav>
   <footer>
     오늘의체크템 · 매일 19:00 핫딜 1편<br />
@@ -490,6 +549,14 @@
   var DEALS_STATE = "loading";   // loading | ready | error
   var DEAL_ITEMS = [];
   var DEAL_UPDATED = "";
+
+  /* ── 실시간 검색 Worker (Cloudflare) ─────────────────────── */
+  var LIVE_API = "https://hotdeal-search.hotdeal3s.workers.dev";
+  var LIVE_STATE = "idle";      // idle | loading | ready | error
+  var LIVE_RESULT = null;
+  var LIVE_ERROR = "";
+  var liveSeq = 0;
+  var liveAbort = null;
 
   /* ── 저장 (실패해도 페이지는 계속) ─────────────────────────── */
   function save(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
@@ -850,12 +917,240 @@
         return '<a class="sr-link ' + l.cls + '" href="' + l.url + '" target="_blank" rel="noopener"><b>' + l.name + "</b><span>" + l.sub + "</span></a>";
       }).join("") + "</div></div>";
   }
+  /* ── 실시간 검색 사용량 배지 ───────────────────────────────── */
+  function fmtCount(v) {
+    return (v == null || !isFinite(Number(v))) ? "–" : Number(v).toLocaleString("ko-KR");
+  }
+  function setUsage(usage) {
+    if (!usage) return;
+    var used = usage.usedToday;
+    var limit = usage.dailyLimit != null ? usage.dailyLimit : 100000;
+    var usedEl = $("usage-used"), limitEl = $("usage-limit"), badge = $("usage-badge");
+    if (usedEl) usedEl.textContent = fmtCount(used);
+    if (limitEl) limitEl.textContent = fmtCount(limit);
+    if (badge) {
+      var tip = "오늘 실시간 검색 사용량 (한국시간 기준 · 매일 0시 초기화)";
+      if (used != null) {
+        var remaining = usage.remaining != null ? usage.remaining : Math.max(0, limit - used);
+        tip += " · 오늘 " + fmtCount(used) + "회 사용 / 하루 " + fmtCount(limit) + "회 중 남은 " + fmtCount(remaining) + "회";
+      }
+      badge.title = tip;
+      badge.setAttribute("aria-label", "오늘 " + fmtCount(used) + " / " + fmtCount(limit) + "회 검색 사용");
+      badge.classList.toggle("warn", used != null && usage.remaining != null && usage.remaining <= Math.max(100, Math.round(limit * 0.05)));
+    }
+  }
+  function loadUsage() {
+    if (typeof fetch !== "function") return;
+    fetch(LIVE_API + "/usage", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) { if (d && d.usage) setUsage(d.usage); })
+      .catch(function () {});
+  }
+
+  /* ── 실시간 품목 검색 (에누리 가격비교 + 핫딜 두더지) ──────── */
+  function safeUrl(u) {
+    var s = String(u == null ? "" : u).trim();
+    return /^https?:\/\//i.test(s) ? s : "";
+  }
+  function liveSearch(q) {
+    var query = String(q == null ? "" : q).replace(/\s+/g, " ").trim().slice(0, 80);
+    if (!query) return;
+
+    if (liveAbort) { try { liveAbort.abort(); } catch (e) {} }
+    liveSeq++;
+    var seq = liveSeq;
+
+    state.mode = "keyword";
+    state.searchQuery = query;
+    LIVE_STATE = "loading";
+    LIVE_RESULT = null;
+    LIVE_ERROR = "";
+    renderDealSearch(query);
+
+    if (typeof fetch !== "function") {
+      LIVE_STATE = "error";
+      LIVE_ERROR = "이 브라우저에서는 실시간 검색을 사용할 수 없어요.";
+      renderDealSearch(query);
+      return;
+    }
+
+    var ctrl = (typeof AbortController === "function") ? new AbortController() : null;
+    liveAbort = ctrl;
+    var opts = { cache: "no-store" };
+    var timer = null;
+    if (ctrl) {
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 15000);
+    }
+
+    fetch(LIVE_API + "/search?q=" + encodeURIComponent(query), opts)
+      .then(function (r) {
+        return r.json().catch(function () { return null; }).then(function (d) {
+          return { status: r.status, ok: r.ok, data: d };
+        });
+      })
+      .then(function (res) {
+        if (timer) clearTimeout(timer);
+        if (seq !== liveSeq) return;
+        var d = res.data;
+        if (d && d.usage) setUsage(d.usage);
+        if (!res.ok || !d || d.ok === false) {
+          LIVE_STATE = "error";
+          LIVE_ERROR = (d && d.message)
+            ? d.message
+            : (res.status === 429 ? "오늘 사용 한도를 모두 사용했어요. 내일(한국시간 0시) 다시 풀립니다." : "실시간 검색 서버 응답 오류 (HTTP " + res.status + ")");
+          if (state.mode === "keyword" && state.searchQuery === query) renderDealSearch(query);
+          return;
+        }
+        LIVE_RESULT = d;
+        LIVE_STATE = "ready";
+        if (state.mode === "keyword" && state.searchQuery === query) renderDealSearch(query);
+      })
+      .catch(function (err) {
+        if (timer) clearTimeout(timer);
+        if (seq !== liveSeq) return;
+        LIVE_STATE = "error";
+        LIVE_ERROR = (err && err.name === "AbortError") ? "실시간 검색 응답이 늦어지고 있어요." : "실시간 검색 서버에 연결하지 못했어요.";
+        if (state.mode === "keyword" && state.searchQuery === query) renderDealSearch(query);
+      });
+  }
+  function livePrice(it) {
+    if (!it) return null;
+    if (it.price != null && isFinite(Number(it.price))) return Number(it.price);
+    if (it.lowPrice != null && isFinite(Number(it.lowPrice))) return Number(it.lowPrice);
+    return null;
+  }
+  function liveItemHtml(kind, it, idx) {
+    var isDeal = kind === "deal";
+    var title = it.title || it.name || "";
+    var price = livePrice(it);
+    var high = (it.highPrice != null && isFinite(Number(it.highPrice))) ? Number(it.highPrice) : null;
+    var img = safeUrl(it.image || "");
+    var link = safeUrl(isDeal ? (it.buyLink || it.link || "") : (it.link || ""));
+
+    var tags = isDeal
+      ? '<span class="sr-tag cat">커뮤니티 핫딜</span>' + (it.community ? '<span class="sr-tag">' + esc(it.community) + '</span>' : '')
+      : '<span class="sr-tag cat">에누리 최저가</span>' + (it.mallCount != null ? '<span class="sr-tag">' + Number(it.mallCount).toLocaleString("ko-KR") + '개 판매몰</span>' : '');
+    if (!isDeal && it.rank) tags += '<span class="sr-tag">' + esc(it.rank) + '위</span>';
+    if (isDeal && it.shipping) tags += '<span class="sr-tag badge">' + esc(it.shipping) + '</span>';
+
+    var priceHtml = '<div class="sr-price"><strong>' + (price != null ? won(price) : "가격 확인") + '</strong>';
+    if (high != null && price != null && high > price) priceHtml += '<s>' + won(high) + '</s>';
+    priceHtml += '</div>';
+
+    var meta = [];
+    if (isDeal) {
+      if (it.posted) meta.push(esc(it.posted));
+      if (it.brand) meta.push(esc(it.brand));
+    } else {
+      if (it.brand) meta.push(esc(it.brand));
+      if (it.rating != null) meta.push("⭐ " + esc(it.rating) + (it.reviewCount != null ? " (" + Number(it.reviewCount).toLocaleString("ko-KR") + "리뷰)" : ""));
+    }
+
+    return '<article class="lc-item" data-live-kind="' + kind + '">' +
+      '<div class="lc-top">' +
+        (img ? '<div class="lc-thumb"><img src="' + esc(img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display=&#39;none&#39;" /></div>' : '') +
+        '<div class="lc-body">' +
+          '<div class="sr-tags">' + tags + '</div>' +
+          '<h4 class="sr-name">' + esc(title) + '</h4>' +
+          priceHtml +
+          (meta.length ? '<div class="sr-meta">' + meta.join(" · ") + '</div>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="sr-actions">' +
+        (link ? '<a class="sr-btn primary" href="' + esc(link) + '" target="_blank" rel="noopener">바로가기 ↗</a>' : '') +
+        '<button class="sr-btn' + (link ? '' : ' primary') + '" type="button" data-live-fill="' + kind + ':' + idx + '">판독기로 불러오기</button>' +
+      '</div>' +
+    '</article>';
+  }
+  function statsBarHtml(stats) {
+    if (!stats || stats.count == null) return "";
+    return '<div class="stats-bar">' +
+      '<div class="stat-box min"><span>최저</span><b>' + won(stats.min) + '</b></div>' +
+      '<div class="stat-box"><span>중앙</span><b>' + won(stats.median) + '</b></div>' +
+      '<div class="stat-box"><span>최고</span><b>' + won(stats.max) + '</b></div>' +
+      '</div>' +
+      '<p class="stats-note">에누리 가격비교 검색 결과 ' + Number(stats.count).toLocaleString("ko-KR") + '개 기준' +
+      (stats.avg != null ? ' · 평균 ' + won(stats.avg) : '') + '</p>';
+  }
+  function liveSectionHtml(q) {
+    if (LIVE_STATE === "loading") {
+      return '<div class="live-loading"><span class="live-spin"></span><span>실시간 가격비교·커뮤니티 핫딜 찾는 중...</span></div>';
+    }
+    if (LIVE_STATE === "error") {
+      return '<div class="live-err"><b>실시간 검색이 잠시 안 되고 있어요.</b> ' + esc(LIVE_ERROR || "잠시 후 다시 시도해 주세요.") +
+        ' <button class="live-retry" type="button" data-live-retry="' + esc(q) + '">다시 시도</button><br />아래 저장된 핫딜과 검색 링크로도 확인할 수 있어요.</div>';
+    }
+    if (LIVE_STATE !== "ready" || !LIVE_RESULT) return "";
+
+    var deals = LIVE_RESULT.deals || [];
+    var products = LIVE_RESULT.products || [];
+    var html = statsBarHtml(LIVE_RESULT.priceStats);
+
+    if (deals.length) {
+      html += '<div class="sr-group live-group"><div class="sr-group-title">🔥 커뮤니티 통합 핫딜 <span>핫딜 두더지 · ' + deals.length + '개</span></div>';
+      deals.forEach(function (it, i) { html += liveItemHtml("deal", it, i); });
+      html += '</div>';
+    }
+    if (products.length) {
+      html += '<div class="sr-group live-group"><div class="sr-group-title">💰 에누리 가격비교 최저가 <span>' + products.length + '개</span></div>';
+      products.forEach(function (it, i) { html += liveItemHtml("product", it, i); });
+      html += '</div>';
+    }
+    if (!deals.length && !products.length) {
+      html += '<div class="sr-empty">‘' + esc(q) + '’에 대한 실시간 검색 결과가 없어요. 아래 저장된 핫딜과 검색 링크를 확인해 보세요.</div>';
+    }
+    return html;
+  }
+  function savedDealsHtml(q) {
+    if (DEALS_STATE === "loading") {
+      return '<div class="sr-empty">저장된 핫딜 목록을 불러오는 중이에요…</div>';
+    }
+    if (DEALS_STATE === "error") {
+      return '<div class="sr-empty">저장된 핫딜 목록을 불러오지 못했어요. 위 실시간 검색과 아래 검색 링크를 확인해 주세요.</div>';
+    }
+    var found = searchDeals(q);
+    if (!found.length) {
+      return '<div class="sr-empty"><b>‘' + esc(q) + '’</b> 품목은 아직 저장된 핫딜 목록에 없어요. 위 실시간 검색 결과나 아래 검색 링크에서 바로 확인해 보세요.<br />인기 품목: ' +
+        ["열풍기", "전기요", "가습기", "보조배터리", "마우스", "무선청소기", "공기청정기"].map(function (k) {
+          return '<button class="kw-chip" type="button" data-kw="' + k + '" style="margin:6px 4px 0 0;">' + k + '</button>';
+        }).join("") + '</div>';
+    }
+    var groups = [];
+    var map = {};
+    found.forEach(function (it) {
+      var g = it.subcategory || it.categoryLabel || "기타";
+      if (!map[g]) { map[g] = []; groups.push(g); }
+      map[g].push(it);
+    });
+    groups.sort(function (a, b) { return map[b].length - map[a].length; });
+    var html = '<div class="sr-group saved-group"><div class="sr-group-title">📦 저장된 핫딜 DB <span>기준일 ' + esc(DEAL_UPDATED || "확인일") + ' · ' + found.length + '개</span></div>';
+    groups.forEach(function (g) {
+      html += '<div class="sr-subtitle">' + esc(g) + ' <span>' + map[g].length + '개</span></div>';
+      map[g].forEach(function (it) { html += dealItemHtml(it); });
+    });
+    html += '</div>';
+    return html;
+  }
   function bindDealActions(card) {
     var fillBtns = card.querySelectorAll("[data-fill]");
     for (var i = 0; i < fillBtns.length; i++) {
       fillBtns[i].addEventListener("click", function () {
         var it = dealById(this.getAttribute("data-fill"));
         if (it) fillDeal(it);
+      });
+    }
+    var liveBtns = card.querySelectorAll("[data-live-fill]");
+    for (var j = 0; j < liveBtns.length; j++) {
+      liveBtns[j].addEventListener("click", function () {
+        var parts = String(this.getAttribute("data-live-fill") || "").split(":");
+        fillLive(parts[0], parseInt(parts[1], 10));
+      });
+    }
+    var retryBtns = card.querySelectorAll("[data-live-retry]");
+    for (var r = 0; r < retryBtns.length; r++) {
+      retryBtns[r].addEventListener("click", function () {
+        liveSearch(this.getAttribute("data-live-retry"));
       });
     }
     var kwBtns = card.querySelectorAll("[data-kw]");
@@ -869,41 +1164,56 @@
     state.result = null;
     state.mode = "keyword";
     state.searchQuery = q;
-    var html = '<div class="sr-head"><span class="sr-kicker">품목별 핫딜 찾기</span>' +
-      '<h3 class="item-title">‘' + esc(q) + '’ 관련 핫딜 후보';
-    if (DEALS_STATE === "ready") {
-      var found = searchDeals(q);
-      html += ' <span style="color:var(--muted);font-size:13px;font-weight:800;">' + found.length + "개</span></h3>" +
-        '<div class="sr-summary">저장된 핫딜 DB 기준' + (DEAL_UPDATED ? " · 기준일 " + esc(DEAL_UPDATED) : "") +
-        " · 가격은 확인일 기준이라 결제 전 판매 페이지에서 최종 금액을 확인하세요.</div></div>";
-      if (!found.length) {
-        html += '<div class="sr-empty"><b>‘' + esc(q) + '’</b> 품목은 아직 저장된 핫딜 목록에 없어요. 아래 실시간 검색에서 바로 확인해 보세요.<br />인기 품목: ' +
-          ["열풍기", "전기요", "가습기", "보조배터리", "마우스", "무선청소기", "공기청정기"].map(function (k) {
-            return '<button class="kw-chip" type="button" data-kw="' + k + '" style="margin:6px 4px 0 0;">' + k + "</button>";
-          }).join("") + "</div>";
-      } else {
-        var groups = [];
-        var map = {};
-        found.forEach(function (it) {
-          var g = it.subcategory || it.categoryLabel || "기타";
-          if (!map[g]) { map[g] = []; groups.push(g); }
-          map[g].push(it);
-        });
-        groups.sort(function (a, b) { return map[b].length - map[a].length; });
-        groups.forEach(function (g) {
-          html += '<div class="sr-group"><div class="sr-group-title">' + esc(g) + " <span>" + map[g].length + "개</span></div>";
-          map[g].forEach(function (it) { html += dealItemHtml(it); });
-          html += "</div>";
-        });
-      }
-    } else if (DEALS_STATE === "error") {
-      html += "</h3><div class=\"sr-empty\">저장된 핫딜 목록을 불러오지 못했어요. 아래 실시간 검색에서 확인해 주세요.</div></div>";
+
+    var liveReady = (LIVE_STATE === "ready" && LIVE_RESULT);
+    var liveTotal = liveReady ? ((LIVE_RESULT.deals || []).length + (LIVE_RESULT.products || []).length) : 0;
+    var html = '<div class="sr-head"><span class="sr-kicker">' + (liveReady ? "실시간 품목 핫딜 검색" : "품목별 핫딜 찾기") + '</span>' +
+      '<h3 class="item-title">‘' + esc(q) + '’ 관련 핫딜·최저가';
+    if (liveReady) html += ' <span style="color:var(--muted);font-size:13px;font-weight:800;">' + liveTotal + '개</span>';
+    html += '</h3>';
+
+    if (liveReady) {
+      var gt = LIVE_RESULT.generatedAt ? new Date(LIVE_RESULT.generatedAt) : null;
+      var timeStr = (gt && !isNaN(gt.getTime())) ? " · " + gt.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }) + " 조회" : "";
+      html += '<div class="sr-summary">에누리 가격비교 최저가와 핫딜 두더지 커뮤니티 통합 핫딜을 실시간으로 찾은 결과예요' + timeStr +
+        '. 가격은 조회 시점 기준이라 결제 전 판매 페이지에서 최종 금액을 확인하세요.</div>';
+    } else if (LIVE_STATE === "loading") {
+      html += '<div class="sr-summary">실시간 가격비교와 커뮤니티 핫딜을 찾고 있어요. 저장된 핫딜 목록도 함께 보여 드립니다.</div>';
     } else {
-      html += "</h3><div class=\"sr-empty\">핫딜 목록을 불러오는 중이에요…</div></div>";
+      html += '<div class="sr-summary">저장된 핫딜 DB 기준 결과와 실시간 검색 링크를 함께 보여 드립니다.</div>';
     }
+    html += '</div>';
+
+    html += liveSectionHtml(q);
+    html += savedDealsHtml(q);
     html += searchLinksHtml(q);
+
     card.innerHTML = html;
     bindDealActions(card);
+  }
+  function fillLive(kind, idx) {
+    if (!LIVE_RESULT || !isFinite(idx)) return;
+    var list = kind === "deal" ? (LIVE_RESULT.deals || []) : (LIVE_RESULT.products || []);
+    var it = list[idx];
+    if (!it) return;
+    var title = it.title || it.name || "";
+    var price = livePrice(it);
+    $("q-input").value = title;
+    $("hot-input").value = price != null ? String(price) : "";
+    $("listed-input").value = "";
+    $("avg-input").value = "";
+    state.activePreset = null;
+    state.mode = "analyze";
+    state.searchQuery = "";
+    renderPresets();
+    updateButtonLabel();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    var card = $("result-card");
+    card.classList.remove("scanning");
+    state.result = null;
+    card.innerHTML = '<div class="note" style="margin:0;"><b>' + esc(title) + '</b> 가격(' + (price != null ? won(price) : "미확인") + ')을 불러왔어요. ' +
+      '평균 실거래가를 넣으면 할인 거품까지 정확히 판정합니다. 지금 바로 <b>3초 만에 판독하기</b>를 눌러도 됩니다.</div>';
+    $("avg-input").focus();
   }
   function fillDeal(it) {
     $("q-input").value = it.name;
@@ -941,13 +1251,9 @@
     state.searchQuery = val;
     renderPresets();
     updateButtonLabel();
+    liveSearch(val);
     var card = $("result-card");
-    card.classList.add("scanning");
-    setTimeout(function () {
-      card.classList.remove("scanning");
-      renderDealSearch(val);
-      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }, 180);
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   function updateButtonLabel() {
     var btn = $("analyze-btn");
@@ -1217,6 +1523,7 @@
   renderPriority();
   renderPresets();
   loadDeals();
+  loadUsage();
 
   /* 첫 화면: 첫 샘플 자동 표시 (빈 화면 방지) */
   state.activePreset = PRESETS[0].id;
