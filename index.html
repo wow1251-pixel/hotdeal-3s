@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#f4f2ec" />
-<title>핫딜 3초 판독기 · 오늘의체크템</title>
-<meta name="description" content="핫딜 가격이 진짜 최저가인지 3초 만에 판독합니다. 품목 키워드(열풍기·양파 등)만 넣으면 에누리 가격비교 최저가와 커뮤니티 통합 핫딜을 실시간으로 찾아 보여 드립니다." />
-<meta property="og:title" content="핫딜 3초 판독기 · 오늘의체크템" />
-<meta property="og:description" content="정가 할인율 말고, 실거래가 기준으로 판독하세요. 3초면 끝." />
+<title>⚡ 실시간 최저가·핫딜 검색기 · 오늘의체크템</title>
+<meta name="description" content="품목만 입력하면 에누리 실시간 최저가와 커뮤니티 핫딜을 한 번에 찾고, 가격까지 넣으면 시세 대비 진짜 싼지 3초 만에 확인합니다. 열풍기·가습기·전기요 등 인기 품목을 바로 검색해 보세요." />
+<meta property="og:title" content="⚡ 실시간 최저가·핫딜 검색기 · 오늘의체크템" />
+<meta property="og:description" content="품목만 넣으면 에누리 실시간 최저가와 커뮤니티 핫딜을 한 번에, 가격까지 넣으면 시세 대비 3초 판독." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
 <style>
@@ -59,12 +59,12 @@
   }
   .wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
 
-  .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 2px 0; }
+  .top-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; row-gap: 4px; gap: 8px; padding: 2px 2px 0; }
   .brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
-  .brand-tag { font-size: 20px; font-weight: 900; letter-spacing: -0.03em; white-space: nowrap; }
+  .brand-tag { font-size: 19px; font-weight: 900; letter-spacing: -0.03em; white-space: nowrap; }
   .badge { font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 999px; background: var(--accent); color: #fff; letter-spacing: 0.02em; }
   .top-link { font-size: 12px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); white-space: nowrap; }
-  .top-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: 0 0 auto; }
+  .top-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: 0 0 auto; margin-left: auto; }
   .usage-badge {
     display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;
     font-size: 10.5px; font-weight: 700; color: var(--muted);
@@ -180,18 +180,8 @@
   .btn-coupang { background: var(--ink); color: var(--paper); }
   .btn-danawa { background: var(--chip); color: var(--ink); border-color: var(--line); }
 
-  .paywall-box {
-    margin-top: 11px; padding: 11px 12px; border-radius: 12px; background: var(--bg);
-    border: 1px dashed var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12.5px;
-  }
-  .paywall-btn { white-space: nowrap; padding: 8px 11px; border-radius: 8px; border: none; background: var(--ink); color: var(--paper); font-weight: 800; font-size: 12px; cursor: pointer; font-family: inherit; }
-  .paywall-btn.done { background: var(--buy-bg); color: var(--buy); }
   .note { font-size: 11.5px; color: var(--muted); margin-top: 10px; line-height: 1.55; }
-  .toast {
-    margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--buy);
-    opacity: 0; transition: opacity .25s ease; min-height: 16px;
-  }
-  .toast.show { opacity: 1; }
+  .start-guide { text-align: center; padding: 12px 8px; font-size: 13px; line-height: 1.7; }
 
   details.rules { margin: 0 2px; font-size: 12.5px; color: var(--muted); }
   details.rules summary { cursor: pointer; font-weight: 800; color: var(--ink); font-size: 12.5px; padding: 6px 0; }
@@ -300,10 +290,13 @@
   footer { text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.7; padding: 8px 0 4px; }
   footer a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
 
+  @media (max-width: 420px) {
+    .brand-tag { font-size: 16px; }
+  }
   @media (max-width: 360px) {
     .actions { grid-template-columns: 1fr; }
     .chip { font-size: 11px; }
-    .brand-tag { font-size: 18px; }
+    .brand-tag { font-size: 15px; }
     .sr-links { grid-template-columns: 1fr; }
   }
 </style>
@@ -314,7 +307,7 @@
 
   <div class="top-bar">
     <div class="brand">
-      <span class="brand-tag">⚡ 핫딜 3초 판독기</span>
+      <span class="brand-tag">⚡ 실시간 최저가·핫딜 검색기</span>
       <span class="badge">무료</span>
     </div>
     <div class="top-side">
@@ -324,14 +317,7 @@
   </div>
 
   <div class="receipt">
-    <div class="step-label"><span>1. 지금 제일 궁금한 건?</span><b id="priority-label">💸 찐최저가 여부</b></div>
-    <div class="chips" id="priority-chips">
-      <button class="chip active" type="button" data-val="price">💸 찐최저가</button>
-      <button class="chip" type="button" data-val="review">⭐ 리뷰 거품</button>
-      <button class="chip" type="button" data-val="delivery">🚚 배송·반품</button>
-    </div>
-
-    <div class="step-label"><span>2. 품목만 넣으면 핫딜 찾기 · 가격까지 넣으면 3초 판독</span><b>3초</b></div>
+    <div class="step-label"><span>1. 품목만 넣으면 실시간 최저가·핫딜 한 번에</span><b>무료</b></div>
     <div class="fields">
       <div class="field">
         <label for="q-input">상품명 또는 품목 키워드</label>
@@ -339,7 +325,7 @@
                placeholder="예: 열풍기, 가습기 / 모델명·링크 OK" />
       </div>
       <div class="kw-row" id="kw-row" aria-label="인기 품목 키워드">
-        <span class="kw-label">품목으로 찾기</span>
+        <span class="kw-label">인기 품목</span>
         <button class="kw-chip" type="button" data-kw="열풍기">열풍기</button>
         <button class="kw-chip" type="button" data-kw="전기요">전기요</button>
         <button class="kw-chip" type="button" data-kw="가습기">가습기</button>
@@ -349,6 +335,10 @@
         <button class="kw-chip" type="button" data-kw="무선청소기">무선청소기</button>
         <button class="kw-chip" type="button" data-kw="공기청정기">공기청정기</button>
       </div>
+    </div>
+
+    <div class="step-label" style="margin-top:14px;"><span>2. 가격까지 넣으면 시세 대비 진짜 싼지 3초 판독</span><b>선택</b></div>
+    <div class="fields">
       <div class="row-2">
         <div class="field">
           <label for="hot-input">본 핫딜가</label>
@@ -367,8 +357,14 @@
         <span class="unit">원</span>
       </div>
       <div class="avg-basis" id="avg-basis" aria-live="polite" hidden></div>
-      <button class="btn-primary" id="analyze-btn" type="button">3초 만에 판독하기</button>
-      <button class="btn-ghost" id="reset-btn" type="button">입력 지우고 샘플 보기</button>
+      <div class="step-label" style="margin:6px 0 0;"><span>판독이 궁금한 항목</span><b id="priority-label">💸 찐최저가 여부</b></div>
+      <div class="chips" id="priority-chips" style="margin-bottom:2px;">
+        <button class="chip active" type="button" data-val="price">💸 찐최저가</button>
+        <button class="chip" type="button" data-val="review">⭐ 리뷰 거품</button>
+        <button class="chip" type="button" data-val="delivery">🚚 배송·반품</button>
+      </div>
+      <button class="btn-primary" id="analyze-btn" type="button">🔎 실시간 최저가·핫딜 찾기</button>
+      <button class="btn-ghost" id="reset-btn" type="button">입력 모두 지우기</button>
     </div>
   </div>
 
@@ -380,10 +376,11 @@
   <div class="verdict-card" id="result-card" aria-live="polite"></div>
 
   <details class="rules">
-    <summary>판독 기준은 이렇게 됩니다 (숫자로만 판정)</summary>
+    <summary>가격을 넣었을 때 판독 기준 (숫자로만 판정)</summary>
     <ul>
       <li><b>평균가 대비 실할인율</b>이 12% 이상이면 <b style="color:var(--buy)">찐최저가</b>, 0~12%는 애매, 0% 아래면 비쌈.</li>
       <li><b>표기 정가 할인율</b>과 <b>실할인율</b>의 차이(거품 격차)가 25%p를 넘으면 <b style="color:var(--pass)">상시 할인 거품</b>으로 봅니다.</li>
+      <li>평균 실거래가 자동 계산은 <b>동종·유사 품목의 에누리 실시간 최저가 중앙값</b>만 사용합니다. 판매몰 최고가는 평균에 넣지 않으며, 표본이 부족하면 억지 할인율 없이 직접 입력 안내를 보여 드립니다.</li>
       <li>평균 실거래가를 비우면 표기 정가만으로 판정하고, 신뢰도를 낮춰 표시합니다.</li>
       <li>3초 판독 계산은 브라우저에서만 합니다. 품목 키워드 실시간 검색 때는 검색어만 실시간 검색 서버로 보내며, 입력한 가격 숫자는 전송하지 않습니다.</li>
     </ul>
@@ -400,22 +397,28 @@
   </div>
 
   <section class="site-guide" id="guide">
-    <h2>핫딜 3초 판독기 사용 설명서</h2>
-    <p class="sg-lead">정가 할인율은 마케팅 숫자이고, 실제로 아껴지는 돈은 평균 실거래가에서 갈립니다. 세 칸의 숫자만 넣으면 지금 이 핫딜이 진짜 최저가인지 3초 안에 판정합니다.</p>
+    <h2>실시간 최저가·핫딜 검색기 사용 설명서</h2>
+    <p class="sg-lead">품목 이름만 넣으면 에누리 가격비교의 실시간 최저가와 핫딜 두더지 커뮤니티의 통합 핫딜을 한 번에 찾아 드립니다. 가격까지 넣으면 그 가격이 시세 대비 진짜 싼지 3초 만에 판독까지 해 드립니다.</p>
 
     <h3>1. 이 도구가 하는 일</h3>
-    <p>핫딜 게시글에는 보통 <b>“정가 49,900원 → 핫딜가 34,900원, 30% 할인”</b>처럼 표기 정가와 할인율이 큼직하게 붙어 있습니다. 그런데 그 정가는 몇 달 전에 한 번 찍고 내려간 희망 소비자가격인 경우가 많습니다. 정작 내가 사는 날의 시장가가 33,000원이라면 30% 할인은 존재하지 않는 숫자이고, 나는 오히려 2,000원을 더 내는 셈입니다.</p>
-    <p>그래서 이 판독기는 할인율을 보지 않고 <b>평균 실거래가 대비 얼마나 싼지</b>를 먼저 계산합니다. 여기에 표기 정가 할인율과 실할인율의 차이를 함께 놓고, 그 간격이 지나치게 벌어졌는지(상시 할인 거품)를 확인합니다. 마지막으로 사용자가 고른 관심사(찐최저가·리뷰 거품·배송·반품)에 맞춰 확인해야 할 체크포인트를 덧붙입니다.</p>
-    <p>가격 계산은 전부 이 브라우저 안에서 끝납니다. 입력한 가격 숫자는 서버로 보내지 않고 어디에도 저장하지 않습니다. 다만 품목 키워드만 넣어 실시간 검색을 할 때는 검색어를 실시간 검색 서버(에누리 가격비교·핫딜 두더지 조회)로 보내 결과를 받아옵니다. 새로고침하면 입력값은 그대로 사라집니다.</p>
+    <p>핫딜 게시글을 보다가 “이거 진짜 싼가?” 궁금할 때, 먼저 <b>품목 이름</b>만 넣어 보세요. 에누리 가격비교 최저가와 핫딜 두더지 커뮤니티 통합 핫딜을 실시간으로 불러와 카드로 보여 드리고, 최저·중앙·최고 가격 요약, 저장된 핫딜 후보(제품명·확인 가격·기준가·할인율·확인일), 쿠팡·다나와·네이버쇼핑·뽐뿌 검색 링크도 함께 보여 드립니다.</p>
+    <p>찾은 상품이 정말 싼 편인지 궁금하면 <b>가격까지 넣어 3초 판독</b>을 해 보세요. 핫딜 게시글에는 보통 <b>“정가 49,900원 → 핫딜가 34,900원, 30% 할인”</b>처럼 표기 정가와 할인율이 큼직하게 붙어 있지만, 그 정가는 몇 달 전에 한 번 찍고 내려간 희망 소비자가격인 경우가 많습니다. 이 판독기는 할인율을 보지 않고 <b>평균 실거래가 대비 얼마나 싼지</b>를 먼저 계산하고, 표기 정가 할인율과 실할인율의 차이(상시 할인 거품)를 함께 확인합니다. 마지막으로 고른 관심사(찐최저가·리뷰 거품·배송·반품)에 맞춰 확인해야 할 체크포인트를 덧붙입니다.</p>
+    <p>3초 판독 계산은 전부 이 브라우저 안에서 끝납니다. 입력한 가격 숫자는 서버로 보내지 않고 어디에도 저장하지 않습니다. 다만 품목 키워드로 실시간 검색을 할 때는 검색어를 실시간 검색 서버(에누리 가격비교·핫딜 두더지 조회)로 보내 결과를 받아옵니다. 새로고침하면 입력값은 그대로 사라집니다.</p>
 
-    <h3>2. 세 칸, 이렇게 넣으면 됩니다</h3>
+    <h3>2. 이렇게 쓰면 됩니다</h3>
     <ol class="sg-steps">
-      <li><b>본 핫딜가</b> — 지금 결제했을 때 실제로 나가는 금액입니다. 배송비가 별도라면 배송비를 더한 금액을 넣으세요. 쿠폰을 받아야 하는 조건이라면 쿠폰 적용 후 금액이 기준입니다.</li>
-      <li><b>표기 정가</b> — 게시글에 크게 써 있는 “정가·소비자가·출고가”입니다. 판독기로 확인하려는 대상이므로, 광고에서 말하는 숫자를 그대로 옮겨 적습니다.</li>
-      <li><b>평균 실거래가</b> — 최근 몇 달 동안 이 물건이 실제로 팔린 체감 가격입니다. 이 칸이 판정의 중심이고, 모르면 비워 둘 수 있지만 비울수록 판정은 약해집니다.</li>
+      <li><b>품목만 넣고 찾기 (기본)</b> — 가격 칸은 비워 두고 <b>열풍기·전기요·가습기·양파·타이어</b> 같은 품목 키워드나 상품명을 넣은 뒤 <b>🔎 실시간 최저가·핫딜 찾기</b>를 누르세요. 아래 인기 품목 칩을 눌러도 바로 검색됩니다.</li>
+      <li><b>가격까지 넣고 판독하기</b> — 가격 칸에 숫자를 하나라도 넣으면 버튼이 <b>⚡ 시세 대비 3초 판독하기</b>로 바뀝니다. 본 핫딜가·표기 정가·평균 실거래가를 채워 판독하세요.</li>
+      <li><b>실시간 카드에서 바로 판독</b> — 검색 결과 카드의 <b>판독기로 불러오기</b>를 누르면 상품명과 핫딜가가 입력되고, 에누리에서 동종·유사 품목을 다시 검색해 그 <b>최저가들의 중앙값</b>을 평균 실거래가로 자동 계산한 뒤 바로 3초 판독까지 실행합니다. 판매몰 최고가(수백만 원짜리 바가지 호가)는 평균에 섞지 않습니다.</li>
     </ol>
+    <p>가격 세 칸은 이렇게 채웁니다.</p>
+    <table>
+      <tr><th>본 핫딜가</th><td>지금 결제했을 때 실제로 나가는 금액입니다. 배송비가 별도라면 배송비를 더한 금액을, 쿠폰 조건이 있다면 쿠폰 적용 후 금액을 넣으세요.</td></tr>
+      <tr><th>표기 정가</th><td>게시글에 크게 써 있는 “정가·소비자가·출고가”입니다. 광고에서 말하는 숫자를 그대로 옮겨 적습니다. 없으면 비워 두세요.</td></tr>
+      <tr><th>평균 실거래가</th><td>최근 몇 달 동안 이 물건이 실제로 팔린 체감 가격입니다. 이 칸이 판정의 중심이고, 모르면 비워 둘 수 있지만 비울수록 판정은 약해집니다.</td></tr>
+    </table>
     <p>상품명 칸에는 링크를 그대로 붙여 넣어도 됩니다. 이름은 판정에 쓰이지 않고, 결과 카드에 어떤 상품을 봤는지 남겨 두는 용도입니다.</p>
-    <p><b>품목 이름만 알고 정확한 모델·가격을 모를 때</b>는 가격 칸을 비우고 <b>열풍기·전기요·가습기·양파·타이어</b> 같은 품목 키워드만 넣어 보세요. 에누리 가격비교 최저가와 핫딜 두더지 커뮤니티 통합 핫딜을 실시간으로 불러와 카드로 보여 주고, 최저·중앙·최고 가격 요약과 저장된 핫딜 후보(제품명·확인 가격·기준가·할인율·확인일), 쿠팡·다나와·네이버쇼핑·뽐뿌 검색 링크도 함께 보여 줍니다. 실시간 카드의 <b>판독기로 불러오기</b>를 누르면 상품명·핫딜가가 입력되고 에누리 시세로 평균 실거래가를 자동 계산해 바로 3초 판독까지 실행합니다. 실시간 검색 사용 횟수는 화면 오른쪽 위 배지(오늘 사용 횟수 / 하루 한도 100,000회)에 표시됩니다.</p>
+    <p>아래 <b>최근 핫딜 샘플</b> 3개 버튼은 눌렀을 때만 예시 값이 채워지고 바로 판독됩니다. 첫 화면의 입력칸은 비어 있으니, 원하는 품목 이름만 넣고 바로 검색해도 다른 상품의 가격이 섞이지 않습니다. 실시간 검색 사용 횟수는 화면 오른쪽 위 배지(오늘 사용 횟수 / 하루 한도 100,000회)에 표시됩니다.</p>
 
     <h3>3. 결과 카드 읽는 법</h3>
     <table>
@@ -423,6 +426,7 @@
       <tr><th>애매</th><td>평균가 대비 <b>0~12%</b> 수준입니다. 급하지 않다면 다음 딜을 기다릴 여지가 있고, 배송·A/S 조건이 좋으면 사도 되는 구간입니다.</td></tr>
       <tr><th>비쌈</th><td>평균가보다 <b>비싸거나 같습니다</b>. 할인율이 아무리 커 보여도 실제로는 손해이므로 그냥 넘기는 편이 낫습니다.</td></tr>
       <tr><th>거품 격차</th><td>표기 할인율과 실할인율의 차이가 <b>25%p를 넘으면</b> “상시 할인 거품”으로 표시합니다. 정가가 부풀려져 있다는 신호입니다.</td></tr>
+      <tr><th>시세 확인 필요</th><td>동종·유사 품목 표본이 부족해 평균 실거래가를 자동 계산하지 못한 경우입니다. 이때는 억지 할인율을 만들지 않고 쿠팡·다나와에서 시세를 확인해 직접 입력하도록 안내합니다.</td></tr>
     </table>
     <p>평균 실거래가를 비우면 표기 정가만으로 판정하고, 결과 카드에 신뢰도가 낮다고 표시합니다. 숫자 하나로 결론을 내리는 대신 참고용으로만 보세요.</p>
 
@@ -438,12 +442,13 @@
     </ul>
 
     <h3>5. 평균 실거래가를 모를 때 찾는 방법</h3>
-    <p>가장 빠른 길은 <b>같은 모델명으로 최저가 비교 사이트를 한 번 훑는 것</b>입니다. 모델명(예: G304)만 넣고 최근 3개월 최저가를 보면 대략의 바닥 가격이 보입니다. 다나와·에누리 같은 비교 사이트, 쿠팡·네이버의 판매 완료 후기 가격, 중고 거래 시세를 함께 보면 더 정확합니다. 신제품이 막 나온 시기라면 가격 변동이 크므로, 출시 3개월 이내 상품은 “평균가”보다 “최근 2주 최저가”를 기준으로 보는 편이 현실적입니다.</p>
+    <p>가장 빠른 길은 <b>실시간 카드에서 판독기로 불러오기</b>를 누르는 것입니다. 에누리에서 동종·유사 품목을 다시 검색해 그 최저가들의 중앙값으로 평균 실거래가를 자동 계산해 줍니다(계산 기준은 평균 실거래가 칸 아래에 표시됩니다). 직접 찾을 때는 <b>같은 모델명으로 최저가 비교 사이트를 한 번 훑는 것</b>이 빠릅니다. 모델명(예: G304)만 넣고 최근 3개월 최저가를 보면 대략의 바닥 가격이 보입니다. 다나와·에누리 같은 비교 사이트, 쿠팡·네이버의 판매 완료 후기 가격, 중고 거래 시세를 함께 보면 더 정확합니다. 신제품이 막 나온 시기라면 가격 변동이 크므로, 출시 3개월 이내 상품은 “평균가”보다 “최근 2주 최저가”를 기준으로 보는 편이 현실적입니다.</p>
     <p>반대로 출시 1년이 지난 생활가전·주방용품은 평균가가 거의 움직이지 않습니다. 이때는 지난 시즌 정리 세일 가격을 기준으로 삼으면 됩니다.</p>
 
     <h3>6. 이 도구가 하지 않는 일</h3>
     <ul>
-      <li>입력한 가격으로 3초 판독을 계산하고, 품목 키워드 검색 때만 에누리 가격비교·핫딜 두더지의 공개 검색 결과를 실시간으로 가져와 보여 줍니다. 실시간 결과는 참고용이며 최종 결제 금액은 판매 페이지에서 확인해야 합니다.</li>
+      <li>품목 키워드로 에누리 가격비교·핫딜 두더지의 공개 검색 결과를 실시간으로 가져와 보여 주고, 입력한 가격으로 3초 판독을 계산합니다. 실시간 결과는 참고용이며 최종 결제 금액은 판매 페이지에서 확인해야 합니다.</li>
+      <li>가격 알림을 보내거나 이메일·푸시를 저장하지 않습니다. 판매몰 최고가(highPrice)를 정가나 평균가처럼 쓰지 않습니다.</li>
       <li>구매를 대신하거나 결제를 유도하지 않습니다. 결과는 판단을 돕는 참고치입니다.</li>
       <li>리뷰·배송 품질을 평가하지 않습니다. 해당 항목은 눈으로 확인할 체크포인트만 알려 드립니다.</li>
     </ul>
@@ -451,8 +456,20 @@
 
     <h3>자주 묻는 질문</h3>
     <details>
+      <summary>품목 이름만 넣으면 어떻게 되나요?</summary>
+      <p>바로 실시간 최저가·핫딜 검색이 실행됩니다. 에누리 가격비교 최저가와 핫딜 두더지 커뮤니티 통합 핫딜을 실시간으로 불러와 카드로 보여 주고, 최저·중앙·최고 가격 요약, 저장된 핫딜 후보, 쿠팡·다나와·네이버쇼핑·뽐뿌 검색 링크를 함께 보여 줍니다. 가격 칸이 비어 있으면 이 검색 모드로 동작하고, 가격을 하나라도 넣으면 3초 판독으로 바뀝니다. 실시간 카드의 <b>판독기로 불러오기</b>를 누르면 상품명과 핫딜가가 채워지고, 동종·유사 품목의 에누리 최저가 중앙값으로 평균 실거래가를 자동 계산해 바로 3초 판독 결과까지 보여 줍니다(계산 기준은 평균 실거래가 칸 아래에 표시). 실시간 검색이 잠시 안 될 때도 저장된 핫딜과 검색 링크는 그대로 쓸 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>가격을 넣으면 어떻게 되나요?</summary>
+      <p>버튼이 <b>⚡ 시세 대비 3초 판독하기</b>로 바뀝니다. 본 핫딜가와 표기 정가, 평균 실거래가를 넣고 누르면 평균가 대비 실할인율과 표기 정가와의 격차를 계산해 찐최저가·애매·비쌈으로 판정합니다.</p>
+    </details>
+    <details>
+      <summary>평균 실거래가는 어떻게 자동 계산되나요?</summary>
+      <p>실시간 검색 결과에서 <b>판독기로 불러오기</b>를 누르면 에누리에서 그 상품의 동종·유사 품목을 다시 검색해, 결과들의 최저가(lowPrice) 중앙값을 평균 실거래가로 씁니다. 판매몰 최고가(highPrice)는 평균에 넣지 않습니다. 동종 표본이 1건뿐이거나 비교가 어려우면 억지 할인율을 만들지 않고, 평균 실거래가를 비운 채 직접 확인 안내를 보여 드립니다.</p>
+    </details>
+    <details>
       <summary>평균 실거래가를 꼭 넣어야 하나요?</summary>
-      <p>꼭 넣을 필요는 없지만, 넣지 않으면 정가 대비 할인율만 보게 되어 판정이 광고 문구와 비슷해집니다. 이 판독기의 핵심은 실거래가 비교이므로, 1분만 투자해 비교 사이트에서 최근 최저가를 찾아 넣는 것을 권합니다.</p>
+      <p>꼭 넣을 필요는 없지만, 넣지 않으면 정가 대비 할인율만 보게 되어 판정이 광고 문구와 비슷해집니다. 이 도구의 판독 핵심은 실거래가 비교이므로, 1분만 투자해 비교 사이트에서 최근 최저가를 찾아 넣거나 실시간 카드에서 <b>판독기로 불러오기</b>를 눌러 자동 계산해 보세요.</p>
     </details>
     <details>
       <summary>12%라는 기준은 어디서 나온 숫자인가요?</summary>
@@ -461,10 +478,6 @@
     <details>
       <summary>상품명에 링크를 붙여 넣어도 되나요?</summary>
       <p>됩니다. 긴 링크를 붙여 넣으면 결과 카드에 그대로 표시되지만 계산에는 영향을 주지 않습니다. 판정은 어디까지나 세 개의 숫자로만 합니다.</p>
-    </details>
-    <details>
-      <summary>품목 이름만 넣으면 어떻게 되나요?</summary>
-      <p>가격 칸을 비우고 열풍기, 양파처럼 품목 키워드만 넣으면 “품목별 핫딜 찾기” 모드로 동작합니다. 에누리 가격비교 최저가와 핫딜 두더지 커뮤니티 통합 핫딜을 실시간으로 불러와 카드로 보여 주고, 최저·중앙·최고 가격 요약, 저장된 핫딜 후보, 쿠팡·다나와·네이버쇼핑·뽐뿌 검색 링크를 함께 보여 줍니다. 실시간 카드의 <b>판독기로 불러오기</b>를 누르면 상품명과 핫딜가가 채워지고, 에누리 실시간 시세로 평균 실거래가를 자동 계산해 바로 3초 판독 결과까지 보여 줍니다(계산 기준은 평균 실거래가 칸 아래에 표시). 실시간 검색이 잠시 안 될 때도 저장된 핫딜과 검색 링크는 그대로 쓸 수 있습니다. 가격을 하나라도 넣으면 기존 3초 판독이 그대로 실행됩니다.</p>
     </details>
     <details>
       <summary>입력한 가격이 저장되거나 전송되나요?</summary>
@@ -480,7 +493,7 @@
     </details>
     <details>
       <summary>핫딜 목록은 어디서 볼 수 있나요?</summary>
-      <p>아래 <a href="deals/">오늘의 핫딜 모아보기</a>에서 오늘의체크템이 직접 다룬 상품만 골라 볼 수 있습니다. 각 항목에서 이 판독기로 바로 가격을 확인할 수 있습니다.</p>
+      <p>아래 <a href="deals/">오늘의 핫딜 모아보기</a>에서 오늘의체크템이 직접 다룬 상품만 골라 볼 수 있습니다. 각 항목에서 이 검색기로 바로 가격을 확인할 수 있습니다.</p>
     </details>
     <details>
       <summary>모바일에서도 똑같이 동작하나요?</summary>
@@ -490,7 +503,7 @@
 
   <nav class="site-foot" aria-label="사이트 링크">
     <div class="sf-row">
-      <a class="sf-strong" href="">핫딜 판독기</a>
+      <a class="sf-strong" href="">최저가·핫딜 검색기</a>
       <a href="deals/">오늘의 핫딜</a>
       <a href="tax/">연말정산 체크</a>
       <a href="calc/">평수·자재 계산</a>
@@ -499,7 +512,7 @@
       <a href="about/">사이트 소개</a>
       <a href="privacy/">개인정보처리방침</a>
     </div>
-    <div class="sf-copy">© 2026 오늘의체크템 3초 도구 · 가격 판독 계산은 서버 없이 브라우저에서 동작합니다.</div>
+    <div class="sf-copy">© 2026 오늘의체크템 3초 도구 · 실시간 검색은 검색어만 전송하고, 가격 판독 계산은 서버 없이 브라우저에서 동작합니다.</div>
   </nav>
   <footer>
     오늘의체크템 · 매일 19:00 핫딜 1편<br />
@@ -711,7 +724,10 @@
     score = clamp(Math.round(score), 22, 96);
 
     var verdict, verdictLabel;
-    if (bubbleGap !== null && bubbleGap >= 30 && (realDisc === null || realDisc < 5)) {
+    if (realDisc === null && listedDisc === null) {
+      verdict = "HOLD";
+      verdictLabel = "시세 확인 필요 · 평균가 직접 입력";
+    } else if (bubbleGap !== null && bubbleGap >= 30 && (realDisc === null || realDisc < 5)) {
       verdict = "PASS";
       verdictLabel = "거품 할인 의심 · 잠깐 멈춤";
     } else if (score >= 82) {
@@ -1164,8 +1180,6 @@
   function estimateAverage(kind, it, live) {
     var isDeal = kind === "deal";
     var title = (it && (it.title || it.name)) || "";
-    var ownLow = it ? livePrice(it) : null;
-    var ownHigh = it ? positiveNum(it.highPrice) : null;
     var curStats = (live && live.priceStats) || null;
     var curMedian = curStats ? positiveNum(curStats.median) : null;
     var curQuery = (live && live.query) || "";
@@ -1176,21 +1190,25 @@
     return p.then(function (ref) {
       var items = validLiveProducts(ref);
       var refStats = (ref && ref.priceStats) || null;
+      var refCount = refStats && refStats.count != null ? Number(refStats.count) : null;
       var refMedian = refStats ? positiveNum(refStats.median) : null;
       var searchLabel = needSearch ? core : (curQuery || core);
 
       if (isDeal) {
-        if (items.length >= 1) {
+        if (items.length >= 2) {
           var top = items.slice(0, 5);
           var med = medianOf(top.map(function (x) { return x.price; }));
-          if (med != null) return { avg: med, basis: "에누리 실시간 동종 시세 " + top.length + "개 중앙값 기준 (검색어: " + searchLabel + ")", query: searchLabel };
+          if (med != null) return { avg: med, basis: "에누리 실시간 동종 시세 " + top.length + "개 최저가 중앙값 기준 (검색어: " + searchLabel + ")", query: searchLabel };
         }
-        if (refMedian != null) return { avg: refMedian, basis: "에누리 실시간 시세 중앙값 기준 (검색어: " + searchLabel + ")", query: searchLabel };
-        if (curMedian != null) return { avg: curMedian, basis: "동종 시세 검색 결과가 없어 현재 검색('" + curQuery + "') 시세 중앙값 기준", query: curQuery };
-        return { avg: null, basis: "평균 실거래가를 자동 계산하지 못했어요 — 아래 쿠팡·다나와 시세를 보고 직접 입력해 주세요.", query: searchLabel };
+        if (refMedian != null && (refCount == null || refCount >= 2)) {
+          return { avg: refMedian, basis: "에누리 실시간 시세 최저가 중앙값 기준 (검색어: " + searchLabel + ")", query: searchLabel };
+        }
+        if (curMedian != null) return { avg: curMedian, basis: "동종 시세 표본이 부족해 현재 검색('" + curQuery + "') 시세 중앙값 기준", query: curQuery };
+        return { avg: null, basis: "동종 시세 표본이 부족해 평균 실거래가를 자동 계산하지 못했어요 — 아래 쿠팡·다나와 시세를 보고 직접 입력해 주세요.", query: searchLabel };
       }
 
-      /* 에누리 상품: 동일·유사도 최상위 품목 → 판매몰 최저~최고가 범위 → 현재 검색 시세 */
+      /* 에누리 상품: 동종·유사 품목의 실시간 최저가(lowPrice) 중앙값만 사용.
+         판매몰 최고가(highPrice) 중간값과 현재 검색 전체 시세는 섞지 않는다. */
       var tokens = titleTokens(title);
       var scored = items.map(function (x) {
         return { price: x.price, score: titleMatchScore(tokens, x.title) };
@@ -1201,15 +1219,12 @@
       if (similar.length >= 2) {
         var topS = similar.slice(0, 5);
         var medS = medianOf(topS.map(function (x) { return x.price; }));
-        if (medS != null) return { avg: medS, basis: "에누리 동일·유사 품목 " + topS.length + "개 실시간 시세 중앙값 기준 (검색어: " + searchLabel + ")", query: searchLabel };
+        if (medS != null) return { avg: medS, basis: "에누리 동일·유사 품목 " + topS.length + "개 실시간 최저가 중앙값 기준 (검색어: " + searchLabel + ")", query: searchLabel };
       }
-      if (ownLow != null && ownHigh != null && ownHigh > ownLow) {
-        return { avg: Math.round((ownLow + ownHigh) / 2), basis: "에누리 판매몰 최저가 " + won(ownLow) + "·최고가 " + won(ownHigh) + " 범위의 중간값 기준", query: searchLabel };
+      if (similar.length === 1) {
+        return { avg: null, basis: "동종 상품 검색 결과가 1건(에누리 최저가 " + won(similar[0].price) + ")뿐이라 평균 실거래가를 자동 계산하지 않았어요 — 아래 쿠팡·다나와 시세를 확인해 직접 입력해 주세요.", query: searchLabel };
       }
-      if (refMedian != null) return { avg: refMedian, basis: "에누리 실시간 시세 중앙값 기준 (검색어: " + searchLabel + ")", query: searchLabel };
-      if (curMedian != null) return { avg: curMedian, basis: "현재 검색('" + curQuery + "') 시세 중앙값 기준", query: curQuery };
-      if (items.length === 1) return { avg: items[0].price, basis: "에누리 동일 상품 최저가 기준", query: searchLabel };
-      return { avg: null, basis: "평균 실거래가를 자동 계산하지 못했어요 — 아래 쿠팡·다나와 시세를 보고 직접 입력해 주세요.", query: searchLabel };
+      return { avg: null, basis: "동종·유사 품목 시세를 찾지 못해 평균 실거래가를 자동 계산하지 않았어요 — 아래 쿠팡·다나와 시세를 확인해 직접 입력해 주세요.", query: searchLabel };
     });
   }
   function setAvgBasis(text, loading) {
@@ -1224,7 +1239,6 @@
     var isDeal = kind === "deal";
     var title = it.title || it.name || "";
     var price = livePrice(it);
-    var high = positiveNum(it.highPrice);
     var img = safeUrl(it.image || "");
     var link = safeUrl(isDeal ? (it.buyLink || it.link || "") : (it.link || ""));
 
@@ -1234,9 +1248,8 @@
     if (!isDeal && it.rank) tags += '<span class="sr-tag">' + esc(it.rank) + '위</span>';
     if (isDeal && it.shipping) tags += '<span class="sr-tag badge">' + esc(it.shipping) + '</span>';
 
-    var priceHtml = '<div class="sr-price"><strong>' + (price != null ? won(price) : "가격 확인") + '</strong>';
-    if (high != null && price != null && high > price) priceHtml += '<s>' + won(high) + '</s>';
-    priceHtml += '</div>';
+    /* 판매몰 최고가(highPrice)는 정가처럼 보여 오해를 사므로 카드에 표시하지 않는다 */
+    var priceHtml = '<div class="sr-price"><strong>' + (price != null ? won(price) : "가격 확인") + '</strong></div>';
 
     var meta = [];
     if (isDeal) {
@@ -1367,7 +1380,7 @@
 
     var liveReady = (LIVE_STATE === "ready" && LIVE_RESULT);
     var liveTotal = liveReady ? ((LIVE_RESULT.deals || []).length + (LIVE_RESULT.products || []).length) : 0;
-    var html = '<div class="sr-head"><span class="sr-kicker">' + (liveReady ? "실시간 품목 핫딜 검색" : "품목별 핫딜 찾기") + '</span>' +
+    var html = '<div class="sr-head"><span class="sr-kicker">' + (liveReady ? "실시간 최저가·핫딜 검색" : "최저가·핫딜 검색") + '</span>' +
       '<h3 class="item-title">‘' + esc(q) + '’ 관련 핫딜·최저가';
     if (liveReady) html += ' <span style="color:var(--muted);font-size:13px;font-weight:800;">' + liveTotal + '개</span>';
     html += '</h3>';
@@ -1417,9 +1430,9 @@
     card.classList.remove("scanning");
     state.result = null;
     card.innerHTML = '<div class="live-loading"><span class="live-spin"></span><span><b>' + esc(title) +
-      '</b> 실시간 평균 실거래가를 찾고 있어요…</span></div>' +
+      '</b> 동종·유사 품목 실시간 시세로 평균 실거래가를 계산하고 있어요…</span></div>' +
       (price != null ? '<div class="note" style="margin:8px 0 0;">본 핫딜가 ' + won(price) + '을 넣었어요. 시세를 찾는 대로 바로 3초 판독합니다.</div>' : '');
-    setAvgBasis("실시간 시세로 평균 실거래가를 계산하고 있어요…", true);
+    setAvgBasis("동종·유사 품목 실시간 시세로 평균 실거래가를 계산하고 있어요…", true);
 
     var mySeq = ++avgSeq;
     estimateAverage(kind, it, live).then(function (est) {
@@ -1471,7 +1484,7 @@
     state.mode = "analyze";
     state.searchQuery = "";
     card.innerHTML = '<div class="live-loading"><span class="live-spin"></span><span><b>' + esc(it.name) +
-      '</b> 실시간 평균 실거래가를 찾고 있어요…</span></div>';
+      '</b> 동종 시세로 평균 실거래가를 찾고 있어요…</span></div>';
     setAvgBasis("실시간 시세로 평균 실거래가를 계산하고 있어요…", true);
     estimateAverage("deal", { title: it.name, price: it.price }, { query: "", priceStats: null, products: [], deals: [] }).then(function (est) {
       if (mySeq !== avgSeq) return;
@@ -1519,9 +1532,14 @@
   function updateButtonLabel() {
     var btn = $("analyze-btn");
     if (!btn) return;
-    var q = $("q-input").value.trim();
     var hasPrice = num($("hot-input").value) || num($("listed-input").value) || num($("avg-input").value);
-    btn.textContent = (q && !hasPrice) ? "🔎 품목 핫딜 찾기" : "3초 만에 판독하기";
+    btn.textContent = hasPrice ? "⚡ 시세 대비 3초 판독하기" : "🔎 실시간 최저가·핫딜 찾기";
+  }
+  function showStartGuide() {
+    var card = $("result-card");
+    card.classList.remove("scanning");
+    state.result = null;
+    card.innerHTML = '<div class="sr-empty start-guide"><b>궁금한 품목을 입력하거나 아래 인기 키워드를 눌러</b> 실시간 최저가와 핫딜을 바로 찾아보세요.<br />가격까지 넣으면 시세 대비 진짜 싼지 3초 판독까지 해 드려요.</div>';
   }
   function loadDeals() {
     if (typeof fetch !== "function") { DEALS_STATE = "error"; return; }
@@ -1615,35 +1633,7 @@
         '<a class="btn-link btn-coupang" href="' + coupangUrl(r.title) + '" target="_blank" rel="noopener">쿠팡 최저가 검색 ↗</a>' +
         '<a class="btn-link btn-danawa" href="' + danawaUrl(r.title) + '" target="_blank" rel="noopener">다나와 시세 ↗</a>' +
       "</div>" +
-      '<div class="paywall-box">' +
-        "<span>🔔 이 상품 역대가 떨어지면 알림 받기</span>" +
-        '<button class="paywall-btn" id="alert-btn" type="button">무료 알림 신청</button>' +
-      "</div>" +
-      '<div class="note">판정 기준: ' + esc(r.fetchNote) + "</div>" +
-      '<div class="toast" id="toast"></div>';
-
-    var alertBtn = $("alert-btn");
-    if (alertBtn) {
-      var saved = load("hotdeal_alert_target");
-      if (saved && saved === r.title) {
-        alertBtn.textContent = "알림 신청됨 ✓";
-        alertBtn.classList.add("done");
-      }
-      alertBtn.addEventListener("click", function () {
-        save("hotdeal_alert_target", r.title);
-        alertBtn.textContent = "알림 신청됨 ✓";
-        alertBtn.classList.add("done");
-        toast("'" + r.title.slice(0, 20) + "…' 알림을 이 기기에 저장했어요.");
-      });
-    }
-  }
-
-  function toast(msg) {
-    var el = $("toast");
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add("show");
-    setTimeout(function () { el.classList.remove("show"); }, 2600);
+      '<div class="note">판정 기준: ' + esc(r.fetchNote) + "</div>";
   }
 
   function renderPresets() {
@@ -1714,7 +1704,7 @@
       $("q-input").focus();
       var card = $("result-card");
       card.classList.remove("scanning");
-      card.innerHTML = '<div class="note" style="margin:0;">상품명 또는 핫딜가를 먼저 넣어 주세요. 아래 샘플을 눌러도 바로 판독됩니다.</div>';
+      card.innerHTML = '<div class="sr-empty">품목 이름을 먼저 입력해 주세요. 아래 인기 품목 키워드를 눌러도 실시간 최저가·핫딜을 바로 찾아 드려요.</div>';
       return;
     }
     if (title && !num(hot) && !num(listed) && !num(avg)) {
@@ -1791,17 +1781,20 @@
 
   $("reset-btn").addEventListener("click", function () {
     avgSeq++;
+    if (liveAbort) { try { liveAbort.abort(); } catch (e) {} }
+    liveSeq++;
     $("q-input").value = "";
     $("hot-input").value = "";
     $("listed-input").value = "";
     $("avg-input").value = "";
-    state.activePreset = PRESETS.length ? PRESETS[0].id : null;
+    state.activePreset = null;
     state.mode = "analyze";
     state.searchQuery = "";
     state.avgBasis = "";
     setAvgBasis("", false);
     renderPresets();
     updateButtonLabel();
+    showStartGuide();
     $("q-input").focus();
   });
 
@@ -1810,15 +1803,10 @@
   loadDeals();
   loadUsage();
 
-  /* 첫 화면: 첫 샘플 자동 표시 (빈 화면 방지) */
-  state.activePreset = PRESETS[0].id;
-  renderPresets();
-  var p0 = PRESETS[0];
-  $("q-input").value = p0.title;
-  $("hot-input").value = String(p0.hot);
-  $("listed-input").value = String(p0.listed);
-  $("avg-input").value = String(p0.avg);
-  renderResult(analyze({ title: p0.title, mall: p0.mall, hot: p0.hot, listed: p0.listed, avg: p0.avg, priority: state.priority }));
+  /* 첫 화면: 입력칸은 비우고 간단한 안내만 표시 (샘플은 버튼을 눌렀을 때만 채워짐) */
+  state.activePreset = null;
+  updateButtonLabel();
+  showStartGuide();
 })();
 </script>
 </body>
