@@ -153,6 +153,9 @@
   .bar-fill.real.warn { background: var(--hold); }
   .bar-fill.real.bad { background: var(--pass); }
   .bar-num { float: right; color: var(--ink); font-weight: 900; font-variant-numeric: tabular-nums; }
+  .bar-row.plain { padding: 3px 0; font-weight: 700; }
+  .avg-basis { font-size: 11px; color: var(--muted); line-height: 1.45; margin: -1px 2px 2px; }
+  .avg-basis.loading { color: var(--accent); font-weight: 700; }
 
   .list-block { margin: 11px 0; }
   .list-block h4 { margin: 0 0 5px; font-size: 11px; color: var(--muted); font-weight: 900; letter-spacing: 0.04em; }
@@ -354,9 +357,10 @@
       </div>
       <div class="field">
         <label for="avg-input">평균 실거래가 (가장 중요)</label>
-        <input id="avg-input" type="text" inputmode="numeric" autocomplete="off" placeholder="모르면 비워두세요 · 쿠팡 최저가로 확인" />
+        <input id="avg-input" type="text" inputmode="numeric" autocomplete="off" placeholder="카드 클릭 시 자동 계산 · 직접 입력도 OK" />
         <span class="unit">원</span>
       </div>
+      <div class="avg-basis" id="avg-basis" aria-live="polite" hidden></div>
       <button class="btn-primary" id="analyze-btn" type="button">3초 만에 판독하기</button>
       <button class="btn-ghost" id="reset-btn" type="button">입력 지우고 샘플 보기</button>
     </div>
@@ -542,7 +546,8 @@
     activePreset: null,
     result: null,
     mode: "analyze",
-    searchQuery: ""
+    searchQuery: "",
+    avgBasis: ""
   };
 
   /* ── 핫딜 DB (deals/deals.json) ──────────────────────────── */
@@ -570,7 +575,7 @@
     return isFinite(n) && n > 0 ? n : null;
   }
   function won(v) {
-    if (v == null || v === "") return "미확인";
+    if (v == null || v === "" || !isFinite(Number(v))) return "—";
     return Number(v).toLocaleString("ko-KR") + "원";
   }
   function pct(v, digits) {
@@ -768,15 +773,16 @@
       checks.push(cat.name + " 카테고리 " + "A/S 기간·정품 보증서 동봉 여부 확인");
     }
 
+    var basisNote = input.avgBasis ? " · 평균 실거래가: " + input.avgBasis : "";
     var fetchNote;
     if (realDisc !== null && listed !== null) {
-      fetchNote = "입력값 기준 판정 · 표기 정가 대비 " + pct(listedDisc, 0) + " / 평균가 대비 " + pct(realDisc);
+      fetchNote = "입력값 기준 판정 · 표기 정가 대비 " + pct(listedDisc, 0) + " / 평균가 대비 " + pct(realDisc) + basisNote;
     } else if (realDisc !== null) {
-      fetchNote = "입력값 기준 판정 · 평균가 대비 " + pct(realDisc) + " (표기 정가 미입력)";
+      fetchNote = "입력값 기준 판정 · 평균가 대비 " + pct(realDisc) + " (정가 미기재 · 실거래 시세 기준 판독)" + basisNote;
     } else if (listed !== null) {
-      fetchNote = "표기 정가 기준만 계산 · 평균 실거래가 미입력으로 신뢰도 낮음";
+      fetchNote = "표기 정가 기준만 계산 · 평균 실거래가가 없어 신뢰도 낮음" + basisNote;
     } else {
-      fetchNote = "가격 미입력 · 상품명만으로는 판정 불가";
+      fetchNote = "본 핫딜가만 입력 · 평균 실거래가가 없어 신뢰도 낮음" + basisNote;
     }
 
     return {
@@ -795,7 +801,8 @@
       pros: pros,
       cons: cons,
       checks: checks,
-      fetchNote: fetchNote
+      fetchNote: fetchNote,
+      avgBasis: input.avgBasis || ""
     };
   }
 
@@ -1016,15 +1023,161 @@
   }
   function livePrice(it) {
     if (!it) return null;
-    if (it.price != null && isFinite(Number(it.price))) return Number(it.price);
-    if (it.lowPrice != null && isFinite(Number(it.lowPrice))) return Number(it.lowPrice);
+    var p = positiveNum(it.price);
+    if (p != null) return p;
+    var low = positiveNum(it.lowPrice);
+    if (low != null) return low;
     return null;
+  }
+
+  /* ── 평균 실거래가 자동 산출 (실시간 시세 기반) ─────────────── */
+  var avgSeq = 0;
+
+  function positiveNum(v) {
+    var n = Number(v);
+    return (v != null && v !== "" && isFinite(n) && n > 0) ? n : null;
+  }
+  function medianOf(arr) {
+    var vals = (arr || []).filter(function (x) { return x != null && isFinite(x); })
+      .sort(function (a, b) { return a - b; });
+    if (!vals.length) return null;
+    var mid = Math.floor(vals.length / 2);
+    return vals.length % 2 ? vals[mid] : Math.round((vals[mid - 1] + vals[mid]) / 2);
+  }
+  var TITLE_NOISE_RE = /(무료배송|무료\s*배송|특가|핫딜|최저가|정가|역대가|세일|쿠폰|당일발송|즉시할인|오늘출발|품절|임박|재입고|한정|특별|기획|증정|사은품|할인|가성비|추천|정품|공식|대용량|초특가|깜짝|단독|신상|인기|베스트)/g;
+  function cleanTitleWords(title) {
+    return String(title == null ? "" : title)
+      .replace(/\[[^\]]*\]/g, " ")
+      .replace(/\([^)]*\)/g, " ")
+      .replace(/【[^】]*】/g, " ")
+      .replace(TITLE_NOISE_RE, " ")
+      .replace(/[|/+,~!?:;·•*"'`]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function coreKeywords(title, maxWords) {
+    var max = maxWords || 4;
+    var words = cleanTitleWords(title).split(/\s+/).filter(function (w) { return w.length >= 1; });
+    if (!words.length) return "";
+    var modelIdx = -1;
+    for (var i = 0; i < words.length; i++) {
+      if (/[A-Za-z]/.test(words[i]) && /\d/.test(words[i]) && words[i].length >= 3) { modelIdx = i; break; }
+    }
+    if (modelIdx > max - 1) return words.slice(0, 2).concat([words[modelIdx]]).join(" ");
+    return words.slice(0, max).join(" ");
+  }
+  function specTokens(title) {
+    var out = [];
+    cleanTitleWords(title).split(/\s+/).forEach(function (w) {
+      var t = w.replace(/[.,]+$/g, "");
+      if (!t) return;
+      if (/^[A-Za-z0-9][A-Za-z0-9\-]{2,}$/.test(t) && /[A-Za-z]/.test(t) && /\d/.test(t)) out.push(t);
+      else if (/^\d+[\-~]\d+$/.test(t)) out.push(t);
+      else if (/^\d+(\.\d+)?(kg|g|mg|ml|l|입|개|팩|포|봉|매|롤|m|cm|mm|인치|호|w|v)$/i.test(t)) out.push(t);
+    });
+    return out;
+  }
+  function fetchLiveSearch(q, limit) {
+    var query = String(q == null ? "" : q).replace(/\s+/g, " ").trim().slice(0, 80);
+    if (!query || typeof fetch !== "function") return Promise.resolve(null);
+    var ctrl = (typeof AbortController === "function") ? new AbortController() : null;
+    var opts = { cache: "no-store" };
+    var timer = null;
+    if (ctrl) {
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 8000);
+    }
+    return fetch(LIVE_API + "/search?q=" + encodeURIComponent(query) + "&limit=" + (limit || 10), opts)
+      .then(function (r) {
+        return r.json().catch(function () { return null; }).then(function (d) { return { ok: r.ok, data: d }; });
+      })
+      .then(function (res) {
+        if (timer) clearTimeout(timer);
+        var d = res.data;
+        if (d && d.usage) setUsage(d.usage);
+        if (!res.ok || !d || d.ok === false) return null;
+        return d;
+      })
+      .catch(function () { if (timer) clearTimeout(timer); return null; });
+  }
+  function validLiveProducts(d) {
+    var out = [];
+    ((d && d.products) || []).forEach(function (p) {
+      var pr = livePrice(p);
+      if (pr != null && pr > 0) out.push({ price: pr, title: p.title || p.name || "" });
+    });
+    return out;
+  }
+  function estimateAverage(kind, it, live) {
+    var isDeal = kind === "deal";
+    var title = (it && (it.title || it.name)) || "";
+    var ownLow = it ? livePrice(it) : null;
+    var ownHigh = it ? positiveNum(it.highPrice) : null;
+    var curStats = (live && live.priceStats) || null;
+    var curMedian = curStats ? positiveNum(curStats.median) : null;
+    var curQuery = (live && live.query) || "";
+    var core = coreKeywords(title, 4);
+    var needSearch = core && norm(core) !== norm(curQuery);
+
+    var p = needSearch ? fetchLiveSearch(core, 10) : Promise.resolve(live || null);
+    return p.then(function (ref) {
+      var items = validLiveProducts(ref);
+      var refStats = (ref && ref.priceStats) || null;
+      var refMedian = refStats ? positiveNum(refStats.median) : null;
+      var searchLabel = needSearch ? core : (curQuery || core);
+
+      if (isDeal) {
+        if (items.length >= 1) {
+          var top = items.slice(0, 5);
+          var med = medianOf(top.map(function (x) { return x.price; }));
+          if (med != null) return { avg: med, basis: "에누리 실시간 동종 시세 " + top.length + "개 중앙값 기준 (검색어: " + searchLabel + ")", query: searchLabel };
+        }
+        if (refMedian != null) return { avg: refMedian, basis: "에누리 실시간 시세 중앙값 기준 (검색어: " + searchLabel + ")", query: searchLabel };
+        if (curMedian != null) return { avg: curMedian, basis: "동종 시세 검색 결과가 없어 현재 검색('" + curQuery + "') 시세 중앙값 기준", query: curQuery };
+        return { avg: null, basis: "평균 실거래가를 자동 계산하지 못했어요 — 아래 쿠팡·다나와 시세를 보고 직접 입력해 주세요.", query: searchLabel };
+      }
+
+      /* 에누리 상품: 동일 모델·용량 → 유사 품목 → 판매몰 최저~최고가 범위 → 현재 검색 시세 */
+      var specs = specTokens(title);
+      var exact = [];
+      if (specs.length && items.length) {
+        exact = items.filter(function (x) {
+          var nt = norm(x.title);
+          return specs.some(function (s) { return nt.indexOf(norm(s)) >= 0; });
+        });
+      }
+      if (exact.length >= 2) {
+        var topE = exact.slice(0, 5);
+        var medE = medianOf(topE.map(function (x) { return x.price; }));
+        if (medE != null) return { avg: medE, basis: "에누리 동일 모델·용량 " + topE.length + "개 실시간 시세 중앙값 기준 (검색어: " + searchLabel + ")", query: searchLabel };
+      }
+      if (items.length >= 2) {
+        var topU = items.slice(0, 5);
+        var medU = medianOf(topU.map(function (x) { return x.price; }));
+        if (medU != null) return { avg: medU, basis: "에누리 동일·유사 품목 " + topU.length + "개 실시간 시세 중앙값 기준 (검색어: " + searchLabel + ")", query: searchLabel };
+      }
+      if (ownLow != null && ownHigh != null && ownHigh > ownLow) {
+        return { avg: Math.round((ownLow + ownHigh) / 2), basis: "에누리 판매몰 최저가 " + won(ownLow) + "·최고가 " + won(ownHigh) + " 범위의 중간값 기준", query: searchLabel };
+      }
+      if (refMedian != null) return { avg: refMedian, basis: "에누리 실시간 시세 중앙값 기준 (검색어: " + searchLabel + ")", query: searchLabel };
+      if (curMedian != null) return { avg: curMedian, basis: "현재 검색('" + curQuery + "') 시세 중앙값 기준", query: curQuery };
+      if (items.length === 1) return { avg: items[0].price, basis: "에누리 동일 상품 최저가 기준", query: searchLabel };
+      return { avg: null, basis: "평균 실거래가를 자동 계산하지 못했어요 — 아래 쿠팡·다나와 시세를 보고 직접 입력해 주세요.", query: searchLabel };
+    });
+  }
+  function setAvgBasis(text, loading) {
+    var el = $("avg-basis");
+    if (!el) return;
+    if (!text) { el.textContent = ""; el.hidden = true; el.classList.remove("loading"); return; }
+    el.hidden = false;
+    el.textContent = text;
+    el.classList.toggle("loading", !!loading);
   }
   function liveItemHtml(kind, it, idx) {
     var isDeal = kind === "deal";
     var title = it.title || it.name || "";
     var price = livePrice(it);
-    var high = (it.highPrice != null && isFinite(Number(it.highPrice))) ? Number(it.highPrice) : null;
+    var high = positiveNum(it.highPrice);
     var img = safeUrl(it.image || "");
     var link = safeUrl(isDeal ? (it.buyLink || it.link || "") : (it.link || ""));
 
@@ -1198,6 +1351,8 @@
     if (!it) return;
     var title = it.title || it.name || "";
     var price = livePrice(it);
+    var live = LIVE_RESULT;
+
     $("q-input").value = title;
     $("hot-input").value = price != null ? String(price) : "";
     $("listed-input").value = "";
@@ -1205,15 +1360,45 @@
     state.activePreset = null;
     state.mode = "analyze";
     state.searchQuery = "";
+    state.avgBasis = "";
     renderPresets();
     updateButtonLabel();
     window.scrollTo({ top: 0, behavior: "smooth" });
+
     var card = $("result-card");
     card.classList.remove("scanning");
     state.result = null;
-    card.innerHTML = '<div class="note" style="margin:0;"><b>' + esc(title) + '</b> 가격(' + (price != null ? won(price) : "미확인") + ')을 불러왔어요. ' +
-      '평균 실거래가를 넣으면 할인 거품까지 정확히 판정합니다. 지금 바로 <b>3초 만에 판독하기</b>를 눌러도 됩니다.</div>';
-    $("avg-input").focus();
+    card.innerHTML = '<div class="live-loading"><span class="live-spin"></span><span><b>' + esc(title) +
+      '</b> 실시간 평균 실거래가를 찾고 있어요…</span></div>' +
+      (price != null ? '<div class="note" style="margin:8px 0 0;">본 핫딜가 ' + won(price) + '을 넣었어요. 시세를 찾는 대로 바로 3초 판독합니다.</div>' : '');
+    setAvgBasis("실시간 시세로 평균 실거래가를 계산하고 있어요…", true);
+
+    var mySeq = ++avgSeq;
+    estimateAverage(kind, it, live).then(function (est) {
+      if (mySeq !== avgSeq) return;
+      if (est && est.avg != null) {
+        $("avg-input").value = String(est.avg);
+        state.avgBasis = est.basis;
+        setAvgBasis("평균 실거래가 자동 계산: " + est.basis, false);
+      } else {
+        $("avg-input").value = "";
+        state.avgBasis = "";
+        setAvgBasis((est && est.basis) ? est.basis : "평균 실거래가를 자동 계산하지 못했어요 — 직접 입력해 주세요.", false);
+      }
+      updateButtonLabel();
+      state.mode = "analyze";
+      state.searchQuery = "";
+      scan(function () {
+        renderResult(analyze({
+          title: $("q-input").value.trim() || title,
+          hot: $("hot-input").value,
+          listed: $("listed-input").value,
+          avg: $("avg-input").value,
+          avgBasis: state.avgBasis,
+          priority: state.priority
+        }));
+      });
+    });
   }
   function fillDeal(it) {
     $("q-input").value = it.name;
@@ -1222,31 +1407,59 @@
     $("listed-input").value = (it.refPrice && !usesAvg) ? String(it.refPrice) : "";
     $("avg-input").value = usesAvg ? String(it.refPrice) : "";
     state.activePreset = null;
+    state.avgBasis = "";
     renderPresets();
     updateButtonLabel();
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (usesAvg) {
+      setAvgBasis("저장된 핫딜 기준가(평균 실거래가) 기준", false);
       runAnalyze();
-    } else {
-      var card = $("result-card");
-      card.classList.remove("scanning");
-      state.result = null;
-      state.mode = "analyze";
-      state.searchQuery = "";
-      card.innerHTML = '<div class="note" style="margin:0;"><b>' + esc(it.name) + "</b> 가격을 불러왔어요. " +
-        (it.refPrice ? "표기 기준가까지 채웠습니다. " : "") +
-        "<b>평균 실거래가</b>를 넣으면 할인 거품까지 정확히 판정합니다. 지금 바로 <b>3초 만에 판독하기</b>를 눌러도 됩니다.</div>";
-      $("avg-input").focus();
+      return;
     }
+    var mySeq = ++avgSeq;
+    var card = $("result-card");
+    card.classList.remove("scanning");
+    state.result = null;
+    state.mode = "analyze";
+    state.searchQuery = "";
+    card.innerHTML = '<div class="live-loading"><span class="live-spin"></span><span><b>' + esc(it.name) +
+      '</b> 실시간 평균 실거래가를 찾고 있어요…</span></div>';
+    setAvgBasis("실시간 시세로 평균 실거래가를 계산하고 있어요…", true);
+    estimateAverage("deal", { title: it.name, price: it.price }, { query: "", priceStats: null, products: [], deals: [] }).then(function (est) {
+      if (mySeq !== avgSeq) return;
+      if (est && est.avg != null) {
+        $("avg-input").value = String(est.avg);
+        state.avgBasis = est.basis;
+        setAvgBasis("평균 실거래가 자동 계산: " + est.basis, false);
+      } else {
+        $("avg-input").value = "";
+        state.avgBasis = "";
+        setAvgBasis((est && est.basis) ? est.basis : "평균 실거래가를 자동 계산하지 못했어요 — 직접 입력해 주세요.", false);
+      }
+      updateButtonLabel();
+      scan(function () {
+        renderResult(analyze({
+          title: $("q-input").value.trim() || it.name,
+          hot: $("hot-input").value,
+          listed: $("listed-input").value,
+          avg: $("avg-input").value,
+          avgBasis: state.avgBasis,
+          priority: state.priority
+        }));
+      });
+    });
   }
   function runKeyword(q) {
     var val = String(q || "").trim();
     if (!val) return;
+    avgSeq++;
     $("q-input").value = val;
     $("hot-input").value = "";
     $("listed-input").value = "";
     $("avg-input").value = "";
     state.activePreset = null;
+    state.avgBasis = "";
+    setAvgBasis("", false);
     state.mode = "keyword";
     state.searchQuery = val;
     renderPresets();
@@ -1307,21 +1520,30 @@
     var realClass = r.realDisc == null ? "" : (r.realDisc >= 12 ? "" : (r.realDisc >= 0 ? " warn" : " bad"));
 
     var rowsHtml = "";
-    rowsHtml += '<tr class="key"><td>본 핫딜가</td><td>' + won(r.hot) + "</td></tr>";
-    rowsHtml += "<tr><td>참고 평균 실거래가</td><td>" + won(r.avg) + "</td></tr>";
+    if (r.hot) rowsHtml += '<tr class="key"><td>본 핫딜가</td><td>' + won(r.hot) + "</td></tr>";
+    if (r.avg) rowsHtml += "<tr><td>평균 실거래가</td><td>" + won(r.avg) + "</td></tr>";
     if (r.listed) rowsHtml += "<tr><td>표기 정가</td><td>" + won(r.listed) + "</td></tr>";
-    if (r.listedDisc != null) rowsHtml += "<tr><td>표기 할인율</td><td>" + pct(r.listedDisc, 0) + "</td></tr>";
-    rowsHtml += '<tr class="key"><td>평균가 대비 실할인율</td><td>' + pct(r.realDisc) + "</td></tr>";
+    if (r.listedDisc != null) rowsHtml += "<tr><td>표기 정가 할인율</td><td>" + pct(r.listedDisc, 0) + "</td></tr>";
+    if (r.realDisc != null) rowsHtml += '<tr class="key"><td>평균가 대비 실할인율</td><td>' + pct(r.realDisc) + "</td></tr>";
 
-    var barsHtml =
-      '<div class="bars">' +
-        '<div class="bar-row">표기 정가 할인율 <span class="bar-num">' + (r.listedDisc == null ? "미확인" : pct(r.listedDisc, 0)) + "</span>" +
-          '<div class="bar-track"><div class="bar-fill" style="width:' + barWidth(r.listedDisc) + '%"></div></div>' +
-        "</div>" +
-        '<div class="bar-row">평균가 대비 실할인율 <span class="bar-num">' + (r.realDisc == null ? "미확인" : pct(r.realDisc)) + "</span>" +
-          '<div class="bar-track"><div class="bar-fill real ' + realClass + '" style="width:' + barWidth(r.realDisc) + '%"></div></div>' +
-        "</div>" +
-      "</div>";
+    var barsHtml = '<div class="bars">';
+    if (r.listedDisc != null) {
+      barsHtml += '<div class="bar-row">표기 정가 할인율 <span class="bar-num">' + pct(r.listedDisc, 0) + "</span>" +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + barWidth(r.listedDisc) + '%"></div></div>' +
+        "</div>";
+    } else if (r.listed) {
+      barsHtml += '<div class="bar-row plain">표기 정가 ' + won(r.listed) + '가 핫딜가보다 낮아 정가 할인율 없음</div>';
+    } else {
+      barsHtml += '<div class="bar-row plain">정가 미기재 · 실거래 시세 기준 판독</div>';
+    }
+    if (r.realDisc != null) {
+      barsHtml += '<div class="bar-row">평균가 대비 실할인율 <span class="bar-num">' + pct(r.realDisc) + "</span>" +
+        '<div class="bar-track"><div class="bar-fill real ' + realClass + '" style="width:' + barWidth(r.realDisc) + '%"></div></div>' +
+        "</div>";
+    } else {
+      barsHtml += '<div class="bar-row plain">평균 실거래가 미입력 · 정가 기준 참고 판정</div>';
+    }
+    barsHtml += "</div>";
 
     var bubbleHtml = "";
     if (r.bubbleGap != null && r.bubbleGap >= 15) {
@@ -1387,7 +1609,10 @@
       b.innerHTML = '<div class="preset-title">' + esc(p.title.replace(/\s*\([^)]*\)\s*/g, " ").trim()) + "</div>" +
         '<div class="preset-price">' + won(p.hot) + " · " + preview.score + "점</div>";
       b.addEventListener("click", function () {
+        avgSeq++;
         state.activePreset = p.id;
+        state.avgBasis = "";
+        setAvgBasis("", false);
         renderPresets();
         $("q-input").value = p.title;
         $("hot-input").value = String(p.hot);
@@ -1431,6 +1656,7 @@
 
   /* ── 입력 → 판독 ──────────────────────────────────────────── */
   function runAnalyze() {
+    avgSeq++;
     var title = $("q-input").value.trim();
     var hot = $("hot-input").value;
     var listed = $("listed-input").value;
@@ -1465,6 +1691,7 @@
         hot: hot,
         listed: listed,
         avg: avg,
+        avgBasis: state.avgBasis,
         priority: state.priority
       }));
     });
@@ -1489,6 +1716,7 @@
           hot: $("hot-input").value || state.result.hot,
           listed: $("listed-input").value || state.result.listed,
           avg: $("avg-input").value || state.result.avg,
+          avgBasis: state.avgBasis,
           priority: state.priority
         }));
       }
@@ -1500,7 +1728,13 @@
     $(id).addEventListener("keydown", function (e) {
       if (e.key === "Enter") { e.preventDefault(); runAnalyze(); }
     });
-    $(id).addEventListener("input", updateButtonLabel);
+    $(id).addEventListener("input", function () {
+      if (id === "avg-input") {
+        state.avgBasis = "";
+        setAvgBasis(num(this.value) ? "직접 입력한 평균 실거래가 기준" : "", false);
+      }
+      updateButtonLabel();
+    });
   });
   var kwChips = document.querySelectorAll("#kw-row .kw-chip");
   for (var w = 0; w < kwChips.length; w++) {
@@ -1508,6 +1742,7 @@
   }
 
   $("reset-btn").addEventListener("click", function () {
+    avgSeq++;
     $("q-input").value = "";
     $("hot-input").value = "";
     $("listed-input").value = "";
@@ -1515,6 +1750,8 @@
     state.activePreset = PRESETS.length ? PRESETS[0].id : null;
     state.mode = "analyze";
     state.searchQuery = "";
+    state.avgBasis = "";
+    setAvgBasis("", false);
     renderPresets();
     updateButtonLabel();
     $("q-input").focus();
