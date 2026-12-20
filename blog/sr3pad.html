@@ -52,7 +52,7 @@
       if (s >= t.length) break;
       var p = document.createElement('p');
       p.className = 'chunk';
-      p.textContent = '[' + s + '] ' + t.slice(s, s + SIZE);
+      p.textContent = '[' + s + ']' + t.slice(s, s + SIZE).replace(/\n/g, '\u23CE') + '|';
       out.appendChild(p);
     }
     window.scrollTo(0,0);
