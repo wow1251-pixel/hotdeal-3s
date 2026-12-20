@@ -160,6 +160,15 @@
   @media (min-width: 620px) { h1 { font-size: 29px; } .grid { grid-template-columns: 1fr 1fr 1fr; } .grid .full { grid-column: span 3; } }
 </style>
 <link rel="stylesheet" href="../assets/site.css" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5PGLW7LGMW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5PGLW7LGMW');
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -603,6 +612,11 @@
 (function () {
   "use strict";
 
+  /* GA4 이벤트 도우미 (광고 차단 등으로 gtag가 없어도 오류 없이 통과) */
+  function trackEvent(name, params) {
+    try { if (typeof gtag === "function") gtag("event", name, params || {}); } catch (e) {}
+  }
+
   var PYEONG = 3.305785;
 
   /* ── 입력값 저장 (이 브라우저에만) ────────────────── */
@@ -644,6 +658,13 @@
     var data = storeGet();
     data.tab = key;
     storeSet(data);
+  }
+  /* 계산기 사용 이벤트: 페이지당 탭별 1회만 전송 */
+  var calcUseSent = {};
+  function trackCalcUse(tabKey) {
+    if (calcUseSent[tabKey]) return;
+    calcUseSent[tabKey] = true;
+    trackEvent("calc_use", { tab: tabKey });
   }
   function manWon(x) {
     if (!isFinite(x) || x <= 0) return "0원";
@@ -711,7 +732,10 @@
     saveTab(key);
   }
   tabs.forEach(function (t) {
-    document.getElementById(t[0]).addEventListener("click", function () { selectTab(t[0]); });
+    document.getElementById(t[0]).addEventListener("click", function () {
+      selectTab(t[0]);
+      trackEvent("calc_tab", { tab: t[0].replace("tab-btn-", "") });
+    });
   });
 
   /* ── 탭 1: 평 ↔ ㎡ ─────────────────────────────────────── */
@@ -767,6 +791,7 @@
       document.getElementById("pyeong").value = b.getAttribute("data-pyeong");
       lastArea = "pyeong";
       calcArea("pyeong");
+      trackCalcUse("area");
     });
   });
 
@@ -945,6 +970,10 @@
     if (!el.id) return;
     el.addEventListener("input", saveInputs);
     el.addEventListener("change", saveInputs);
+    el.addEventListener("input", function () {
+      var sel = document.querySelector('.tab[aria-selected="true"]');
+      trackCalcUse(sel ? sel.id.replace("tab-btn-", "") : "unknown");
+    });
   });
   document.getElementById("clear-inputs").addEventListener("click", function () {
     try { localStorage.removeItem(STORE_KEY); } catch (e) {}

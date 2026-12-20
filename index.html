@@ -301,6 +301,15 @@
   }
 </style>
 <link rel="stylesheet" href="assets/site.css" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5PGLW7LGMW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5PGLW7LGMW');
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -525,6 +534,11 @@
 <script>
 (function () {
   "use strict";
+
+  /* GA4 이벤트 도우미 (광고 차단 등으로 gtag가 없어도 오류 없이 통과) */
+  function trackEvent(name, params) {
+    try { if (typeof gtag === "function") gtag("event", name, params || {}); } catch (e) {}
+  }
 
   /* ── 샘플 데이터 ───────────────────────────────────────────── */
   var PRESETS = [
@@ -1513,6 +1527,7 @@
   function runKeyword(q) {
     var val = String(q || "").trim();
     if (!val) return;
+    trackEvent("keyword_search");
     avgSeq++;
     $("q-input").value = val;
     $("hot-input").value = "";
@@ -1719,6 +1734,7 @@
       return;
     }
 
+    trackEvent("analyze_item", { priority: state.priority, has_avg: num(avg) ? "yes" : "no" });
     state.mode = "analyze";
     state.searchQuery = "";
     state.activePreset = null;
