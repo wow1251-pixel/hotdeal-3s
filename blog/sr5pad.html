@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>sr5pad</title>
+<style>
+  html,body{margin:0;padding:8px;background:#111;color:#eee;font-family:sans-serif}
+  #bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+  button{font-size:16px;padding:8px 12px;border-radius:6px;border:1px solid #555;background:#2a2a2a;color:#eee}
+  #stat{font-size:13px;color:#f90}
+  #pad{box-sizing:border-box;width:100%;height:24vh;font-size:14px;padding:8px;background:#fff;color:#000}
+  #nav{display:flex;gap:6px;align-items:center;margin:6px 0}
+  #page{font-size:14px;color:#f90}
+  p.chunk{font-size:13px;line-height:1.45;margin:4px 0;padding:4px 6px;background:#222;border:1px solid #333;white-space:pre-wrap;word-break:break-all}
+</style>
+</head>
+<body>
+<div id="bar">
+  <button id="paste" type="button">클립보드에서 읽기</button>
+  <button id="split" type="button">분할</button>
+  <span id="stat">0자</span>
+</div>
+<textarea id="pad" placeholder="여기에 붙여넣기"></textarea>
+<div id="nav">
+  <button id="prev" type="button">◀ 이전</button>
+  <span id="page">1 / 1</span>
+  <button id="next" type="button">다음 ▶</button>
+</div>
+<div id="out"></div>
+<script>
+(function(){
+  var SIZE = 190, PER = 2;
+  var pad = document.getElementById('pad');
+  var out = document.getElementById('out');
+  var stat = document.getElementById('stat');
+  var pageEl = document.getElementById('page');
+  var page = 0;
+  function pages(t){ return Math.max(1, Math.ceil(t.length / (SIZE*PER))); }
+  function render(){
+    var t = pad.value || '';
+    var total = pages(t);
+    if (page > total - 1) page = total - 1;
+    if (page < 0) page = 0;
+    stat.textContent = t.length + '자';
+    pageEl.textContent = (page+1) + ' / ' + total;
+    out.innerHTML = '';
+    var start = page * SIZE * PER;
+    for (var i = 0; i < PER; i++) {
+      var s = start + i*SIZE;
+      if (s >= t.length) break;
+      var p = document.createElement('p');
+      p.className = 'chunk';
+      p.textContent = '[' + s + ']' + t.slice(s, s + SIZE).replace(/\n/g, '\u23CE') + '|';
+      out.appendChild(p);
+    }
+    window.scrollTo(0,0);
+  }
+  document.getElementById('split').onclick = function(){ page = 0; render(); };
+  pad.oninput = function(){ page = 0; render(); };
+  document.getElementById('prev').onclick = function(){ page--; render(); };
+  document.getElementById('next').onclick = function(){ page++; render(); };
+  document.getElementById('paste').onclick = function(){
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText().then(function(t){ pad.value = t; page = 0; render(); })
+        .catch(function(e){ stat.textContent = '읽기실패: ' + e; });
+    } else { stat.textContent = '클립보드 API 없음'; }
+  };
+  render();
+})();
+</script>
+</body>
+</html>
