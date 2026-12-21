@@ -43,6 +43,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://wow1251-pixel.github.io/hotdeal-3s/game/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://wow1251-pixel.github.io/hotdeal-3s/about/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>

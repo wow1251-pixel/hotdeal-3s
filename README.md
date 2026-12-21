@@ -18,6 +18,7 @@ https://wow1251-pixel.github.io/hotdeal-3s/
 | 📄 PDF 3초 정리 | https://wow1251-pixel.github.io/hotdeal-3s/pdf/ | 합치기·나누기·용량 줄이기·이미지↔PDF (로컬 처리) |
 | 🖼️ 이미지 3초 정리 | https://wow1251-pixel.github.io/hotdeal-3s/img/ | 목표 용량 압축·모자이크·포맷 변환 (로컬 처리) |
 | 📱 QR코드 만들기 | https://wow1251-pixel.github.io/hotdeal-3s/qr/ | 링크·한글 문장 QR코드 3초 생성, PNG·SVG 저장 (로컬 처리, qrcode-generator MIT) |
+| 🎮 최저가 스나이퍼 미니게임 | https://wow1251-pixel.github.io/hotdeal-3s/game/ | 가격표가 초록 ‘최저가 존’을 지날 때 탭! 20초 콤보 미니게임 (단일 HTML·Canvas, 기록은 기기에만 저장, 하단 배너로 /calc/·/qr/ 연결) |
 
 ## 사이트 문서
 
