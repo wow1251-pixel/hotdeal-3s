@@ -17,6 +17,7 @@ https://wow1251-pixel.github.io/hotdeal-3s/
 | 🏗️ 평수·자재 물량 계산기 | https://wow1251-pixel.github.io/hotdeal-3s/calc/ | 평↔㎡, 도배·장판·타일·페인트, 레미콘 루베 |
 | 📄 PDF 3초 정리 | https://wow1251-pixel.github.io/hotdeal-3s/pdf/ | 합치기·나누기·용량 줄이기·이미지↔PDF (로컬 처리) |
 | 🖼️ 이미지 3초 정리 | https://wow1251-pixel.github.io/hotdeal-3s/img/ | 목표 용량 압축·모자이크·포맷 변환 (로컬 처리) |
+| 📱 QR코드 만들기 | https://wow1251-pixel.github.io/hotdeal-3s/qr/ | 링크·한글 문장 QR코드 3초 생성, PNG·SVG 저장 (로컬 처리, qrcode-generator MIT) |
 
 ## 사이트 문서
 

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#f4f2ec" />
+<title>QR코드 만들기 · 3초 QR 생성기 (서버 전송 없음) · 오늘의체크템</title>
+<meta name="description" content="링크·문장을 넣으면 QR코드가 바로 만들어집니다. 한글·이모지 지원, PNG·SVG 저장, 크기·색·오류정정 선택 가능. 입력한 내용은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다." />
+<meta property="og:title" content="QR코드 만들기 — 3초 QR 생성기 (서버 전송 없음)" />
+<meta property="og:description" content="링크나 문장을 넣으면 바로 QR코드 완성. PNG·SVG 저장, 한글 지원, 100% 브라우저 로컬 처리." />
+<meta property="og:type" content="website" />
+<meta name="robots" content="index,follow" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%B1%3C/text%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #f4f2ec; --paper: #ffffff; --ink: #111827; --muted: #6b7280;
+    --line: #e5e2d9; --accent: #e11d48; --accent-soft: #ffe4e6; --chip: #efede6;
+    --ok: #15803d; --ok-bg: #dcfce7; --warn: #b45309; --warn-bg: #fef3c7;
+    --shadow: 0 1px 2px rgba(17,24,39,.05), 0 8px 24px rgba(17,24,39,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121316; --paper: #1c1e24; --ink: #f3f4f6; --muted: #9ca3af;
+      --line: #2d313b; --accent: #fb7185; --accent-soft: #3f1d24; --chip: #272a33;
+      --ok: #4ade80; --ok-bg: #052e16; --warn: #fbbf24; --warn-bg: #451a03;
+      --shadow: 0 1px 2px rgba(0,0,0,.4);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Malgun Gothic", "Noto Sans KR", sans-serif;
+    padding: 14px 14px calc(30px + env(safe-area-inset-bottom));
+    line-height: 1.5; word-break: keep-all;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  a { color: inherit; }
+  .home {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700; color: var(--muted); text-decoration: none;
+    background: var(--paper); border: 1px solid var(--line); padding: 7px 11px; border-radius: 999px;
+  }
+  h1 { margin: 8px 0 0; font-size: 24px; line-height: 1.28; letter-spacing: -.02em; }
+  .sub { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+  .sub b { color: var(--ink); }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .badges span { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--chip); padding: 4px 9px; border-radius: 999px; }
+  .badges span.hl { color: var(--ok); background: var(--ok-bg); }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); }
+  .card > h2 { margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  label.fld { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 0 0 5px; }
+  textarea, select, input[type="text"] {
+    width: 100%; font: inherit; font-size: 15px; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; outline: none;
+  }
+  textarea { min-height: 74px; resize: vertical; line-height: 1.45; }
+  textarea:focus, select:focus { border-color: var(--accent); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .row > * { flex: 1 1 130px; min-width: 0; }
+  .opt { display: flex; flex-direction: column; }
+  .colors { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  .colors label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  input[type="color"] { width: 38px; height: 30px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); padding: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { font: inherit; font-size: 12px; font-weight: 700; color: var(--muted); background: var(--chip);
+    border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; cursor: pointer; }
+  .chip:hover { color: var(--ink); }
+  .preview { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 12px; }
+  #qrCanvas { width: min(300px, 78vw); height: auto; aspect-ratio: 1 / 1; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .hint { font-size: 12px; color: var(--muted); text-align: center; min-height: 18px; }
+  .hint.err { color: var(--accent); font-weight: 700; }
+  .hint b { color: var(--ink); }
+  .btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .btn { font: inherit; font-size: 13.5px; font-weight: 800; border-radius: 10px; padding: 11px 6px; cursor: pointer;
+    border: 1px solid var(--ink); background: var(--ink); color: var(--paper); }
+  .btn.ghost { background: var(--paper); color: var(--ink); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .cta { display: flex; flex-direction: column; gap: 8px; }
+  .cta a { display: block; text-decoration: none; background: var(--paper); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 14px; font-weight: 800; font-size: 14px; }
+  .cta a small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .cta a.hl { border-color: var(--accent); background: var(--accent-soft); }
+  footer { text-align: center; font-size: 11px; color: var(--muted); line-height: 1.75; padding: 4px 0 0; }
+  footer a { font-weight: 700; }
+  @media (max-width: 420px) { .btns { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="../assets/site.css" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5PGLW7LGMW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5PGLW7LGMW');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="../">⚡ 실시간 최저가·핫딜 검색기</a>
+
+  <header>
+    <h1>📱 QR코드 만들기</h1>
+    <p class="sub">링크·문장을 넣으면 <b>바로</b> QR코드가 만들어집니다. 한글·이모지 지원, PNG·SVG 저장. 입력한 내용은 <b>서버로 전송되지 않고</b> 이 브라우저 안에서만 처리됩니다.</p>
+    <div class="badges">
+      <span class="hl">🔒 100% 로컬 처리</span>
+      <span>회원가입·설치 없음</span>
+      <span>PNG · SVG 저장</span>
+      <span>무제한 생성</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>1. 담을 내용</h2>
+    <label class="fld" for="qrText">링크 주소 또는 문장 (한글·이모지 OK)</label>
+    <textarea id="qrText" inputmode="url" autocomplete="off" spellcheck="false" maxlength="1200" placeholder="예: https://wow1251-pixel.github.io/hotdeal-3s/ 또는 wow1251-pixel.github.io/hotdeal-3s/calc/"></textarea>
+    <div class="chips" aria-label="자주 쓰는 링크">
+      <button type="button" class="chip" data-fill="https://wow1251-pixel.github.io/hotdeal-3s/">⚡ 최저가 검색기</button>
+      <button type="button" class="chip" data-fill="https://wow1251-pixel.github.io/hotdeal-3s/calc/">🏗️ 평수·자재 계산기</button>
+      <button type="button" class="chip" data-fill="https://wow1251-pixel.github.io/hotdeal-3s/deals/">💸 오늘의 핫딜</button>
+      <button type="button" class="chip" data-fill="https://litt.ly/gyeonjeoklab">📝 견적 검토(리틀리)</button>
+    </div>
+
+    <h2 style="margin-top:14px">2. 모양 설정</h2>
+    <div class="row">
+      <div class="opt">
+        <label class="fld" for="qrEc">오류정정 (복구 여백)</label>
+        <select id="qrEc">
+          <option value="L">L — 7% 복구 (작은 QR)</option>
+          <option value="M" selected>M — 15% 복구 (추천)</option>
+          <option value="Q">Q — 25% 복구</option>
+          <option value="H">H — 30% 복구 (인쇄·로고용)</option>
+        </select>
+      </div>
+      <div class="opt">
+        <label class="fld" for="qrSize">저장 크기</label>
+        <select id="qrSize">
+          <option value="256">256px</option>
+          <option value="512" selected>512px</option>
+          <option value="1024">1024px</option>
+        </select>
+      </div>
+      <div class="opt">
+        <label class="fld" for="qrStyle">점 모양</label>
+        <select id="qrStyle">
+          <option value="square" selected>사각형 (스캔 안정)</option>
+          <option value="dot">둥근 점</option>
+        </select>
+      </div>
+    </div>
+    <div class="colors">
+      <label>점 색 <input type="color" id="qrDark" value="#111827" /></label>
+      <label>배경 <input type="color" id="qrLight" value="#ffffff" /></label>
+      <span style="font-size:11.5px;color:var(--muted)">※ 점과 배경의 명암 차이가 충분해야 잘 읽힙니다.</span>
+    </div>
+
+    <div class="preview">
+      <canvas id="qrCanvas" width="600" height="600" aria-label="QR코드 미리보기"></canvas>
+      <div class="hint" id="qrHint">내용을 입력하면 QR코드가 바로 만들어집니다.</div>
+    </div>
+    <div class="btns">
+      <button type="button" class="btn" id="btnPng">PNG 저장</button>
+      <button type="button" class="btn ghost" id="btnSvg">SVG 저장</button>
+      <button type="button" class="btn ghost" id="btnCopy">원본 링크 복사</button>
+    </div>
+  </section>
+
+  <section class="cta" aria-label="함께 쓰면 좋은 도구">
+    <a class="hl" href="https://litt.ly/gyeonjeoklab" target="_blank" rel="noopener" data-cta="littly">
+      📝 인테리어 견적서, 빠진 항목 없는지 확인해 보세요
+      <small>실제 견적 28건에서 뽑은 누락·과다 항목 기준으로 1차 점검 · 리틀리</small>
+    </a>
+    <a href="../calc/" data-cta="calc">
+      🏗️ 평수·자재 물량 3초 계산기
+      <small>도배·장판·타일·페인트·레미콘 수량과 2025~2026 실물 단가 반영</small>
+    </a>
+    <a href="../deals/" data-cta="deals">
+      💸 오늘의 핫딜 모아보기
+      <small>쇼츠에서 다룬 생활템·가전 핫딜 목록</small>
+    </a>
+  </section>
+
+  <article class="site-guide">
+    <h2>QR코드 만들기 — 인쇄·명함·안내문까지 3초에 끝내는 무료 도구</h2>
+    <p class="sg-lead">입력한 링크가 서버로 전송되지 않으며, 생성된 QR코드에는 추적 파라미터가 일절 붙지 않습니다. 만든 QR은 내 브라우저에서만 이미지로 저장됩니다.</p>
+
+    <h3>이럴 때 씁니다</h3>
+    <ul>
+      <li><b>가게·현장 안내문</b>: 네이버 지도·블로그·예약 링크를 종이에 붙일 때</li>
+      <li><b>명함·전단지</b>: 포트폴리오·상담 페이지·리틀리 같은 링크 허브를 담을 때</li>
+      <li><b>사내 배포물</b>: 공지문·설문·와이파이 안내에 주소를 넣지 않고 QR로 대신할 때</li>
+      <li><b>쇼츠·릴스 화면</b>: 영상 끝에 홈페이지 주소를 QR로 한 번 더 노출할 때</li>
+      <li><b>견적서·계약서 출력물</b>: 상세 안내 페이지로 보내는 QR을 한 장에 배치할 때</li>
+    </ul>
+
+    <h3>만드는 방법</h3>
+    <ol>
+      <li>① 담을 내용에 링크 주소나 문장을 넣습니다. <code>example.com</code>처럼 <code>https://</code>를 빼고 넣어도 자동으로 붙습니다.</li>
+      <li>② 오류정정(L/M/Q/H), 저장 크기, 점 모양, 색을 고르면 미리보기가 바로 바뀝니다.</li>
+      <li>③ <b>PNG 저장</b> 또는 <b>SVG 저장</b>으로 이미지를 받습니다. SVG는 인쇄·현수막처럼 크게 키워도 깨지지 않습니다.</li>
+    </ol>
+
+    <h3>오류정정 수준은 어떻게 고르나요?</h3>
+    <p>QR코드는 일부가 가려지거나 긁혀도 오류정정 수준만큼 복구할 수 있습니다. <b>L</b>은 7%, <b>M</b>은 15%, <b>Q</b>는 25%, <b>H</b>는 30%를 복구합니다. 평소에는 M을 쓰고, 인쇄물·로고를 가운데에 넣거나 테두리 여백이 좁아지는 경우에는 H를 고르세요. 다만 수준이 높을수록 같은 내용에도 QR이 더 촘촘해지므로, 작게 인쇄할 때는 M 이하가 오히려 잘 읽힙니다.</p>
+
+    <h3>스캔이 잘 되게 하는 3가지</h3>
+    <ul>
+      <li><b>여백(조용한 영역)</b>: QR 바깥 사방에 흰 여백을 반드시 남기세요. 이 페이지는 기본 4칸의 여백을 붙여 저장합니다.</li>
+      <li><b>명암 대비</b>: 밝은 바탕에 어두운 점이 가장 잘 읽힙니다. 배경을 어둡게, 점을 밝게 한 ‘반전 QR’은 일부 구형 스캐너에서 인식되지 않을 수 있습니다.</li>
+      <li><b>크기</b>: 인쇄물에서 QR 한 변이 최소 2cm 이상은 되어야 카메라가 인식합니다. 멀리서 찍는 현수막은 더 크게 인쇄하세요.</li>
+    </ul>
+
+    <h3>한글·이모지도 되나요?</h3>
+    <p>됩니다. 링크가 아닌 일반 문장(예: 매장 이름, 안내 문구)도 UTF-8로 담을 수 있습니다. 다만 한글은 영문·숫자보다 바이트를 더 차지해 QR이 촘촘해지므로, 긴 문장은 링크(예: 블로그 글 주소)로 바꿔서 담는 편이 스캔이 잘 되고 읽기도 빠릅니다.</p>
+
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <h4>Q. 만들어 둔 QR이 만료되나요?</h4>
+    <p>아니요. 이 도구는 입력한 주소를 그대로 QR코드에 담기 때문에 만료·횟수 제한·중간 리다이렉트가 없습니다. 대신 웹사이트 주소가 바뀌면 이미 인쇄한 QR도 함께 쓸모없어지니, 오래 쓰는 인쇄물은 주소가 잘 유지되는 페이지로 만드세요.</p>
+    <h4>Q. 입력한 내용이 저장되나요?</h4>
+    <p>아니요. 입력값·미리보기·저장 파일은 모두 이 브라우저 안에서만 만들어지며 서버로 보내지 않습니다. 페이지를 새로 고치면 입력값은 사라집니다.</p>
+    <h4>Q. 상업용으로 써도 되나요?</h4>
+    <p>네. QR코드 자체는 누구나 자유롭게 만들 수 있고, 이 도구가 쓰는 오픈소스(MIT 라이선스)도 상업적 사용을 허용합니다. 인쇄물·명함·제품 포장 등에 마음껏 쓰세요.</p>
+    <h4>Q. 만든 QR코드가 스캔이 안 될 때는?</h4>
+    <p>명암 대비를 높이고(검은 점·흰 배경), 점 모양을 사각형으로 바꾸고, 내용을 짧게(링크로) 줄인 뒤 다시 만들어 보세요. 여백을 지우거나 이미지를 지나치게 압축하면 인식률이 떨어집니다.</p>
+    <h4>Q. 내 링크를 짧게 만들 수 있나요?</h4>
+    <p>이 도구에는 자체 단축 기능이 없습니다. 여러 링크를 한 장에 모아 보여 주고 싶다면 리틀리 같은 링크 허브 페이지 주소를 QR로 담는 방법이 간단합니다.</p>
+  </article>
+
+  <nav class="site-foot" aria-label="사이트 링크">
+    <div class="sf-row">
+      <a class="sf-strong" href="../">최저가·핫딜 검색기</a>
+      <a href="../deals/">오늘의 핫딜</a>
+      <a href="../tax/">연말정산 체크</a>
+      <a href="../calc/">평수·자재 계산</a>
+      <a href="../pdf/">PDF 정리</a>
+      <a href="../img/">이미지 정리</a>
+      <a href="../qr/">QR코드 만들기</a>
+      <a href="../about/">사이트 소개</a>
+      <a href="../privacy/">개인정보처리방침</a>
+    </div>
+    <div class="sf-copy">© 2026 오늘의체크템 3초 도구 · 모든 도구는 서버 없이 브라우저에서 동작합니다.</div>
+  </nav>
+  <footer>
+    QR코드 만들기 · 오늘의체크템<br />
+    <span>입력한 링크·문장은 서버로 전송되지 않고 브라우저에서만 처리됩니다. QR코드 생성에는 오픈소스 qrcode-generator(MIT)를 사용합니다.</span><br />
+    <a href="../">← 다른 3초 도구 보기</a>
+  </footer>
+</div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="qr-core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var canvas = $("qrCanvas");
+  var ctx = canvas.getContext("2d");
+  var state = { matrix: null, text: "", timer: null };
+
+  function track(name, params) {
+    if (typeof gtag === "function") { gtag("event", name, params || {}); }
+  }
+
+  function quietZone() { return 4; }
+
+  function currentOptions() {
+    return {
+      ec: $("qrEc").value,
+      size: parseInt($("qrSize").value, 10) || 512,
+      rounded: $("qrStyle").value === "dot",
+      dark: $("qrDark").value || "#111827",
+      light: $("qrLight").value || "#ffffff"
+    };
+  }
+
+  function setHint(msg, isErr) {
+    var h = $("qrHint");
+    h.textContent = msg;
+    h.className = "hint" + (isErr ? " err" : "");
+    h.innerHTML = msg;
+  }
+
+  /* 지정 캔버스에 QR을 그린다(정사각형 셀 크기 정수 배). */
+  function drawTo(cv, matrix, opt, targetPx) {
+    var margin = quietZone();
+    var total = matrix.size + margin * 2;
+    var cell = Math.max(1, Math.floor((targetPx || 600) / total));
+    var side = cell * total;
+    cv.width = side; cv.height = side;
+    var c = cv.getContext("2d");
+    c.fillStyle = opt.light;
+    c.fillRect(0, 0, side, side);
+    c.fillStyle = opt.dark;
+    for (var r = 0; r < matrix.size; r++) {
+      var row = matrix.rows[r];
+      for (var col = 0; col < matrix.size; col++) {
+        if (row.charAt(col) !== "1") continue;
+        var x = (col + margin) * cell, y = (r + margin) * cell;
+        if (opt.rounded) {
+          c.beginPath();
+          c.arc(x + cell / 2, y + cell / 2, cell * 0.46, 0, Math.PI * 2);
+          c.fill();
+        } else {
+          c.fillRect(x, y, cell, cell);
+        }
+      }
+    }
+  }
+
+  function render() {
+    var raw = $("qrText").value;
+    var res = QRCore.normalizeInput(raw);
+    if (!res.ok) {
+      if (res.reason === "empty") {
+        state.matrix = null; state.text = "";
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        setHint("내용을 입력하면 QR코드가 바로 만들어집니다.", false);
+      } else {
+        setHint(res.message, true);
+      }
+      toggleButtons(false);
+      return;
+    }
+    try {
+      var opt = currentOptions();
+      var m = QRCore.buildMatrix(res.text, opt.ec);
+      state.matrix = m; state.text = res.text;
+      drawTo(canvas, m, opt, 600);
+      var note = res.prefixed ? " · https:// 자동 추가" : "";
+      setHint("QR 준비 완료 · <b>" + m.size + "×" + m.size + " 모듈</b> · " + res.bytes + "바이트 · 오류정정 " + opt.ec + note, false);
+      toggleButtons(true);
+    } catch (err) {
+      setHint("QR을 만들지 못했습니다: " + ((err && err.message) || err), true);
+      toggleButtons(false);
+    }
+  }
+
+  function toggleButtons(on) {
+    ["btnPng", "btnSvg", "btnCopy"].forEach(function (id) { $(id).disabled = !on; });
+  }
+
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 500);
+  }
+
+  function safeName() {
+    try {
+      var u = new URL(state.text);
+      var slug = (u.hostname + u.pathname).replace(/[^a-z0-9]+/gi, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+      return "qr_" + (slug || "hotdeal3s") + ".png";
+    } catch (e) { return "qr_hotdeal3s.png"; }
+  }
+
+  $("btnPng").addEventListener("click", function () {
+    if (!state.matrix) return;
+    var opt = currentOptions();
+    var cv = document.createElement("canvas");
+    drawTo(cv, state.matrix, opt, opt.size);
+    cv.toBlob(function (blob) {
+      if (!blob) return;
+      downloadBlob(blob, safeName());
+      track("qr_download", { format: "png", size: opt.size, ec: opt.ec });
+    }, "image/png");
+  });
+
+  $("btnSvg").addEventListener("click", function () {
+    if (!state.matrix) return;
+    var opt = currentOptions();
+    var svg = QRCore.svgString(state.matrix, {
+      margin: quietZone(), cell: Math.max(4, Math.round(opt.size / (state.matrix.size + 8))),
+      dark: opt.dark, light: opt.light, rounded: opt.rounded
+    });
+    downloadBlob(new Blob([svg], { type: "image/svg+xml" }), safeName().replace(/\.png$/, ".svg"));
+    track("qr_download", { format: "svg", ec: opt.ec });
+  });
+
+  $("btnCopy").addEventListener("click", function () {
+    if (!state.text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(state.text).then(function () { setHint("링크를 복사했습니다: <b>" + escapeHtml(state.text) + "</b>", false); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = state.text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); setHint("링크를 복사했습니다.", false); } catch (e) { setHint("복사가 막혀 있습니다. 길게 눌러 직접 복사해 주세요.", true); }
+      ta.remove();
+    }
+  });
+
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
+
+  $("qrText").addEventListener("input", function () {
+    clearTimeout(state.timer);
+    state.timer = setTimeout(function () { render(); track("qr_generate", { ec: $("qrEc").value }); }, 120);
+  });
+  ["qrEc", "qrSize", "qrStyle", "qrDark", "qrLight"].forEach(function (id) {
+    $(id).addEventListener("change", render);
+  });
+  document.querySelectorAll(".chip").forEach(function (b) {
+    b.addEventListener("click", function () { $("qrText").value = b.getAttribute("data-fill"); render(); track("qr_generate", { preset: true }); });
+  });
+  document.querySelectorAll(".cta a").forEach(function (a) {
+    a.addEventListener("click", function () { track("cta_click", { target: a.getAttribute("data-cta"), page: "qr" }); });
+  });
+
+  toggleButtons(false);
+  if ($("qrText").value) render();
+})();
+</script>
+</body>
+</html>
