@@ -145,7 +145,7 @@
   .cost-note { margin: 9px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.65; }
   .cost-note b { color: var(--ink); }
 
-  /* ── 화면 하단 고정 리틀리 CTA ─────────────────────────── */
+  /* ── 화면 하단 고정 견적 점검 CTA (리틀리 + 크몽) ───────── */
   body { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
   .littly-cta {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
@@ -155,18 +155,27 @@
   }
   .littly-cta-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
   .littly-cta-copy { flex: 1 1 auto; margin: 0; font-size: 12px; font-weight: 800; color: var(--ink); line-height: 1.35; letter-spacing: -.01em; }
-  .littly-cta-btn {
+  .littly-cta-actions { flex: 0 0 auto; display: flex; gap: 8px; }
+  .littly-cta-btn, .kmong-cta-btn {
     flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
-    background: var(--accent); color: #fff; text-decoration: none;
+    text-decoration: none;
     font-size: 13px; font-weight: 800; line-height: 1.25; letter-spacing: -.01em;
     padding: 11px 14px; border-radius: 11px; white-space: nowrap;
+  }
+  .littly-cta-btn {
+    background: var(--accent); color: #fff;
     box-shadow: 0 4px 12px rgba(225,29,72,.28);
   }
-  .littly-cta-btn:active { transform: scale(.98); }
+  .kmong-cta-btn {
+    background: var(--bg); color: var(--ink); border: 1px solid var(--line);
+  }
+  .littly-cta-btn:active, .kmong-cta-btn:active { transform: scale(.98); }
   @media (max-width: 559px) {
+    body { padding-bottom: calc(178px + env(safe-area-inset-bottom)); }
     .littly-cta-inner { flex-direction: column; align-items: stretch; gap: 6px; }
     .littly-cta-copy { text-align: center; }
-    .littly-cta-btn { width: 100%; padding: 13px 12px; font-size: 14px; }
+    .littly-cta-actions { flex-direction: column; gap: 6px; }
+    .littly-cta-btn, .kmong-cta-btn { width: 100%; padding: 13px 12px; font-size: 14px; }
   }
   @media (prefers-color-scheme: dark) {
     .littly-cta-btn { color: #1c1e24; box-shadow: 0 4px 12px rgba(0,0,0,.45); }
@@ -442,7 +451,7 @@
           <small>벽지 롤·타일 박스·부자재를 계산된 수량으로 주문하는 링크가 들어갈 자리입니다.</small>
         </div>
       </div>
-      <p class="note-line"><b>솔직한 안내:</b> 지금 이 두 자리에는 링크가 없습니다. 없는 제휴 링크를 있는 것처럼 걸지 않았고, 광고비를 받고 특정 업체를 추천하지도 않습니다. 연결이 생기면 링크임을 명시하고 이 자리에 표시합니다. 화면 아래 고정 버튼의 <b>견적서 1차 점검 받기</b>는 운영자가 직접 운영하는 유료 점검 서비스(견적검토랩 · 리틀리)로 연결되는 링크이며, 광고비를 받고 남의 업체를 추천하는 링크가 아닙니다. 그때까지는 아래 요령으로 직접 비교하세요.</p>
+      <p class="note-line"><b>솔직한 안내:</b> 지금 이 두 자리에는 링크가 없습니다. 없는 제휴 링크를 있는 것처럼 걸지 않았고, 광고비를 받고 특정 업체를 추천하지도 않습니다. 연결이 생기면 링크임을 명시하고 이 자리에 표시합니다. 화면 아래 고정 버튼의 <b>견적서 1차 점검 받기</b>·<b>크몽에서 1차 견적 점검 맡기기</b>는 운영자가 직접 운영하는 유료 점검 서비스(견적검토랩 · 리틀리·크몽)로 연결되는 링크이며, 광고비를 받고 남의 업체를 추천하는 링크가 아닙니다. 그때까지는 아래 요령으로 직접 비교하세요.</p>
       <ul>
         <li><b>같은 조건으로 비교</b> — 벽지 제품명·롤 수, 천장 포함 여부, 기존 벽지 철거와 초배 범위를 맞춰야 총액 비교가 됩니다.</li>
         <li><b>포함 항목 확인</b> — 부가세, 철거·폐기물, 가구 이동·보양, 바탕 보수(퍼티·곰팡이)가 견적서에 있는지 봅니다.</li>
@@ -641,11 +650,14 @@
   </footer>
 </div>
 
-<!-- 화면 하단 고정 리틀리 CTA -->
+<!-- 화면 하단 고정 견적 점검 CTA (리틀리 + 크몽) -->
 <aside class="littly-cta" id="littly-cta" aria-label="견적서 점검 신청">
   <div class="littly-cta-inner">
     <p class="littly-cta-copy">이 견적, 빠진 항목이나 추가금 함정이 없을까요?</p>
-    <a class="littly-cta-btn" id="littly-cta-btn" href="https://litt.ly/gyeonjeoklab" target="_blank" rel="noopener">견적서 1차 점검 받기 (4,900원~ · 리틀리)</a>
+    <div class="littly-cta-actions">
+      <a class="littly-cta-btn" id="littly-cta-btn" href="https://litt.ly/gyeonjeoklab" target="_blank" rel="noopener">견적서 1차 점검 받기 (4,900원~ · 리틀리)</a>
+      <a class="kmong-cta-btn" id="kmong-cta-btn" href="https://kmong.com/gig/943412" target="_blank" rel="noopener">크몽에서 1차 견적 점검 맡기기 (20,000원~)</a>
+    </div>
   </div>
 </aside>
 
@@ -1021,11 +1033,17 @@
     location.reload();
   });
 
-  /* ── 리틀리 CTA 클릭 이벤트 ─────────────────────────── */
+  /* ── 리틀리·크몽 CTA 클릭 이벤트 ─────────────────────── */
   var littlyCtaBtn = document.getElementById("littly-cta-btn");
   if (littlyCtaBtn) {
     littlyCtaBtn.addEventListener("click", function () {
       trackEvent("littly_cta_click", { source: "calc" });
+    });
+  }
+  var kmongCtaBtn = document.getElementById("kmong-cta-btn");
+  if (kmongCtaBtn) {
+    kmongCtaBtn.addEventListener("click", function () {
+      trackEvent("kmong_cta_click", { source: "calc" });
     });
   }
 })();
