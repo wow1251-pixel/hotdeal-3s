@@ -178,6 +178,38 @@
     .list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     h1 { font-size: 30px; }
   }
+
+  /* 쿠팡 파트너스 수동 링크 추천 카드 (2026-12-23 확인) */
+  .cp-picks { display: flex; flex-direction: column; gap: 10px; }
+  .cp-disclosure {
+    margin: 0;
+    background: var(--accent-soft); color: var(--accent); border: 1px solid currentColor;
+    border-radius: 12px; padding: 11px 13px; font-size: 13px; font-weight: 800; line-height: 1.45;
+  }
+  .cp-head h2 { margin: 0 0 4px; font-size: 20px; line-height: 1.3; letter-spacing: -.02em; }
+  .cp-head p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .cp-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 560px) { .cp-grid { grid-template-columns: 1fr 1fr; } }
+  .cp-card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+    padding: 13px 13px 12px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .cp-tag {
+    align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: -.01em;
+    padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent);
+  }
+  .cp-card h3 { margin: 0; font-size: 15.5px; line-height: 1.38; letter-spacing: -.01em; }
+  .cp-price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .cp-price-row strong { font-size: 21px; letter-spacing: -.02em; }
+  .cp-price-row strong span { font-size: 14px; font-weight: 700; margin-left: 1px; }
+  .cp-when { margin: 0; font-size: 11px; color: var(--muted); }
+  .cp-cta {
+    margin-top: 4px; display: block; text-align: center; text-decoration: none;
+    background: var(--ink); color: var(--paper); font-size: 13.5px; font-weight: 800;
+    padding: 10px 12px; border-radius: 10px;
+  }
+  .cp-cta:active { opacity: .85; }
 </style>
 <link rel="stylesheet" href="../assets/site.css" />
 <!-- Google tag (gtag.js) -->
@@ -202,6 +234,60 @@
       <span>확인일·출처 표시</span>
     </div>
   </header>
+
+  <!-- 2026-12-23 쿠팡 파트너스 수동 제휴 링크: 직접 확인한 표시 가격과 확인 시각만 적었습니다. -->
+  <section class="cp-picks" id="coupang-picks" aria-labelledby="cp-picks-title">
+    <p class="cp-disclosure" id="coupang-disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <div class="cp-head">
+      <h2 id="cp-picks-title">🛒 2026-12-23 확인 쿠팡 핫딜 6선</h2>
+      <p>2026-12-23 20:47~21:00에 쿠팡 파트너스 상품 링크에서 직접 확인한 표시 가격입니다. 쿠폰·카드 할인·재고에 따라 달라질 수 있으니 결제 전 상품 페이지에서 최종 금액을 확인하세요.</p>
+    </div>
+    <div class="cp-grid">
+      <article class="cp-card" data-id="cp-hotpack-sonil-50">
+        <span class="cp-tag">겨울 필수품</span>
+        <h3>손일병 군용 핫팩 180g, 50개</h3>
+        <div class="cp-price-row"><strong>35,000<span>원</span></strong></div>
+        <p class="cp-when">확인 2026-12-23 20:47</p>
+        <a class="cp-cta" href="https://link.coupang.com/a/jIs7Rf3oy" target="_blank" rel="sponsored nofollow" data-item-id="cp-hotpack-sonil-50" data-item-name="손일병 군용 핫팩 180g, 50개">쿠팡에서 확인하기 →</a>
+      </article>
+      <article class="cp-card" data-id="cp-powerbank-bauato-20000">
+        <span class="cp-tag">보조배터리</span>
+        <h3>바우아토 포켓쉴 고속 입출력 케이블 일체형 미니 대용량 보조배터리 20000mAh PD 22.5W</h3>
+        <div class="cp-price-row"><strong>32,310<span>원</span></strong></div>
+        <p class="cp-when">확인 2026-12-23 20:58</p>
+        <a class="cp-cta" href="https://link.coupang.com/a/jItQ3hOBvV" target="_blank" rel="sponsored nofollow" data-item-id="cp-powerbank-bauato-20000" data-item-name="바우아토 포켓쉴 고속 입출력 케이블 일체형 미니 대용량 보조배터리 20000mAh PD 22.5W">쿠팡에서 확인하기 →</a>
+      </article>
+      <article class="cp-card" data-id="cp-earbuds-britz-musepop3">
+        <span class="cp-tag">무선 이어폰</span>
+        <h3>브리츠 무선 액티브 노이즈캔슬링 블루투스 이어폰 MUSEPOP3</h3>
+        <div class="cp-price-row"><strong>24,900<span>원</span></strong></div>
+        <p class="cp-when">확인 2026-12-23 20:59</p>
+        <a class="cp-cta" href="https://link.coupang.com/a/jItXTOZYzI" target="_blank" rel="sponsored nofollow" data-item-id="cp-earbuds-britz-musepop3" data-item-name="브리츠 무선 액티브 노이즈캔슬링 블루투스 이어폰 MUSEPOP3">쿠팡에서 확인하기 →</a>
+      </article>
+      <article class="cp-card" data-id="cp-humidifier-homeplanet-4l">
+        <span class="cp-tag">가습기</span>
+        <h3>홈플래닛 초음파 가습기 4L (RD210)</h3>
+        <div class="cp-price-row"><strong>23,690<span>원</span></strong></div>
+        <p class="cp-when">확인 2026-12-23 21:00</p>
+        <a class="cp-cta" href="https://link.coupang.com/a/jIt08TFudE" target="_blank" rel="sponsored nofollow" data-item-id="cp-humidifier-homeplanet-4l" data-item-name="홈플래닛 초음파 가습기 4L (RD210)">쿠팡에서 확인하기 →</a>
+      </article>
+      <article class="cp-card" data-id="cp-electric-mat-ilshin-27">
+        <span class="cp-tag">전기요·매트</span>
+        <h3>일신 한일의료기 27년형 워셔블 전자파없는 전기장판 탄소매트</h3>
+        <div class="cp-price-row"><strong>119,000<span>원</span></strong></div>
+        <p class="cp-when">확인 2026-12-23 20:57</p>
+        <a class="cp-cta" href="https://link.coupang.com/a/jItNX7xHj2" target="_blank" rel="sponsored nofollow" data-item-id="cp-electric-mat-ilshin-27" data-item-name="일신 한일의료기 27년형 워셔블 전자파없는 전기장판 탄소매트">쿠팡에서 확인하기 →</a>
+      </article>
+      <article class="cp-card" data-id="cp-humidifier-fulas-7l">
+        <span class="cp-tag">가습기</span>
+        <h3>백화점 입점 풀라스 복합식 가습기 7L 대용량 100도 가열 살균</h3>
+        <div class="cp-price-row"><strong>139,780<span>원</span></strong></div>
+        <p class="cp-when">확인 2026-12-23 20:51</p>
+        <a class="cp-cta" href="https://link.coupang.com/a/jItlEApYw8" target="_blank" rel="sponsored nofollow" data-item-id="cp-humidifier-fulas-7l" data-item-name="백화점 입점 풀라스 복합식 가습기 7L 대용량 100도 가열 살균">쿠팡에서 확인하기 →</a>
+      </article>
+    </div>
+  </section>
+
 
   <div class="search-box">
     <div class="search-field">
@@ -1320,6 +1406,19 @@
     trackEvent("deal_click", {
       item_id: card ? (card.getAttribute("data-id") || "") : "",
       link_label: (link.textContent || "").trim().slice(0, 30)
+    });
+  });
+
+  /* 쿠팡 파트너스 수동 링크 CTA 클릭 추적 (GA4: coupang_cta_click) */
+  document.addEventListener("click", function (e) {
+    var target = e.target;
+    if (!target || !target.closest) return;
+    var cta = target.closest("a.cp-cta");
+    if (!cta) return;
+    trackEvent("coupang_cta_click", {
+      item_id: cta.getAttribute("data-item-id") || "",
+      item_name: (cta.getAttribute("data-item-name") || "").slice(0, 80),
+      link_url: cta.href
     });
   });
 
