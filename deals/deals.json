@@ -1,8 +1,39 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-25",
   "priceNote": "가격은 표시된 확인일 기준이며, 재고·쿠폰·카드할인에 따라 달라질 수 있습니다. 결제 전 판매 페이지에서 최종 금액을 확인하세요. 배송비가 따로 붙는 상품은 배송비를 더한 금액으로 적었습니다.",
   "disclosure": "이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격과 판매 조건은 판매처 기준이며, 구매 결정과 책임은 구매자 본인에게 있습니다.",
   "items": [
+    {
+      "id": "xiaomi-mijia-humidifier-2-4l",
+      "name": "샤오미 미지아 대용량 가습기 II 4L (MJJSQ06DY)",
+      "brand": "샤오미",
+      "category": "humidifier",
+      "categoryLabel": "가습기",
+      "subcategory": "가습기",
+      "price": 20250,
+      "refPrice": 29900,
+      "refPriceLabel": "쿠팡 표시 정가",
+      "source": "오늘의체크템 11화 · 쿠팡",
+      "checkedAt": "2026-12-25",
+      "badge": "쇼츠 11화",
+      "features": [
+        "4L 대용량 · 최대 30시간 가동",
+        "초음파식 상부급수 · 300mL/h 가습량",
+        "38dB 저소음 · 세라믹 필터"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/Av687tlzZ2Q",
+      "affiliateUrl": "https://link.coupang.com/a/jLT3emqBcy",
+      "keywords": [
+        "가습기",
+        "대용량 가습기",
+        "샤오미",
+        "미지아",
+        "MJJSQ06DY",
+        "4L",
+        "초음파 가습기",
+        "겨울"
+      ]
+    },
     {
       "id": "logitech-mx-master-4",
       "name": "로지텍 MX Master 4 무선 마우스",
