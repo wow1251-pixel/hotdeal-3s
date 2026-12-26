@@ -1,8 +1,70 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "priceNote": "가격은 표시된 확인일 기준이며, 재고·쿠폰·카드할인에 따라 달라질 수 있습니다. 결제 전 판매 페이지에서 최종 금액을 확인하세요. 배송비가 따로 붙는 상품은 배송비를 더한 금액으로 적었습니다.",
   "disclosure": "이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격과 판매 조건은 판매처 기준이며, 구매 결정과 책임은 구매자 본인에게 있습니다.",
   "items": [
+    {
+      "id": "rummikub-classic",
+      "name": "루미큐브 클래식",
+      "brand": "루미큐브",
+      "category": "life",
+      "categoryLabel": "생활",
+      "subcategory": "보드게임",
+      "price": 29390,
+      "refPrice": 44000,
+      "refPriceLabel": "쿠팡 표시 정가",
+      "source": "오늘의체크템 15화 · 쿠팡",
+      "checkedAt": "2026-12-26",
+      "badge": "쇼츠 15화",
+      "features": [
+        "만 8세 이상 · 2~4명이서 한 판 20분",
+        "숫자 타일을 조합해 먼저 다 내려놓는 보드게임",
+        "상품평 17,193개 · 무료배송"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/2S3MZWvTLlY",
+      "affiliateUrl": "https://link.coupang.com/a/jM8B75hxuu",
+      "keywords": [
+        "루미큐브",
+        "루미큐브 클래식",
+        "보드게임",
+        "가족 보드게임",
+        "코리아보드게임즈",
+        "숫자 타일",
+        "8세 보드게임",
+        "겨울방학"
+      ]
+    },
+    {
+      "id": "mammtem-hotwater-bottle-2l",
+      "name": "만만템 물주머니 2L 주머니형 커버포함",
+      "brand": "만만템",
+      "category": "life",
+      "categoryLabel": "생활",
+      "subcategory": "보온용품",
+      "price": 8800,
+      "refPrice": 20000,
+      "refPriceLabel": "쿠팡 표시 정가",
+      "source": "오늘의체크템 16화 v3 · 쿠팡",
+      "checkedAt": "2026-12-26",
+      "badge": "쇼츠 16화 v3",
+      "features": [
+        "2L PVC 물주머니 + 주머니형 극세사 커버(약 34×22cm)",
+        "커버 색상 그레이 / 핑크 중 선택",
+        "상품평 757개(4.5점) · 무료배송 · 내일(일) 새벽 7시 전 도착"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/lWBYzQZIFpI",
+      "affiliateUrl": "https://link.coupang.com/a/jNeKy1xCmq",
+      "keywords": [
+        "보온 물주머니",
+        "물주머니",
+        "핫팩",
+        "만만템",
+        "극세사 커버",
+        "겨울 보온",
+        "전기장판 대신",
+        "찜질팩"
+      ]
+    },
     {
       "id": "xiaomi-mijia-humidifier-2-4l",
       "name": "샤오미 미지아 대용량 가습기 II 4L (MJJSQ06DY)",
