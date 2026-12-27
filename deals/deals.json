@@ -1,8 +1,41 @@
 {
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "priceNote": "가격은 표시된 확인일 기준이며, 재고·쿠폰·카드할인에 따라 달라질 수 있습니다. 결제 전 판매 페이지에서 최종 금액을 확인하세요. 배송비가 따로 붙는 상품은 배송비를 더한 금액으로 적었습니다.",
   "disclosure": "이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격과 판매 조건은 판매처 기준이며, 구매 결정과 책임은 구매자 본인에게 있습니다.",
   "items": [
+    {
+      "id": "mammtem-hotwater-bottle-2l",
+      "name": "만만템 물주머니 2L 주머니형 커버포함",
+      "brand": "만만템",
+      "category": "life",
+      "categoryLabel": "생활",
+      "subcategory": "보온용품",
+      "price": 8800,
+      "refPrice": 20000,
+      "refPriceLabel": "쿠팡 표시 정가",
+      "source": "오늘의체크템 16화 · 쿠팡",
+      "checkedAt": "2026-12-27",
+      "badge": "쇼츠 16화",
+      "features": [
+        "2L PVC 물주머니 + 주머니형 극세사 커버(약 34×22cm)",
+        "커버 색상 그레이 / 핑크 중 선택",
+        "상품평 757개(4.5점) · 무료배송 (12월 26일 확인)"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/lWBYzQZIFpI",
+      "affiliateUrl": "https://link.coupang.com/a/jNeKy1xCmq",
+      "keywords": [
+        "보온 물주머니",
+        "물주머니",
+        "핫팩",
+        "만만템",
+        "극세사 커버",
+        "겨울 보온",
+        "전기장판 대신",
+        "찜질팩"
+      ],
+      "videoNo": 16,
+      "section": "recent"
+    },
     {
       "id": "rummikub-classic",
       "name": "루미큐브 클래식",
@@ -14,7 +47,7 @@
       "refPrice": 44000,
       "refPriceLabel": "쿠팡 표시 정가",
       "source": "오늘의체크템 15화 · 쿠팡",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-27",
       "badge": "쇼츠 15화",
       "features": [
         "만 8세 이상 · 2~4명이서 한 판 20분",
@@ -32,38 +65,37 @@
         "숫자 타일",
         "8세 보드게임",
         "겨울방학"
-      ]
+      ],
+      "videoNo": 15,
+      "section": "recent"
     },
     {
-      "id": "mammtem-hotwater-bottle-2l",
-      "name": "만만템 물주머니 2L 주머니형 커버포함",
-      "brand": "만만템",
-      "category": "life",
-      "categoryLabel": "생활",
-      "subcategory": "보온용품",
-      "price": 8800,
-      "refPrice": 20000,
-      "refPriceLabel": "쿠팡 표시 정가",
-      "source": "오늘의체크템 16화 v3 · 쿠팡",
-      "checkedAt": "2026-12-26",
-      "badge": "쇼츠 16화 v3",
-      "features": [
-        "2L PVC 물주머니 + 주머니형 극세사 커버(약 34×22cm)",
-        "커버 색상 그레이 / 핑크 중 선택",
-        "상품평 757개(4.5점) · 무료배송 · 내일(일) 새벽 7시 전 도착"
-      ],
-      "shortsUrl": "https://www.youtube.com/shorts/lWBYzQZIFpI",
-      "affiliateUrl": "https://link.coupang.com/a/jNeKy1xCmq",
+      "id": "britz-musepop3",
+      "name": "브리츠 무선 액티브 노이즈캔슬링 블루투스 이어폰 MUSEPOP3",
+      "brand": "브리츠",
+      "category": "earphone",
+      "categoryLabel": "무선 이어폰",
+      "subcategory": "블루투스 이어폰",
+      "price": 24900,
+      "refPrice": null,
+      "refPriceLabel": null,
+      "source": "오늘의체크템 12화 · 쿠팡",
+      "checkedAt": "2026-12-27",
+      "badge": "쇼츠 12화",
+      "features": [],
+      "shortsUrl": "https://www.youtube.com/shorts/RDAbz1L1VVM",
+      "affiliateUrl": "https://link.coupang.com/a/jItXTOZYzI",
       "keywords": [
-        "보온 물주머니",
-        "물주머니",
-        "핫팩",
-        "만만템",
-        "극세사 커버",
-        "겨울 보온",
-        "전기장판 대신",
-        "찜질팩"
-      ]
+        "브리츠",
+        "무선 이어폰",
+        "블루투스 이어폰",
+        "노이즈캔슬링",
+        "ANC",
+        "MUSEPOP3",
+        "이어폰"
+      ],
+      "videoNo": 12,
+      "section": "recent"
     },
     {
       "id": "xiaomi-mijia-humidifier-2-4l",
@@ -76,7 +108,7 @@
       "refPrice": 29900,
       "refPriceLabel": "쿠팡 표시 정가",
       "source": "오늘의체크템 11화 · 쿠팡",
-      "checkedAt": "2026-12-25",
+      "checkedAt": "2026-12-27",
       "badge": "쇼츠 11화",
       "features": [
         "4L 대용량 · 최대 30시간 가동",
@@ -94,98 +126,117 @@
         "4L",
         "초음파 가습기",
         "겨울"
-      ]
-    },
-    {
-      "id": "logitech-mx-master-4",
-      "name": "로지텍 MX Master 4 무선 마우스",
-      "brand": "로지텍",
-      "category": "desk",
-      "categoryLabel": "데스크",
-      "subcategory": "마우스",
-      "price": 113900,
-      "refPrice": 179000,
-      "refPriceLabel": "제조사 정가",
-      "source": "오늘의체크템 1화 · 지마켓",
-      "checkedAt": "2026-12-16",
-      "badge": "쇼츠 1화",
-      "features": [
-        "손목을 덜 꺾는 인체공학 그립",
-        "8버튼 + 다크필드 센서",
-        "로지텍 플로우로 기기 3대 전환"
       ],
-      "shortsUrl": "https://www.youtube.com/shorts/ROe4RGLFF3o",
-      "affiliateUrl": null,
-      "keywords": [
-        "마우스",
-        "무선마우스",
-        "로지텍",
-        "MX Master",
-        "MX Master 4",
-        "사무용 마우스",
-        "데스크"
-      ]
+      "videoNo": 11,
+      "section": "buy"
     },
     {
-      "id": "north-bayou-nb-a5",
-      "name": "노스바유 NB A5 싱글 모니터암",
-      "brand": "노스바유",
-      "category": "desk",
-      "categoryLabel": "데스크",
-      "subcategory": "모니터암",
-      "price": 19900,
+      "id": "bauato-pocketshield-20000",
+      "name": "바우아토 포켓쉴 고속 입출력 케이블 일체형 미니 대용량 보조배터리 20000mAh PD 22.5W",
+      "brand": "바우아토",
+      "category": "powerbank",
+      "categoryLabel": "보조배터리",
+      "subcategory": "보조배터리",
+      "price": 32000,
       "refPrice": null,
       "refPriceLabel": null,
-      "source": "오늘의체크템 2화 · 쿠팡",
-      "checkedAt": "2026-12-16",
-      "badge": "쇼츠 2화",
-      "features": [
-        "모니터 스탠드 빼고 책상 아래 공간 확보",
-        "높이·각도 조절로 눈높이 맞춤",
-        "무료배송 기준 2만원 이하"
-      ],
-      "shortsUrl": "https://www.youtube.com/shorts/4vEnlVCyeO4",
-      "affiliateUrl": null,
+      "source": "쿠팡 파트너스 상품 링크",
+      "checkedAt": "2026-12-27",
+      "badge": null,
+      "features": [],
+      "shortsUrl": null,
+      "affiliateUrl": "https://link.coupang.com/a/jItQ3hOBvV",
       "keywords": [
-        "모니터암",
-        "모니터 받침대",
-        "모니터거치대",
-        "노스바유",
-        "NB A5",
-        "데스크",
-        "책상"
-      ]
+        "보조배터리",
+        "바우아토",
+        "20000mAh",
+        "PD 22.5W",
+        "케이블 일체형",
+        "대용량 보조배터리",
+        "미니 보조배터리"
+      ],
+      "section": "buy"
     },
     {
-      "id": "gompyo-hanil-washable-blanket",
-      "name": "곰표한일 워셔블 전기요 (중형 100×180cm)",
-      "brand": "곰표한일전자",
+      "id": "homeplanet-rd210-humidifier-4l",
+      "name": "홈플래닛 초음파 가습기 4L (RD210)",
+      "brand": "홈플래닛",
+      "category": "humidifier",
+      "categoryLabel": "가습기",
+      "subcategory": "가습기",
+      "price": 23690,
+      "refPrice": null,
+      "refPriceLabel": null,
+      "source": "쿠팡 파트너스 상품 링크",
+      "checkedAt": "2026-12-27",
+      "badge": null,
+      "features": [],
+      "shortsUrl": null,
+      "affiliateUrl": "https://link.coupang.com/a/jIt08TFudE",
+      "keywords": [
+        "가습기",
+        "홈플래닛",
+        "초음파 가습기",
+        "4L",
+        "RD210",
+        "대용량 가습기"
+      ],
+      "section": "buy"
+    },
+    {
+      "id": "ilshin-hanilmed-27-carbon-mat",
+      "name": "일신 한일의료기 27년형 워셔블 전자파없는 전기장판 탄소매트",
+      "brand": "일신한일의료기",
       "category": "blanket",
       "categoryLabel": "전기요·매트",
-      "subcategory": "전기요",
-      "price": 24900,
-      "refPrice": 39729,
-      "refPriceLabel": "온라인 최저가 참고",
-      "source": "오늘의체크템 3화 · 카카오쇼핑",
-      "checkedAt": "2026-12-17",
-      "badge": "쇼츠 3화",
-      "features": [
-        "드럼세탁 가능한 워셔블 원단",
-        "1인용 중형, 소비전력 120W",
-        "24,900원 무료배송"
-      ],
-      "shortsUrl": "https://www.youtube.com/shorts/9xstcy6w1Ok",
-      "affiliateUrl": null,
+      "subcategory": "전기장판",
+      "price": 119000,
+      "refPrice": null,
+      "refPriceLabel": null,
+      "source": "쿠팡 파트너스 상품 링크",
+      "checkedAt": "2026-12-27",
+      "badge": null,
+      "features": [],
+      "shortsUrl": null,
+      "affiliateUrl": "https://link.coupang.com/a/jItNX7xHj2",
       "keywords": [
-        "전기요",
         "전기장판",
+        "전기요",
         "전기매트",
-        "매트",
+        "탄소매트",
+        "일신",
+        "한일의료기",
         "워셔블",
-        "곰표한일",
-        "난방",
-        "겨울"
-      ]
+        "27년형"
+      ],
+      "section": "buy"
+    },
+    {
+      "id": "fulas-humidifier-7l",
+      "name": "백화점 입점 풀라스 복합식 가습기 7L 대용량 100도 가열 살균",
+      "brand": "풀라스",
+      "category": "humidifier",
+      "categoryLabel": "가습기",
+      "subcategory": "가습기",
+      "price": 139780,
+      "refPrice": null,
+      "refPriceLabel": null,
+      "source": "쿠팡 파트너스 상품 링크",
+      "checkedAt": "2026-12-27",
+      "badge": null,
+      "features": [],
+      "shortsUrl": null,
+      "affiliateUrl": "https://link.coupang.com/a/jItlEApYw8",
+      "keywords": [
+        "가습기",
+        "풀라스",
+        "복합식 가습기",
+        "가열식 가습기",
+        "7L",
+        "대용량 가습기",
+        "100도 살균"
+      ],
+      "section": "buy"
     },
     {
       "id": "homeplanet-dq2133r",
@@ -217,7 +268,8 @@
         "난방",
         "난로",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "homeplanet-ndq1302b",
@@ -249,7 +301,8 @@
         "난방",
         "난로",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "homeplanet-ndq1360",
@@ -267,7 +320,7 @@
       "features": [
         "2단 PTC 서큘레이터형 온풍기",
         "쿠팡 24% 할인 표기(35,900→26,990원)",
-        "리뷰 630개 이상 · 내일 도착"
+        "리뷰 630개 이상 (12월 18일 확인)"
       ],
       "shortsUrl": null,
       "affiliateUrl": null,
@@ -281,7 +334,8 @@
         "난방",
         "난로",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "hanil-hef101mini",
@@ -313,7 +367,8 @@
         "난방",
         "난로",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "hanil-hef-bl15",
@@ -345,7 +400,8 @@
         "난방",
         "난로",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "hanil-hef2280r",
@@ -377,7 +433,8 @@
         "난방",
         "난로",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "shinil-seht41kp",
@@ -409,7 +466,8 @@
         "난방",
         "난로",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "shinil-sehip2sj",
@@ -441,7 +499,8 @@
         "난방",
         "난로",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "shinil-sehp1600ws",
@@ -459,7 +518,7 @@
       "features": [
         "PTC 온풍 팬히터",
         "쿠팡 40% 할인 표기(98,000→58,800원)",
-        "리뷰 1,290개 이상 · 내일 도착"
+        "리뷰 1,290개 이상 (12월 18일 확인)"
       ],
       "shortsUrl": null,
       "affiliateUrl": null,
@@ -472,7 +531,8 @@
         "난방",
         "난로",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "hankyunghee-haan-p5000",
@@ -504,7 +564,8 @@
         "난방",
         "난로",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "lumena-warmerpot-pro",
@@ -536,7 +597,8 @@
         "난방",
         "난로",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "deluce-inh1000",
@@ -554,7 +616,7 @@
       "features": [
         "PTC 써큘레이터형 헤드 온풍기·팬히터",
         "쿠팡 50% 할인 표기(79,000→39,400원)",
-        "리뷰 3,100개 이상 · 내일 도착"
+        "리뷰 3,100개 이상 (12월 18일 확인)"
       ],
       "shortsUrl": null,
       "affiliateUrl": null,
@@ -567,7 +629,8 @@
         "난방",
         "난로",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "homeplanet-pld2180a",
@@ -597,7 +660,8 @@
         "열풍기 공구",
         "공구",
         "홈플래닛"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "blackdecker-kx1800",
@@ -627,7 +691,8 @@
         "열풍기 공구",
         "공구",
         "블랙앤데커"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "worx-we042",
@@ -658,7 +723,8 @@
         "공구",
         "WORX",
         "월렉스"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "kyeyang-khg600ne",
@@ -689,7 +755,8 @@
         "공구",
         "계양",
         "산업용"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "hanilmed-ansim-mid",
@@ -719,7 +786,8 @@
         "한일의료기",
         "난방",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "bugang-bk40-large",
@@ -750,7 +818,8 @@
         "대형 전기요",
         "난방",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "hanilmed-forestblue-mid",
@@ -780,7 +849,8 @@
         "한일의료기",
         "난방",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "hanilmed-blossom-single",
@@ -810,7 +880,8 @@
         "한일의료기",
         "난방",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "shinil-seb-single",
@@ -840,7 +911,8 @@
         "신일",
         "난방",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "haniltech-firewood-small",
@@ -870,7 +942,8 @@
         "한일테크",
         "난방",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "ilwol-modern-washable-single",
@@ -901,7 +974,8 @@
         "일월",
         "난방",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "ildan-gluvine-gk82-double",
@@ -933,7 +1007,8 @@
         "글루바인",
         "난방",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "boguk-bkb3602-double",
@@ -964,7 +1039,8 @@
         "보국전자",
         "난방",
         "겨울"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "homeplanet-h1003b4",
@@ -994,7 +1070,8 @@
         "홈플래닛",
         "겨울",
         "건조"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "homeplanet-h1008a1",
@@ -1024,7 +1101,8 @@
         "홈플래닛",
         "겨울",
         "건조"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "homeplanet-h1001c5",
@@ -1054,7 +1132,8 @@
         "홈플래닛",
         "겨울",
         "건조"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "shinil-suh-r60hp",
@@ -1083,7 +1162,8 @@
         "3L",
         "겨울",
         "건조"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "shinil-suh-p400zc",
@@ -1112,7 +1192,8 @@
         "3L",
         "겨울",
         "건조"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "shinil-suh-25lsk",
@@ -1143,7 +1224,8 @@
         "업소용",
         "겨울",
         "건조"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "xiaomi-p16zm",
@@ -1174,7 +1256,8 @@
         "PD",
         "고속충전",
         "휴대용"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "valum-vm-pa10mncp",
@@ -1206,7 +1289,8 @@
         "PD",
         "고속충전",
         "미니"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "pleomax-pmpb-mini10000",
@@ -1238,7 +1322,8 @@
         "고속충전",
         "미니",
         "도킹형"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "activmon-m-mag-10000",
@@ -1268,7 +1353,8 @@
         "액티몬",
         "10000mAh",
         "휴대용"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "aloco-cobalt-1000mw",
@@ -1298,7 +1384,8 @@
         "알로코리아",
         "10000mAh",
         "휴대용"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "ainobia-gf10pb",
@@ -1329,7 +1416,8 @@
         "PD",
         "고속충전",
         "미니"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "logitech-g304",
@@ -1359,7 +1447,8 @@
         "G304",
         "LIGHTSPEED",
         "데스크"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "xiaomi-mihole-m22",
@@ -1389,7 +1478,8 @@
         "미홀",
         "M22",
         "가성비"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "catchwell-vc234",
@@ -1417,7 +1507,8 @@
         "핸디스틱청소기",
         "캐치웰",
         "가성비"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "catchwell-cxpro-magictower",
@@ -1446,7 +1537,8 @@
         "캐치웰",
         "자동 먼지비움",
         "스테이션"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "lge-codezero-a5-as520ha",
@@ -1475,7 +1567,8 @@
         "LG",
         "코드제로",
         "A5"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "dyson-v8-cyclone",
@@ -1503,7 +1596,8 @@
         "핸디스틱청소기",
         "다이슨",
         "V8"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "lg-puricare-as186hwwa",
@@ -1532,7 +1626,8 @@
         "퓨리케어",
         "360",
         "가정용"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "dyson-hushjet-compact",
@@ -1560,7 +1655,8 @@
         "다이슨",
         "허쉬젯",
         "가정용"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "samsung-bluesky3100-ap70f03102",
@@ -1588,7 +1684,8 @@
         "삼성",
         "블루스카이",
         "가정용"
-      ]
+      ],
+      "section": "type"
     },
     {
       "id": "coway-flow360-ap1924a",
@@ -1616,7 +1713,133 @@
         "코웨이",
         "플로우360",
         "가정용"
-      ]
+      ],
+      "section": "type"
+    },
+    {
+      "id": "logitech-mx-master-4",
+      "name": "로지텍 MX Master 4 무선 마우스",
+      "brand": "로지텍",
+      "category": "desk",
+      "categoryLabel": "데스크",
+      "subcategory": "마우스",
+      "price": 113900,
+      "refPrice": 179000,
+      "refPriceLabel": "제조사 정가",
+      "source": "오늘의체크템 1화 · 지마켓",
+      "checkedAt": "2026-12-16",
+      "badge": "쇼츠 1화",
+      "features": [
+        "손목을 덜 꺾는 인체공학 그립",
+        "8버튼 + 다크필드 센서",
+        "로지텍 플로우로 기기 3대 전환"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/ROe4RGLFF3o",
+      "affiliateUrl": null,
+      "keywords": [
+        "마우스",
+        "무선마우스",
+        "로지텍",
+        "MX Master",
+        "MX Master 4",
+        "사무용 마우스",
+        "데스크"
+      ],
+      "videoNo": 1,
+      "section": "past"
+    },
+    {
+      "id": "north-bayou-nb-a5",
+      "name": "노스바유 NB A5 싱글 모니터암",
+      "brand": "노스바유",
+      "category": "desk",
+      "categoryLabel": "데스크",
+      "subcategory": "모니터암",
+      "price": 19900,
+      "refPrice": null,
+      "refPriceLabel": null,
+      "source": "오늘의체크템 2화 · 쿠팡",
+      "checkedAt": "2026-12-16",
+      "badge": "쇼츠 2화",
+      "features": [
+        "모니터 스탠드 빼고 책상 아래 공간 확보",
+        "높이·각도 조절로 눈높이 맞춤",
+        "무료배송 기준 2만원 이하"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/4vEnlVCyeO4",
+      "affiliateUrl": null,
+      "keywords": [
+        "모니터암",
+        "모니터 받침대",
+        "모니터거치대",
+        "노스바유",
+        "NB A5",
+        "데스크",
+        "책상"
+      ],
+      "videoNo": 2,
+      "section": "past"
+    },
+    {
+      "id": "gompyo-hanil-washable-blanket",
+      "name": "곰표한일 워셔블 전기요 (중형 100×180cm)",
+      "brand": "곰표한일전자",
+      "category": "blanket",
+      "categoryLabel": "전기요·매트",
+      "subcategory": "전기요",
+      "price": 24900,
+      "refPrice": 39729,
+      "refPriceLabel": "온라인 최저가 참고",
+      "source": "오늘의체크템 3화 · 카카오쇼핑",
+      "checkedAt": "2026-12-17",
+      "badge": "쇼츠 3화",
+      "features": [
+        "드럼세탁 가능한 워셔블 원단",
+        "1인용 중형, 소비전력 120W",
+        "24,900원 무료배송"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/9xstcy6w1Ok",
+      "affiliateUrl": null,
+      "keywords": [
+        "전기요",
+        "전기장판",
+        "전기매트",
+        "매트",
+        "워셔블",
+        "곰표한일",
+        "난방",
+        "겨울"
+      ],
+      "videoNo": 3,
+      "section": "past"
+    },
+    {
+      "id": "sonil-army-hotpack-180g-50",
+      "name": "손일병 군용 핫팩 180g, 50개",
+      "brand": "손일병",
+      "category": "life",
+      "categoryLabel": "생활",
+      "subcategory": "핫팩",
+      "price": 35000,
+      "refPrice": null,
+      "refPriceLabel": null,
+      "source": "쿠팡 파트너스 상품 링크",
+      "checkedAt": "2026-12-23",
+      "badge": "겨울 필수품",
+      "features": [],
+      "shortsUrl": null,
+      "affiliateUrl": null,
+      "keywords": [
+        "핫팩",
+        "손일병",
+        "군용 핫팩",
+        "손난로",
+        "180g",
+        "50개",
+        "겨울"
+      ],
+      "pendingNote": "링크 확인 중",
+      "section": "pending"
     }
   ]
 }
