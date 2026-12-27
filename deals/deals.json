@@ -4,6 +4,107 @@
   "disclosure": "이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격과 판매 조건은 판매처 기준이며, 구매 결정과 책임은 구매자 본인에게 있습니다.",
   "items": [
     {
+      "id": "philips-fabric-shaver-gc026-blue",
+      "name": "필립스 보풀제거기 GC-026 블루",
+      "brand": "필립스",
+      "category": "life",
+      "categoryLabel": "생활",
+      "subcategory": "생활가전",
+      "price": 9900,
+      "refPrice": 13900,
+      "refPriceLabel": "와우할인 전 가격",
+      "source": "오늘의체크템 17화 · 쿠팡",
+      "checkedAt": "2026-12-27",
+      "badge": "쇼츠 17화",
+      "features": [
+        "필립스 보풀제거기 GC-026 · 블루 · 1개 · 3중날",
+        "와우회원 할인가 9,900원 · 일반 13,900원 (정가 25,000원)",
+        "상품평 43,768개 · 무료배송 · 단순변심 30일 무료반품",
+        "모델명/품번 GC-026 · 건전지식(AA 배터리 2개)"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/dM85BT5SFMs",
+      "affiliateUrl": "https://link.coupang.com/a/jOGTLgs00O",
+      "keywords": [
+        "필립스 보풀제거기",
+        "필립스 보풀제거기 GC-026",
+        "GC026",
+        "보풀제거기",
+        "니트 보풀",
+        "옷 보풀 제거",
+        "겨울 니트 관리"
+      ],
+      "videoNo": 17,
+      "section": "recent"
+    },
+    {
+      "id": "motemote-tenminute-planner-100days-dreamcatcher-2p",
+      "name": "모트모트 텐미닛 플래너 100DAYS 드림캐처 2개",
+      "brand": "모트모트",
+      "category": "life",
+      "categoryLabel": "생활",
+      "subcategory": "다이어리",
+      "price": 12460,
+      "refPrice": 13600,
+      "refPriceLabel": "할인 전 가격",
+      "source": "오늘의체크템 18화 · 쿠팡",
+      "checkedAt": "2026-12-27",
+      "badge": "쇼츠 18화",
+      "features": [
+        "텐미닛 플래너 100DAYS · 드림캐처 · 2개 (1개당 6,230원)",
+        "8% 할인 13,600원 → 12,460원",
+        "125×198mm · 10분 단위 타임테이블 · 만년형(날짜 직접 기입)",
+        "상품평 6,750개 · 무료배송 · 단순변심 30일 무료반품"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/D5jkBFiGb2c",
+      "affiliateUrl": "https://link.coupang.com/a/jOAF15malg",
+      "keywords": [
+        "모트모트 텐미닛 플래너",
+        "텐미닛 플래너 100DAYS",
+        "모트모트 플래너",
+        "100일 플래너",
+        "다이어리",
+        "드림캐처",
+        "10분 플래너",
+        "새해 다이어리",
+        "3월 다이어리"
+      ],
+      "videoNo": 18,
+      "section": "recent"
+    },
+    {
+      "id": "locknlock-outdoor-bottle-1-8l-ivory",
+      "name": "락앤락 아웃도어 보온병 1.8L 아이보리 1개",
+      "brand": "락앤락",
+      "category": "life",
+      "categoryLabel": "생활",
+      "subcategory": "보온용품",
+      "price": 32200,
+      "refPrice": 33900,
+      "refPriceLabel": "와우할인 전 가격",
+      "source": "오늘의체크템 19화 · 쿠팡",
+      "checkedAt": "2026-12-27",
+      "badge": "쇼츠 19화",
+      "features": [
+        "1.8L 대용량 · 아이보리 · 1개 (다용도컵 2개 포함)",
+        "와우회원 할인가 32,200원 · 할인 전 33,900원",
+        "상품평 5,239개 · 무료배송 · 단순변심 30일 무료반품",
+        "이중진공방식 · 304 스테인리스 · 무게 1.2kg"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/84IU5dgp-xk",
+      "affiliateUrl": "https://link.coupang.com/a/jOnO0CWs7U",
+      "keywords": [
+        "락앤락 보온병",
+        "아웃도어 보온병",
+        "대용량 보온병",
+        "1.8L 보온병",
+        "락앤락 아웃도어",
+        "해돋이 준비물",
+        "겨울 보온병"
+      ],
+      "videoNo": 19,
+      "section": "recent"
+    },
+    {
       "id": "mammtem-hotwater-bottle-2l",
       "name": "만만템 물주머니 2L 주머니형 커버포함",
       "brand": "만만템",
@@ -34,7 +135,7 @@
         "찜질팩"
       ],
       "videoNo": 16,
-      "section": "recent"
+      "section": "buy"
     },
     {
       "id": "rummikub-classic",
@@ -67,7 +168,7 @@
         "겨울방학"
       ],
       "videoNo": 15,
-      "section": "recent"
+      "section": "buy"
     },
     {
       "id": "britz-musepop3",
@@ -95,7 +196,7 @@
         "이어폰"
       ],
       "videoNo": 12,
-      "section": "recent"
+      "section": "buy"
     },
     {
       "id": "xiaomi-mijia-humidifier-2-4l",
