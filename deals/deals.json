@@ -4,6 +4,40 @@
   "disclosure": "이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격과 판매 조건은 판매처 기준이며, 구매 결정과 책임은 구매자 본인에게 있습니다.",
   "items": [
     {
+      "id": "homestar-mold-remover-120ml",
+      "name": "홈스타 바르는 곰팡이싹 120ml",
+      "brand": "홈스타",
+      "category": "life",
+      "categoryLabel": "생활",
+      "subcategory": "청소용품",
+      "price": 3080,
+      "refPrice": 3250,
+      "refPriceLabel": "와우할인 전 가격",
+      "source": "오늘의체크템 22화 · 쿠팡",
+      "checkedAt": "2026-12-28",
+      "badge": "쇼츠 22화",
+      "features": [
+        "홈스타 바르는 곰팡이싹 · 120ml · 1개 · 젤 타입 튜브형",
+        "와우회원 할인가 3,080원 · 일반 3,250원",
+        "상품평 47,976개 · 무료배송 · 단순변심 30일 무료반품",
+        "타일·실리콘 곰팡이 제거 · 99.9% 살균 · 어린이보호포장"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/XQNfZk4f0IE",
+      "affiliateUrl": "https://link.coupang.com/a/jPbjxKnJF6",
+      "keywords": [
+        "곰팡이싹",
+        "홈스타 곰팡이싹",
+        "바르는 곰팡이싹",
+        "곰팡이 제거제",
+        "욕실 곰팡이",
+        "실리콘 곰팡이",
+        "타일 곰팡이",
+        "120ml"
+      ],
+      "videoNo": 22,
+      "section": "recent"
+    },
+    {
       "id": "bauato-pocketshield-20000",
       "name": "바우아토 포켓쉴 20000mAh 멜란지그레이",
       "brand": "바우아토",
@@ -102,7 +136,7 @@
         "3월 다이어리"
       ],
       "videoNo": 18,
-      "section": "recent"
+      "section": "buy"
     },
     {
       "id": "locknlock-outdoor-bottle-1-8l-ivory",
