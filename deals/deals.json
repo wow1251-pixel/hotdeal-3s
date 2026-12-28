@@ -1,8 +1,41 @@
 {
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "priceNote": "가격은 표시된 확인일 기준이며, 재고·쿠폰·카드할인에 따라 달라질 수 있습니다. 결제 전 판매 페이지에서 최종 금액을 확인하세요. 배송비가 따로 붙는 상품은 배송비를 더한 금액으로 적었습니다.",
   "disclosure": "이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격과 판매 조건은 판매처 기준이며, 구매 결정과 책임은 구매자 본인에게 있습니다.",
   "items": [
+    {
+      "id": "bauato-pocketshield-20000",
+      "name": "바우아토 포켓쉴 20000mAh 멜란지그레이",
+      "brand": "바우아토",
+      "category": "powerbank",
+      "categoryLabel": "보조배터리",
+      "subcategory": "보조배터리",
+      "price": 32000,
+      "refPrice": null,
+      "refPriceLabel": null,
+      "source": "오늘의체크템 13화 · 쿠팡",
+      "checkedAt": "2026-12-28",
+      "badge": "쇼츠 13화",
+      "features": [
+        "바우아토 포켓쉴 · 20000mAh · C타입·라이트닝(애플 8핀) 일체형 케이블 · PD 22.5W",
+        "멜란지그레이 · 무료배송 · 단순변심 30일 무료반품",
+        "기내 반입 가능(77Wh) · 패스쓰루 · 배터리 잔량 표시",
+        "상품평 9,067개 · KC 인증 ZU101562-24001B (리콜 없음)"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/lgrPj5AtzAM",
+      "affiliateUrl": "https://link.coupang.com/a/jItQ3hOBvV",
+      "keywords": [
+        "보조배터리",
+        "바우아토",
+        "20000mAh",
+        "PD 22.5W",
+        "케이블 일체형",
+        "대용량 보조배터리",
+        "미니 보조배터리"
+      ],
+      "videoNo": 13,
+      "section": "recent"
+    },
     {
       "id": "philips-fabric-shaver-gc026-blue",
       "name": "필립스 보풀제거기 GC-026 블루",
@@ -102,7 +135,7 @@
         "겨울 보온병"
       ],
       "videoNo": 19,
-      "section": "recent"
+      "section": "buy"
     },
     {
       "id": "mammtem-hotwater-bottle-2l",
@@ -229,33 +262,6 @@
         "겨울"
       ],
       "videoNo": 11,
-      "section": "buy"
-    },
-    {
-      "id": "bauato-pocketshield-20000",
-      "name": "바우아토 포켓쉴 고속 입출력 케이블 일체형 미니 대용량 보조배터리 20000mAh PD 22.5W",
-      "brand": "바우아토",
-      "category": "powerbank",
-      "categoryLabel": "보조배터리",
-      "subcategory": "보조배터리",
-      "price": 32000,
-      "refPrice": null,
-      "refPriceLabel": null,
-      "source": "쿠팡 파트너스 상품 링크",
-      "checkedAt": "2026-12-27",
-      "badge": null,
-      "features": [],
-      "shortsUrl": null,
-      "affiliateUrl": "https://link.coupang.com/a/jItQ3hOBvV",
-      "keywords": [
-        "보조배터리",
-        "바우아토",
-        "20000mAh",
-        "PD 22.5W",
-        "케이블 일체형",
-        "대용량 보조배터리",
-        "미니 보조배터리"
-      ],
       "section": "buy"
     },
     {
