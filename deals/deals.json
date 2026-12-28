@@ -4,6 +4,40 @@
   "disclosure": "이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격과 판매 조건은 판매처 기준이며, 구매 결정과 책임은 구매자 본인에게 있습니다.",
   "items": [
     {
+      "id": "dinus-carbon-electric-cushion-he-hp01",
+      "name": "디누스 탄소 1인용 전기방석 HE-HP01 그레이 44×44cm",
+      "brand": "디누스",
+      "category": "blanket",
+      "categoryLabel": "전기요·매트",
+      "subcategory": "전기방석",
+      "price": 28900,
+      "refPrice": 35900,
+      "refPriceLabel": "쿠팡 표시 정가",
+      "source": "오늘의체크템 23화 · 쿠팡",
+      "checkedAt": "2026-12-28",
+      "badge": "쇼츠 23화",
+      "features": [
+        "디누스 탄소 1인용 전기방석 HE-HP01 · 그레이 · 44×44cm",
+        "220V 콘센트식 · 26W · 조절기로 온도 9단계, 3/6/9시간 예약",
+        "나노 탄소섬유 열선 · 과열방지 바이메탈 · 전자파 적합 등록",
+        "28,900원 무료배송 · 상품평 2,096개 · 한 달간 300명 이상 구매"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/LKbVCI2GVbE",
+      "affiliateUrl": "https://link.coupang.com/a/jPb6YRErzU",
+      "keywords": [
+        "전기방석",
+        "탄소 전기방석",
+        "디누스 전기방석",
+        "HE-HP01",
+        "사무실 전기방석",
+        "온열방석",
+        "의자 방석",
+        "44×44cm"
+      ],
+      "videoNo": 23,
+      "section": "recent"
+    },
+    {
       "id": "homestar-mold-remover-120ml",
       "name": "홈스타 바르는 곰팡이싹 120ml",
       "brand": "홈스타",
@@ -101,7 +135,7 @@
         "겨울 니트 관리"
       ],
       "videoNo": 17,
-      "section": "recent"
+      "section": "buy"
     },
     {
       "id": "motemote-tenminute-planner-100days-dreamcatcher-2p",
