@@ -1,8 +1,43 @@
 {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "priceNote": "가격은 표시된 확인일 기준이며, 재고·쿠폰·카드할인에 따라 달라질 수 있습니다. 결제 전 판매 페이지에서 최종 금액을 확인하세요. 배송비가 따로 붙는 상품은 배송비를 더한 금액으로 적었습니다.",
   "disclosure": "이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격과 판매 조건은 판매처 기준이며, 구매 결정과 책임은 구매자 본인에게 있습니다.",
   "items": [
+    {
+      "id": "atex-silicone-door-draft-strip-45mm-5m",
+      "name": "아텍스 실리콘 문풍지 테이프 반투명 45mm x 5m",
+      "brand": "아텍스",
+      "category": "life",
+      "categoryLabel": "생활",
+      "subcategory": "문풍지",
+      "price": 3000,
+      "refPrice": null,
+      "refPriceLabel": null,
+      "source": "오늘의체크템 25화 · 쿠팡",
+      "checkedAt": "2026-12-29",
+      "badge": "쇼츠 25화",
+      "features": [
+        "아텍스 실리콘 문풍지 · 반투명 · 폭 45mm × 길이 5m",
+        "문 밑 틈·창문 틈으로 드는 찬바람을 막는 실리콘 접착 문풍지 · 사계절용",
+        "1개 3,000원 · 2개 5,000원 · 3개 7,000원 · 4개 9,000원 · 10개 21,500원 (무료배송)",
+        "상품평 7,677개 · 한 달간 1,000명 이상 구매 · 브랜드 직매입",
+        "(주)아텍스 · 재질 실리콘·접착테이프 · 중국"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/LJkJ-o8lirk",
+      "affiliateUrl": "https://link.coupang.com/a/jPxMh3MwMu",
+      "keywords": [
+        "문풍지",
+        "실리콘 문풍지",
+        "아텍스 문풍지",
+        "문틈 바람막이",
+        "외풍차단",
+        "45mm",
+        "5m",
+        "찬바람"
+      ],
+      "videoNo": 25,
+      "section": "recent"
+    },
     {
       "id": "dinus-carbon-electric-cushion-he-hp01",
       "name": "디누스 탄소 1인용 전기방석 HE-HP01 그레이 44×44cm",
@@ -102,7 +137,7 @@
         "미니 보조배터리"
       ],
       "videoNo": 13,
-      "section": "recent"
+      "section": "buy"
     },
     {
       "id": "philips-fabric-shaver-gc026-blue",
