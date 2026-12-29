@@ -4,6 +4,42 @@
   "disclosure": "이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격과 판매 조건은 판매처 기준이며, 구매 결정과 책임은 구매자 본인에게 있습니다.",
   "items": [
     {
+      "id": "3m-scotchbrite-glass-squeegee-gray",
+      "name": "3M 스카치브라이트 유리닦이 그레이 1개",
+      "brand": "3M",
+      "category": "life",
+      "categoryLabel": "생활",
+      "subcategory": "유리닦이",
+      "price": 4390,
+      "refPrice": 6900,
+      "refPriceLabel": "쿠팡 표시 정가",
+      "source": "오늘의체크템 26화 · 쿠팡",
+      "checkedAt": "2026-12-29",
+      "badge": "쇼츠 26화",
+      "features": [
+        "3M 스카치브라이트 유리닦이 · 그레이 · 1개 · 물자국 줄이는 이중날 구조",
+        "샤워 후 거울·유리문·샤워부스·창문·타일에 맺힌 물기를 쓸어내리는 도구 (물때 녹이는 세제 아님)",
+        "1개 4,390원 · 2개 7,780원 · 3개 11,500원 · 4개 14,900원 · 10개 33,900원 (무료배송)",
+        "한 달간 1,000명 이상 구매 · 스카치브라이트 브랜드 직매입 · 화이트 옵션도 있음",
+        "재질 폴리아미드·폴리프로필렌·TPE · 중국 · 한국쓰리엠(주)"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/UjxYJWqrsjo",
+      "affiliateUrl": "https://link.coupang.com/a/jPwiGiRJIq",
+      "keywords": [
+        "유리닦이",
+        "스카치브라이트 유리닦이",
+        "3M 유리닦이",
+        "유리 물기 닦이",
+        "거울 물기",
+        "샤워부스 물기",
+        "물자국",
+        "이중날",
+        "그레이"
+      ],
+      "videoNo": 26,
+      "section": "recent"
+    },
+    {
       "id": "atex-silicone-door-draft-strip-45mm-5m",
       "name": "아텍스 실리콘 문풍지 테이프 반투명 45mm x 5m",
       "brand": "아텍스",
@@ -104,7 +140,7 @@
         "120ml"
       ],
       "videoNo": 22,
-      "section": "recent"
+      "section": "buy"
     },
     {
       "id": "bauato-pocketshield-20000",
