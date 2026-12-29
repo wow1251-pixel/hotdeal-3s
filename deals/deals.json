@@ -4,6 +4,42 @@
   "disclosure": "이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격과 판매 조건은 판매처 기준이며, 구매 결정과 책임은 구매자 본인에게 있습니다.",
   "items": [
     {
+      "id": "akeybayi-ultraslim-multipurpose-brush-4p",
+      "name": "아케이바이 고급형 초슬림 만능브러쉬 혼합색상 4개",
+      "brand": "아케이바이",
+      "category": "life",
+      "categoryLabel": "생활",
+      "subcategory": "청소솔",
+      "price": 4690,
+      "refPrice": 8900,
+      "refPriceLabel": "쿠팡 표시 정가",
+      "source": "오늘의체크템 27화 · 쿠팡",
+      "checkedAt": "2026-12-29",
+      "badge": "쇼츠 27화",
+      "features": [
+        "아케이바이 고급형 초슬림 만능브러쉬 · 혼합색상 · 4개 세트 · 솔 폭 약 2cm",
+        "창틀 틈·변기 테두리·싱크대 등 좁은 틈새에 낀 먼지 쓸어내는 얇은 솔 · 뻣뻣한 초미세모 · 손잡이 고리 포함",
+        "4개 4,690원(1,000원 쿠폰 적용·1개당 1,173원) · 2개 4,100원 · 10개 6,630원 (무료배송)",
+        "한 달간 1,000명 이상 구매 · 아케이바이 브랜드샵 · 상품평 1,145개",
+        "재질 PP·아연합금 · 색상 옵션 혼합색상(판매1위)·단일색상·BLACK"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/CZ3mOJ8yxNo",
+      "affiliateUrl": "https://link.coupang.com/a/jPwUGunTd6",
+      "keywords": [
+        "만능브러쉬",
+        "초슬림 만능브러쉬",
+        "아케이바이 브러쉬",
+        "틈새 청소솔",
+        "창틀 틈 청소",
+        "싱크대 틈 청소",
+        "변기 테두리 청소",
+        "초미세모 브러쉬",
+        "청소솔 4개"
+      ],
+      "videoNo": 27,
+      "section": "recent"
+    },
+    {
       "id": "3m-scotchbrite-glass-squeegee-gray",
       "name": "3M 스카치브라이트 유리닦이 그레이 1개",
       "brand": "3M",
@@ -106,7 +142,7 @@
         "44×44cm"
       ],
       "videoNo": 23,
-      "section": "recent"
+      "section": "buy"
     },
     {
       "id": "homestar-mold-remover-120ml",
