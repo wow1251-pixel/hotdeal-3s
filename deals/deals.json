@@ -1,8 +1,110 @@
 {
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "priceNote": "가격은 표시된 확인일 기준이며, 재고·쿠폰·카드할인에 따라 달라질 수 있습니다. 결제 전 판매 페이지에서 최종 금액을 확인하세요. 배송비가 따로 붙는 상품은 배송비를 더한 금액으로 적었습니다.",
   "disclosure": "이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격과 판매 조건은 판매처 기준이며, 구매 결정과 책임은 구매자 본인에게 있습니다.",
   "items": [
+    {
+      "id": "xfit-stainless-windshield-ice-scraper",
+      "name": "엑스핏 스텐스틸 차량용 성에제거기 1개",
+      "brand": "엑스핏",
+      "category": "life",
+      "categoryLabel": "생활",
+      "subcategory": "차량용품",
+      "price": 6790,
+      "refPrice": 6900,
+      "refPriceLabel": "할인 전 가격",
+      "source": "오늘의체크템 30화 · 쿠팡",
+      "checkedAt": "2026-12-30",
+      "badge": "쇼츠 30화",
+      "features": [
+        "엑스핏 스텐스틸 차량용 성에제거기 · 1개 · 미끄럼 줄인 TPR 손잡이",
+        "6,900원 → 1% 할인 6,790원 · 와우 할인 별도 표기 없음",
+        "상품평 5,191개 · 무료배송 · 단순변심 30일 무료반품",
+        "성에제거기 구매 1위 · 한 달간 3,000명 이상 구매 · 엑스핏 브랜드샵"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/JAfXxgVGM6E",
+      "affiliateUrl": "https://link.coupang.com/a/jQjC9Z8lBA",
+      "keywords": [
+        "차량용 성에제거기",
+        "성에 긁개",
+        "앞유리 성에 제거",
+        "자동차 성에제거기",
+        "엑스핏 성에제거기",
+        "스텐스틸 스크래퍼",
+        "겨울 아침 앞유리",
+        "차량 스크래퍼"
+      ],
+      "videoNo": 30,
+      "section": "recent"
+    },
+    {
+      "id": "arico-chair-leg-cover-knit-darkbrown-16",
+      "name": "아리코 주방의자 소음방지커버 다크브라운 16개",
+      "brand": "아리코",
+      "category": "life",
+      "categoryLabel": "생활",
+      "subcategory": "의자·바닥",
+      "price": 7900,
+      "refPrice": null,
+      "refPriceLabel": null,
+      "source": "오늘의체크템 29화 · 쿠팡",
+      "checkedAt": "2026-12-30",
+      "badge": "쇼츠 29화",
+      "features": [
+        "아리코 주방의자 소음방지커버 · 니트커버 · 다크브라운 · 16개 (3×10cm)",
+        "16개 7,900원 (1개당 494원) · 32개 15,400원 · 48개 23,100원 · 64개 30,800원 (무료배송)",
+        "상품평 11,640개 · 무료배송 · 단순변심 30일 무료반품 · 가구발커버 구매 11위",
+        "색상 다크브라운(판매1위)·화이트·베이지·블랙 · 면혼방 · 한 달간 400명 이상 구매"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/vezugQZAkt8",
+      "affiliateUrl": "https://link.coupang.com/a/jQhsPtlhvw",
+      "keywords": [
+        "의자 발 커버",
+        "의자 다리 커버",
+        "니트 의자 커버",
+        "주방의자 소음방지커버",
+        "아리코 의자 커버",
+        "의자 긁히는 소리",
+        "층간소음 의자",
+        "의자 발 양말"
+      ],
+      "videoNo": 29,
+      "section": "recent"
+    },
+    {
+      "id": "scotchbrite-lint-roller-set-plus-refill-3",
+      "name": "스카치브라이트 의류용 테이프 클리너 세트 플러스 핸들 1개 + 리필 3개",
+      "brand": "스카치브라이트",
+      "category": "life",
+      "categoryLabel": "생활",
+      "subcategory": "생활용품",
+      "price": 11180,
+      "refPrice": 11770,
+      "refPriceLabel": "와우할인 전 가격",
+      "source": "오늘의체크템 28화 · 쿠팡",
+      "checkedAt": "2026-12-30",
+      "badge": "쇼츠 28화",
+      "features": [
+        "스카치브라이트 의류용 테이프 클리너 세트 플러스 · 중형(100mm×8m) · 핸들 1개 + 리필 3개",
+        "와우회원 11,180원(590원 와우할인) · 일반 11,770원 · 16,500원 대비 32% 할인 표시",
+        "상품평 3,938개 · 무료배송 · 단순변심 30일 무료반품",
+        "한 달간 3,000명 이상 구매 · 한정수량(1인당 10개까지)"
+      ],
+      "shortsUrl": "https://www.youtube.com/shorts/1qROQ5xcioU",
+      "affiliateUrl": "https://link.coupang.com/a/jPybQiMfxk",
+      "keywords": [
+        "테이프 클리너",
+        "의류용 테이프 클리너",
+        "스카치브라이트 테이프 클리너",
+        "옷 먼지 제거",
+        "옷 털 제거",
+        "돌돌이 테이프",
+        "검은 옷 먼지",
+        "겨울 옷 관리"
+      ],
+      "videoNo": 28,
+      "section": "recent"
+    },
     {
       "id": "akeybayi-ultraslim-multipurpose-brush-4p",
       "name": "아케이바이 고급형 초슬림 만능브러쉬 혼합색상 4개",
@@ -37,7 +139,7 @@
         "청소솔 4개"
       ],
       "videoNo": 27,
-      "section": "recent"
+      "section": "buy"
     },
     {
       "id": "3m-scotchbrite-glass-squeegee-gray",
@@ -73,7 +175,7 @@
         "그레이"
       ],
       "videoNo": 26,
-      "section": "recent"
+      "section": "buy"
     },
     {
       "id": "atex-silicone-door-draft-strip-45mm-5m",
@@ -108,7 +210,7 @@
         "찬바람"
       ],
       "videoNo": 25,
-      "section": "recent"
+      "section": "buy"
     },
     {
       "id": "dinus-carbon-electric-cushion-he-hp01",
